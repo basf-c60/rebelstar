@@ -6,6 +6,10 @@ Delta to destroy the ISAAC computer, defended by droids called the Operatives.
 This is a complete, commented disassembly of the one-player version, made with
 [SkoolKit](https://skoolkit.ca) 10.2.
 
+The online website [disassembly is here](https://basf-c60.github.io/rebelstar/)
+
+There is a zip of a tap file of a single player game based on the two player map where you are the operatives. [It can be downloaded from here](https://basf-c60.github.io/rebelstar/rebelops.zip).
+
 ## What is here
 
 | Path | Contents |
