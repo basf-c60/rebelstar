@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Trivia">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Trivia</h1>
+<ul class="contents">
+<li><a href="#basic">The main loop is a line of BASIC</a></li>
+<li><a href="#difficulty">Lower difficulty levels remove Raiders too</a></li>
+<li><a href="#neverused">Objects that never appear</a></li>
+<li><a href="#keylock">The KEY locks doors too</a></li>
+<li><a href="#airlocks">Upright airlock doors are weaker than horizontal ones</a></li>
+<li><a href="#firechance">The chance to hit is not the chance of a hit</a></li>
+<li><a href="#pixels">Shots are stopped by pixels</a></li>
+<li><a href="#scores">Scores that nobody reads</a></li>
+<li><a href="#morale">Morale does nothing</a></li>
+<li><a href="#deadfigures">Figures that do nothing</a></li>
+<li><a href="#names">Ten unused names</a></li>
+<li><a href="#pictures">The end pictures are drawn with map tiles</a></li>
+<li><a href="#flash">The cursor flashes much faster than its timer suggests</a></li>
+<li><a href="#overlaps">Tables that overlap</a></li>
+<li><a href="#twoplayer">The 2 Players tape keeps the author's symbol table</a></li>
+<li><a href="#leftovers">Leftovers</a></li>
+<li><a href="#group6">An Operative's strength is its AI group</a></li>
+<li><a href="#owngoal">The Operatives can shoot their own computer</a></li>
+<li><a href="#reset">The game ends by resetting the Spectrum</a></li>
+</ul>
+<div><span id="basic"></span></div>
+<div class="box box-1">
+<div class="box-title">The main loop is a line of BASIC</div>
+<div class="paragraph">
+The game's turn loop is BASIC line 5, RANDOMIZE USR 24900: GO TO 5. Each USR call plays one game turn (<a href="../asm/24900.html">24900</a>) and returns to BASIC, which calls it again. The routine saves IX and IY and puts CHARS back to the ROM font before returning, so that BASIC is not upset.
+</div>
+</div>
+<div><span id="difficulty"></span></div>
+<div class="box box-2">
+<div class="box-title">Lower difficulty levels remove Raiders too</div>
+<div class="paragraph">
+The difficulty level does not change any figures. Each level below 8 removes a group of four units (<a href="../asm/24785.html">24785</a>), and every group is three Operatives and one Raider. At level 1 the Raiders have 13 units against 14 Operatives instead of 20 against 35. The table of who goes at which level is on <a href="../pages/strategy.html#levels">the 'How to win' page</a>. The Raiders who were left out can turn up after all; see <a href="bugs.html#comeback">the bugs page</a>.
+</div>
+</div>
+<div><span id="neverused"></span></div>
+<div class="box box-1">
+<div class="box-title">Objects that never appear</div>
+<div class="paragraph">
+Nine kinds of object have names, graphics and records but are nowhere in the 1 Player game (all nine are used in the 2 Players game; see <a href="../pages/two.html">the 2 Players page</a>): the AUTO-RIFLE, CRATES, DROID PROBE, DROID KEY, LASER PACK-2, PISTOL CLIP, RIFLE CLIP, KEY and the second DEAD BODY (code 174). Without the KEY, the security doors can only be destroyed, and with a toughness of 40 that takes a BLAST TORCH (see <a href="../pages/strategy.html#doors">the 'How to win' page</a>) or a LIGHT SABRE blow with both rolls at their highest (read from the terrain and damage tables); without LASER PACK-2, the two LASER PISTOLs the Raiders carry cannot be reloaded. The code for all of them is complete: the DROID PROBE and DROID KEY work when given to a unit in the simulator, and so does the KEY (see <a href="../pages/objects.html">the objects page</a>).
+</div>
+</div>
+<div><span id="keylock"></span></div>
+<div class="box box-2">
+<div class="box-title">The KEY locks doors too</div>
+<div class="paragraph">
+The terrain record of an open security door names the KEY as the object that 'opens' it, into a shut door. So a unit holding the KEY cannot walk through a door it has just unlocked: the next step shuts it again (<a href="../asm/38583.html">38583</a>). Tested by giving a unit a KEY in the simulator (log special.txt).
+</div>
+</div>
+<div><span id="airlocks"></span></div>
+<div class="box box-1">
+<div class="box-title">Upright airlock doors are weaker than horizontal ones</div>
+<div class="paragraph">
+The game has two airlock door records, one for each way the door is drawn. The upright door (map code 61, record at <a href="../asm/62440.html#63050">63050</a>), used for 18 airlock door cells, has a toughness of 30; the horizontal door (code 62, record at <a href="../asm/62440.html#63060">63060</a>), used for the two cells at (35,56) and (37,56), has a toughness of 40. Both are damage class 2, so a LIGHT SABRE (base damage 20 in melee) can plausibly cut through an upright airlock door, but it needs both of its rolls from 0 to 20 to come up 20 to break a horizontal one.
+</div>
+<div class="paragraph">
+Tested (log airlock_sabre.txt, Leon Trotsky with a LIGHT SABRE moving into the door, 300 blows each at 3 action points a blow): 37 blows of 300 destroyed the upright door (about 1 in 8, against 41 predicted from the real odds of the random number routine) and 2 of 300 destroyed the horizontal one (0.6 predicted, about 1 in 465). Of the weapons in the game only a BLAST TORCH shot breaks either door easily (read from the damage table at <a href="../asm/45388.html">45388</a>).
+</div>
+</div>
+<div><span id="firechance"></span></div>
+<div class="box box-2">
+<div class="box-title">The chance to hit is not the chance of a hit</div>
+<div class="paragraph">
+The percentage on the fire panel is the chance that the shot goes exactly where the cursor is. A shot that misses is only moved a little, and it still stops at the first thing in its path, so at short range most 'misses' hit the target anyway. In a test, aimed LASER GUN shots at a Sentry droid four cells away did damage 55 times out of 60 against a stated 32% (log combat.txt).
+</div>
+</div>
+<div><span id="pixels"></span></div>
+<div class="box box-1">
+<div class="box-title">Shots are stopped by pixels</div>
+<div class="paragraph">
+A shot is drawn pixel by pixel, and it stops when it meets a pixel that is already set on the screen (<a href="../asm/32341.html">32341</a>). Before firing, the map is redrawn with a second set of tiles (<a href="../asm/54768.html">54768</a>) in which low things (chairs, desks, beds, craters, grass, flowers and every object but the CRATES, which never appear) are blank and every unit is a filled disc (only a small dot for the patrol droids, which aimed shots at four cells hit about half as often as a Sentry droid: log patrol_hits.txt), and the firer's own tile is blanked. So cover is decided by the graphics.
+</div>
+</div>
+<div><span id="scores"></span></div>
+<div class="box box-2">
+<div class="box-title">Scores that nobody reads</div>
+<div class="paragraph">
+<a href="../asm/40294.html">40294</a> keeps a score for each side at <a href="../asm/30606.html">30606</a>: the value of every enemy killed, and (meant to be) of every piece of terrain destroyed. Nothing ever reads or shows them.
+</div>
+</div>
+<div><span id="morale"></span></div>
+<div class="box box-1">
+<div class="box-title">Morale does nothing</div>
+<div class="paragraph">
+Every unit has a morale, shown on its panel as one of six words from PANICKED to GREAT. The game takes some away for each wound and each death on a unit's side, and adds some for kills, for destroying the lasers, the computer and the reactors, and for a cup of COFFEE. But no rule ever uses it: a PANICKED unit moves, fires and fights exactly as a unit at GREAT does.
+</div>
+<div class="paragraph">
+Tested (log morale_isolate.txt): 20 games on each tape were played twice with the same orders, once with every unit at morale 0 and once at 255, with only the code that prints and changes morale patched out, and the whole memory stayed the same throughout. The full account is on <a href="../pages/units.html#morale">the units page</a>.
+</div>
+</div>
+<div><span id="deadfigures"></span></div>
+<div class="box box-2">
+<div class="box-title">Figures that do nothing</div>
+<div class="paragraph">
+Some of the figures in the game's tables have no effect:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>Morale, and with it the maximum morale of every unit (see <a href="trivia.html#morale">above</a>).</li>
+<li>The value of terrain, which is 8 for a DEFENCE LASER, 50 for the ISAAC computer and for a REACTOR, and 0 for everything else: it is added to morale, and nothing else is done with it (the score was meant to get it too, see <a href="bugs.html#score">the bugs page</a>).</li>
+<li>The value of a unit, which only goes to morale and to the scores that <a href="trivia.html#scores">nobody reads</a>. There is one exception: a quarter of a Raider's value is what draws the computer's Operatives to the zone he stands in (<a href="../asm/26813.html">26813</a>), so in the 2 Players game no value does anything.</li>
+<li>Bytes 14 and 15 of every object record, bits 2 to 7 of its use flags, and bits 5 and 6 of a unit's flags.</li>
+<li>The line of sight flag of the terrain in the 2 Players game, where it is 0 throughout; only the computer player ever read it.</li>
+</ul>
+</div>
+<div class="paragraph">
+Tested (log unused_fields.txt): the same game was played twice, the second time with one byte changed to a random value in every unit, object or terrain record, and the whole memory was compared after every order. This was done for each of the 66 bytes of the three kinds of record and for each bit of the two flag bytes, in three games on each tape. The bytes and bits in the last two points made no difference in any of the three games. Four more made none in the 1 Player games only because nothing in those games called for them: the unarmed damage of a unit, the ammunition type of a weapon, the terrain that an opened door turns into, and bit 0 of a unit's flags, which only the probes look at. The values were then tested again with the sums for morale and the scores switched off (log value_only.txt): changing the value of all terrain, or of all Operatives, then made no difference in any of three games, while changing the values of the Raiders changed the computer's zone scores. In the 2 Players game no value made any difference.
+</div>
+</div>
+<div><span id="names"></span></div>
+<div class="box box-1">
+<div class="box-title">Ten unused names</div>
+<div class="paragraph">
+Message table A holds 26 unit names, but only the first 16 are used: NED NARKEY, ZAC DOLITTLE, LUKE SOLO, RATFACE FLANIGAN, BASIL MCNEE, SHONA SPARK, DICK TURVEY, CRIMSON PLUCK, STIKE VOMIT and SID VICIOUS (messages 100 to 109) belong to no unit in this game. They are the names of units in the 2 Players game (see <a href="../pages/two.html">the 2 Players page</a>). The 2 Players tape adds thirteen more names.
+</div>
+</div>
+<div><span id="pictures"></span></div>
+<div class="box box-2">
+<div class="box-title">The end pictures are drawn with map tiles</div>
+<div class="paragraph">
+'RAIDERS WIN' and 'RAIDERS LOSE' (<a href="../asm/30211.html">30211</a> and <a href="../asm/30376.html">30376</a>) are not bitmaps: each is 165 map codes drawn with the map's own tile graphics, 15 tiles to a row, so the picture runs out of the 11-tile map window into the side panel.
+</div>
+</div>
+<div><span id="flash"></span></div>
+<div class="box box-1">
+<div class="box-title">The cursor flashes much faster than its timer suggests</div>
+<div class="paragraph">
+<a href="../asm/34024.html">34024</a> counts the cursor's flash timer down from 65,000 (cursor shown) or 51,000 (tile shown) and switches when it reaches 0. But it tests for 0 by adding the high and low bytes together, which also gives 0 when they add up to 256. So the switch comes after 229 and 254 calls instead of 65,000 and 51,000.
+</div>
+</div>
+<div><span id="overlaps"></span></div>
+<div class="box box-2">
+<div class="box-title">Tables that overlap</div>
+<div class="paragraph">
+Several tables save space by overlapping. The unit graphics table (<a href="../asm/45132.html">45132</a>) has room for six unit types, but the rows for types 4 and 5 would be the damage table (<a href="../asm/45388.html">45388</a>); only humans ever change their picture, so it does not matter. The record for object 176 (which does not exist) shares its last six bytes with the terrain record for floor (<a href="../asm/62440.html">62440</a>). The sound effect 'no ammunition' (<a href="../asm/42483.html#42603">42603</a>) ends with the first two bytes of the next one (<a href="../asm/42483.html#42615">42615</a>).
+</div>
+</div>
+<div><span id="twoplayer"></span></div>
+<div class="box box-1">
+<div class="box-title">The 2 Players tape keeps the author's symbol table</div>
+<div class="paragraph">
+The 2 Players tape still holds part of the symbol table of the author's assembler: 194 of Julian Gollop's own labels with their values, just before the unit records in its image. In front of it lies the end of an older build of the program, from before the game had sound effects, with the beginning of a routine that was never finished. Nothing calls it. Neither is in the 1 Player tape. What each label stands for, and what changed after the older build, is on <a href="../pages/labels.html">the page of his own names</a>.
+</div>
+</div>
+<div><span id="leftovers"></span></div>
+<div class="box box-2">
+<div class="box-title">Leftovers</div>
+<div class="paragraph">
+Some code and data are never used: a routine that flashes the border (<a href="../asm/31203.html">31203</a>), sixteen bytes of code at <a href="../asm/42467.html">42467</a> (the stump of a routine that follows a line across the map, of which more survives on the 2 Players tape, see <a href="../pages/labels.html#draft">the page of Julian Gollop's own names</a>), twenty bytes of code where unit 255's record would be (<a href="../asm/48800.html">48800</a>, a piece of the stamina routine at <a href="../asm/24956.html#25105">25105</a> from another version, see <a href="../pages/labels.html#scrap">the same page</a>), a sixth AI group table (<a href="../asm/26527.html#26731">26731</a>), a sound effect (<a href="../asm/42483.html#42519">42519</a>), 500 bytes at <a href="../asm/45600.html">45600</a> that nothing uses (the opportunity fire buffers are worked out as 45600 + 500 x (side + 1), so the Raiders' buffer is at <a href="../asm/46100.html">46100</a> and this block would belong to a side -1), and two sets of three NOPs in the move routine (<a href="../asm/31053.html#31124">31124</a> and <a href="../asm/31053.html#31144">31144</a>). The last two are not leftovers of unfinished work but cut-outs: in the 2 Players game the buffers start 500 bytes lower, so the block at 45600 is the Raiders' buffer and the Operatives use the one at 46100, and the NOPs are a call to the opportunity fire check (read from the 2 Players code; both buffers in use were tested, see <a href="../pages/two.html">the 2 Players page</a>).
+</div>
+</div>
+<div><span id="group6"></span></div>
+<div class="box box-1">
+<div class="box-title">An Operative's strength is its AI group</div>
+<div class="paragraph">
+Byte 17 of a unit's record is the Raiders' strength, which limits what they can carry. The Operatives cannot pick anything up, so their byte 17 is used for something else: 200 plus the number of their AI group, which picks the zone weights the computer uses for them (<a href="../asm/26813.html">26813</a>).
+</div>
+</div>
+<div><span id="owngoal"></span></div>
+<div class="box box-2">
+<div class="box-title">The Operatives can shoot their own computer</div>
+<div class="paragraph">
+A shot hits what stands in its way, and that includes the ISAAC computer. If an Operative's shot destroys it, the Raiders win. In complete games of the 2 Players tape it happened now and then, through opportunity fire at a Raider beside the computer, and in tests of the 1 Player game a Sentry droid moved by the computer player did it too. The figures are on <a href="../pages/twogames.html#own">the two player games page</a> (log two_owngoal.txt).
+</div>
+</div>
+<div><span id="reset"></span></div>
+<div class="box box-1">
+<div class="box-title">The game ends by resetting the Spectrum</div>
+<div class="paragraph">
+After the end-of-game picture and tune, <a href="../asm/30002.html">30002</a> waits for a key and jumps to address 0. There is no 'play again'; the Spectrum resets and the tape must be loaded again.
+</div>
+</div>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

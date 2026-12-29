@@ -1,0 +1,22 @@
+# Experiment noammo_play: The bug of an Operative without ammunition, met in ordinary play: one of the complete games of full_games.py ('straight on', level 1, seed 6) hung. The same game is played again (it is the same game
+every time) with the ammunition of the Operatives watched. Logged: from which turn each Operative that fires a lot has been firing, its ammunition every five turns, the Raiders left, and
+where the program is when the game no longer comes back to the keyboard.
+turn 5: Raiders left (place, constitution) {200: ((23, 0), 36), 203: ((24, 2), 26), 205: ((24, 3), 26), 206: ((38, 6), 33), 207: ((26, 2), 25), 208: ((8, 4), 50), 209: ((9, 2), 50), 212: ((7, 0), 27), 214: ((6, 18), 44), 217: ((42, 56), 27), 219: ((37, 56), 50)}; shots fired by each Operative in its turn {242: 3, 248: 4}; Operatives with less than 200 shots left {}
+turn 10: Raiders left (place, constitution) {200: ((9, 3), 36), 203: ((10, 4), 26), 205: ((10, 3), 26), 206: ((31, 19), 33), 207: ((10, 2), 25), 208: ((8, 10), 17), 209: ((7, 10), 29), 212: ((7, 1), 27), 214: ((6, 18), 44), 217: ((49, 43), 27), 219: ((37, 56), 50)}; shots fired by each Operative in its turn {221: 1, 222: 1, 226: 1, 231: 2, 234: 1, 242: 3, 243: 4, 245: 2, 248: 4}; Operatives with less than 200 shots left {}
+turn 15: Raiders left (place, constitution) {200: ((9, 3), 36), 203: ((10, 4), 6), 205: ((10, 3), 26), 206: ((31, 19), 33), 207: ((10, 2), 25), 212: ((7, 1), 1), 214: ((6, 18), 44), 217: ((44, 12), 27), 219: ((37, 56), 50)}; shots fired by each Operative in its turn {226: 1, 234: 3, 242: 3, 243: 2, 245: 3, 248: 4}; Operatives with less than 200 shots left {248: 199}
+turn 20: Raiders left (place, constitution) {203: ((8, 4), 6), 205: ((7, 5), 26), 207: ((7, 3), 25), 219: ((37, 56), 50)}; shots fired by each Operative in its turn {234: 3, 243: 4, 248: 4}; Operatives with less than 200 shots left {248: 179}
+turn 25: Raiders left (place, constitution) {219: ((37, 56), 48)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 159}
+turn 30: Raiders left (place, constitution) {219: ((37, 56), 43)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 139}
+turn 35: Raiders left (place, constitution) {219: ((37, 56), 43)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 119}
+turn 40: Raiders left (place, constitution) {219: ((37, 56), 43)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 99}
+turn 45: Raiders left (place, constitution) {219: ((37, 56), 41)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 79}
+turn 50: Raiders left (place, constitution) {219: ((37, 56), 40)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 59}
+turn 55: Raiders left (place, constitution) {219: ((37, 56), 40)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 39}
+turn 60: Raiders left (place, constitution) {219: ((37, 56), 40)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 19}
+turn 61: Raiders left (place, constitution) {219: ((37, 56), 40)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 15}
+turn 62: Raiders left (place, constitution) {219: ((37, 56), 40)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 11}
+turn 63: Raiders left (place, constitution) {219: ((37, 56), 39)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 7}
+turn 64: Raiders left (place, constitution) {219: ((37, 56), 39)}; shots fired by each Operative in its turn {248: 4}; Operatives with less than 200 shots left {248: 3}
+turn 65: hung (waiting for (30646,), PC 34186); Raiders left {219: ((37, 56), 39)}
+the Operative whose turn it is: 248 at (31, 57), ammunition in use 0, action points 6 of 24, armour of the Raider in its sights [12]
+after another minute of game time: action points 6, ammunition 0; the refusal at 39385 was run: True; the AI shot loop at 26063 was run: True; the control loop at 30646 was reached: False

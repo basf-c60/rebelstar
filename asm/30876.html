@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30876</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30853.html">30853</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30876">Map</a></td>
+<td class="next">
+Next: <a href="31053.html">31053</a>
+</td>
+</tr>
+</table>
+<div class="description">30876: Check whether the current unit can move to a cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="26258.html">26258</a> and <a href="38583.html">38583</a>. Works out whether the current unit can move into the target cell (<a href="35757.html#35804">35804</a>) and how many action points it would cost.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Status</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">0</td>
+<td class="" colspan="1" rowspan="1">The cell holds an enemy unit (the move becomes a melee attack)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">1</td>
+<td class="" colspan="1" rowspan="1">The terrain is impassable for this unit's movement class</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">2</td>
+<td class="" colspan="1" rowspan="1">Not enough action points</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">3</td>
+<td class="" colspan="1" rowspan="1">The cell holds an enemy, but the unit is standing on another unit, so it cannot attack</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">4</td>
+<td class="" colspan="1" rowspan="1">The cell holds a friendly unit and the two together are too large to squeeze past each other</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">5</td>
+<td class="" colspan="1" rowspan="1">The move is possible</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The cost is the terrain's movement cost for the unit's movement class (from the terrain record, <a href="62440.html">62440</a>), plus the obstruction of the object shown in the cell if there are objects there (<a href="35811.html">35811</a>), plus 1 for a diagonal move. The total is doubled if the unit is burdened (<a href="37888.html">37888</a>). A friendly unit in the way does not block the move if the two units' sizes add up to less than 21; the cost is then worked out for the terrain under the friendly unit.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R35804</td>
+<td class="register-desc">Row and column of the target cell</td>
+</tr>
+<tr>
+<td class="register">#R34192</td>
+<td class="register-desc">1 for a diagonal move</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R35808</td>
+<td class="register-desc">Movement cost</td>
+</tr>
+<tr>
+<td class="register">#R35809</td>
+<td class="register-desc">Movement status</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30876"></span>30876</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30878"></span>30878</td>
+<td class="instruction">LD (35808),A</td>
+<td class="comment-1" rowspan="1">Start with a cost of 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30881"></span>30881</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30885"></span>30885</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30888"></span>30888</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30891"></span>30891</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30892"></span>30892</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30895"></span>30895</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30897"></span>30897</td>
+<td class="instruction">JR C,<a href="30876.html#30962">30962</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30899"></span>30899</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30902"></span>30902</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30905"></span>30905</td>
+<td class="instruction">LD HL,35933</td>
+<td class="comment-1" rowspan="1">HL=side whose turn it is</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30908"></span>30908</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it a friendly unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30909"></span>30909</td>
+<td class="instruction">JR Z,<a href="30876.html#30932">30932</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30911"></span>30911</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30913"></span>30913</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 0: attack the enemy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30916"></span>30916</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30920"></span>30920</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the current unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30923"></span>30923</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the current unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30925"></span>30925</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30926"></span>30926</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30928"></span>30928</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 3: no attack from on top of another unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30931"></span>30931</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30932"></span>30932</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the friendly unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30935"></span>30935</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Use that as the map code of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30938"></span>30938</td>
+<td class="instruction">LD B,(IX+3)</td>
+<td class="comment-1" rowspan="1">B=friendly unit's size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30941"></span>30941</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30945"></span>30945</td>
+<td class="instruction">LD A,(IX+3)</td>
+<td class="comment-1" rowspan="1">A=current unit's size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30948"></span>30948</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the friendly unit's size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30949"></span>30949</td>
+<td class="instruction">CP 21</td>
+<td class="comment-1" rowspan="1">Is the total less than 21?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30951"></span>30951</td>
+<td class="instruction">JR C,<a href="30876.html#30959">30959</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30953"></span>30953</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">A=4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30955"></span>30955</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 4: too large to squeeze past</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30958"></span>30958</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30959"></span>30959</td>
+<td class="instruction">LD A,(35807)</td>
+<td class="comment-1" rowspan="1">A=map code of the target cell</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30962"></span>30962</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30964"></span>30964</td>
+<td class="instruction">JR C,<a href="30876.html#30984">30984</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30966"></span>30966</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30969"></span>30969</td>
+<td class="instruction">LD A,(IX+10)</td>
+<td class="comment-1" rowspan="1">A=object's obstruction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30972"></span>30972</td>
+<td class="instruction">LD (35808),A</td>
+<td class="comment-1" rowspan="1">Start the cost with it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30975"></span>30975</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30978"></span>30978</td>
+<td class="instruction">LD A,(35757)</td>
+<td class="comment-1" rowspan="1">A=terrain under the objects</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30981"></span>30981</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Use that as the map code of the target cell</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30984"></span>30984</td>
+<td class="instruction">LD A,(35807)</td>
+<td class="comment-1" rowspan="1">A=map code of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30987"></span>30987</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at its terrain record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30990"></span>30990</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30994"></span>30994</td>
+<td class="instruction">LD A,(IX+5)</td>
+<td class="comment-1" rowspan="1">A=unit's movement class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30997"></span>30997</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=movement class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30999"></span>30999</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31000"></span>31000</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Point IY at the movement cost for that class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31002"></span>31002</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">A=movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31005"></span>31005</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it 255 (impassable)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31007"></span>31007</td>
+<td class="instruction">JR NZ,<a href="30876.html#31015">31015</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31009"></span>31009</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31011"></span>31011</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 1: impassable</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31014"></span>31014</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31015"></span>31015</td>
+<td class="instruction">LD HL,35808</td>
+<td class="comment-1" rowspan="1">HL=cost so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31018"></span>31018</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add the movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31019"></span>31019</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31020"></span>31020</td>
+<td class="instruction">LD A,(34192)</td>
+<td class="comment-1" rowspan="1">A=diagonal move flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31023"></span>31023</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is this a diagonal move?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31024"></span>31024</td>
+<td class="instruction">JR Z,<a href="30876.html#31027">31027</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31026"></span>31026</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Add 1 for a diagonal move</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31027"></span>31027</td>
+<td class="instruction">LD A,(37887)</td>
+<td class="comment-1" rowspan="1">A=burdened flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31030"></span>31030</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit burdened?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31031"></span>31031</td>
+<td class="instruction">JR Z,<a href="30876.html#31035">31035</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31033"></span>31033</td>
+<td class="instruction">SLA (HL)</td>
+<td class="comment-1" rowspan="1">Double the cost</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31035"></span>31035</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31038"></span>31038</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Has the unit enough?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31039"></span>31039</td>
+<td class="instruction">JR NC,<a href="30876.html#31047">31047</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31041"></span>31041</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31043"></span>31043</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 2: not enough action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31046"></span>31046</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31047"></span>31047</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">A=5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31049"></span>31049</td>
+<td class="instruction">LD (35809),A</td>
+<td class="comment-1" rowspan="1">Status 5: the move is possible</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31052"></span>31052</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30853.html">30853</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30876">Map</a></td>
+<td class="next">
+Next: <a href="31053.html">31053</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

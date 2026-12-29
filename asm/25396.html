@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 25396</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25356.html">25356</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25396">Map</a></td>
+<td class="next">
+Next: <a href="25450.html">25450</a>
+</td>
+</tr>
+</table>
+<div class="description">25396: AI movement work area</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25450.html">25450</a>, <a href="26258.html">26258</a> and <a href="27475.html">27475</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25396"></span>25396</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Row of the AI unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25397"></span>25397</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Column of the AI unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25398"></span>25398</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Work pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25400"></span>25400</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Work pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25402"></span>25402</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="9">Direction table: (row step, column step) for no move, then the eight neighbours (up-left, up, up-right, left, right, down-left, down, down-right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25404"></span>25404</td>
+<td class="instruction">DEFB 255,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25406"></span>25406</td>
+<td class="instruction">DEFB 255,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25408"></span>25408</td>
+<td class="instruction">DEFB 255,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25410"></span>25410</td>
+<td class="instruction">DEFB 0,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25412"></span>25412</td>
+<td class="instruction">DEFB 0,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25414"></span>25414</td>
+<td class="instruction">DEFB 1,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25416"></span>25416</td>
+<td class="instruction">DEFB 1,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25418"></span>25418</td>
+<td class="instruction">DEFB 1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25420"></span>25420</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="10">Neighbour list: up to ten entries of (row, column, distance or score)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25423"></span>25423</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25426"></span>25426</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25429"></span>25429</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25432"></span>25432</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25435"></span>25435</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25438"></span>25438</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25441"></span>25441</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25444"></span>25444</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25447"></span>25447</td>
+<td class="instruction">DEFB 0,0,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25356.html">25356</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25396">Map</a></td>
+<td class="next">
+Next: <a href="25450.html">25450</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Experiment probe_enemy: Stepping into an enemy droid with a DROID PROBE in use.
+seed 0: firer AP 19->0, enemy constitution 30->31, firer still at (1, 40)
+seed 1: firer AP 19->0, enemy constitution 30->35, firer still at (1, 40)
+seed 2: firer AP 19->0, enemy constitution 30->37, firer still at (1, 40)
+seed 3: firer AP 19->0, enemy constitution 30->31, firer still at (1, 40)
+seed 4: firer AP 19->0, enemy constitution 30->34, firer still at (1, 40)

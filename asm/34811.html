@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34811</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34782.html">34782</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34811">Map</a></td>
+<td class="next">
+Next: <a href="34828.html">34828</a>
+</td>
+</tr>
+</table>
+<div class="description">34811: Point IX at an object type's record</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. The object type records start at <a href="61950.html">61950</a> and are 16 bytes long.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Object code (146-174)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the record (61950+16*(code-146))</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34811"></span>34811</td>
+<td class="instruction">SUB 146</td>
+<td class="comment-1" rowspan="1">A=object number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34813"></span>34813</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="6">HL=16*object number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34815"></span>34815</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34816"></span>34816</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34817"></span>34817</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34818"></span>34818</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34819"></span>34819</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34820"></span>34820</td>
+<td class="instruction">LD IX,61950</td>
+<td class="comment-1" rowspan="1">IX=61950</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34824"></span>34824</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34825"></span>34825</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">IX=address of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34827"></span>34827</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34782.html">34782</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34811">Map</a></td>
+<td class="next">
+Next: <a href="34828.html">34828</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

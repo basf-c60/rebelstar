@@ -1,0 +1,7 @@
+# Experiment shot_terrain: Shots against terrain: Leon Trotsky (laser gun, aimed shots) fires at a piece of terrain in the next cell (so that almost every shot stops on it), 100 shots per kind.
+Terrain of damage class 2 against the laser gun's row 2 gives base damage 12. Destroyed terrain becomes floor (code 0).
+The log gives the fraction destroyed and what each reading of 'one less on each number' predicts: rolls from 0 to 10, 0 to 11 or 0 to 12.
+terrain code 42, toughness 7: 79 of 100 shots destroyed it; predicted for rolls 0-10: 77, 0-11: 81, 0-12: 83 of 100
+terrain code 44, toughness 10: 53 of 100 shots destroyed it; predicted for rolls 0-10: 55, 0-11: 62, 0-12: 67 of 100
+terrain code 105, toughness 12: 46 of 100 shots destroyed it; predicted for rolls 0-10: 37, 0-11: 46, 0-12: 54 of 100
+terrain code 43, toughness 18: 15 of 100 shots destroyed it; predicted for rolls 0-10: 5, 0-11: 10, 0-12: 17 of 100

@@ -1,0 +1,29 @@
+# Experiment arrival_objects: Arrival on a cell that shows an object: the routine at 40547 reads the terrain record of the map code, which for object codes (146 and up)
+lies beyond the 146 terrain records, in the table of objects on the map (62440 + 1460 = 63900).
+The byte read as the movement cost is the one at 62440 + 10 x code + movement class; a cost of 255 blocks the arrival.
+Raider 210's arrival area is filled with one map code and the unit's movement class is set to 0, 1 or 2; the turn is ended and the log says whether the unit arrived.
+Controls: floor (arrives) and wall (does not). Then the byte read is set to 255 by hand.
+area filled with floor, movement class 0: byte read as the cost 2; turn 2; unit arrived: True at (9, 1)
+area filled with floor, movement class 1: byte read as the cost 2; turn 2; unit arrived: True at (9, 1)
+area filled with floor, movement class 2: byte read as the cost 2; turn 2; unit arrived: True at (9, 1)
+area filled with WALL, movement class 0: byte read as the cost 255; turn 2; unit arrived: False at None
+area filled with WALL, movement class 1: byte read as the cost 255; turn 2; unit arrived: False at None
+area filled with WALL, movement class 2: byte read as the cost 255; turn 2; unit arrived: False at None
+area filled with AUTO- RIFLE, movement class 0: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with AUTO- RIFLE, movement class 1: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with AUTO- RIFLE, movement class 2: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with BLAST TORCH, movement class 0: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with BLAST TORCH, movement class 1: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with BLAST TORCH, movement class 2: byte read as the cost 0; turn 2; unit arrived: True at (9, 1)
+area filled with LASER HEAD, movement class 0: byte read as the cost 166; turn 2; unit arrived: True at (9, 1)
+area filled with LASER HEAD, movement class 1: byte read as the cost 24; turn 2; unit arrived: True at (9, 1)
+area filled with LASER HEAD, movement class 2: byte read as the cost 73; turn 2; unit arrived: True at (9, 1)
+area filled with LASER GUN, movement class 0: byte read as the cost 161; turn 2; unit arrived: True at (9, 1)
+area filled with LASER GUN, movement class 1: byte read as the cost 16; turn 2; unit arrived: True at (9, 1)
+area filled with LASER GUN, movement class 2: byte read as the cost 18; turn 2; unit arrived: True at (9, 1)
+area filled with AUTO- RIFLE, movement class 0: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None
+area filled with AUTO- RIFLE, movement class 1: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None
+area filled with AUTO- RIFLE, movement class 2: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None
+area filled with LASER GUN, movement class 0: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None
+area filled with LASER GUN, movement class 1: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None
+area filled with LASER GUN, movement class 2: byte read as the cost 255 (set to 255 by hand); turn 2; unit arrived: False at None

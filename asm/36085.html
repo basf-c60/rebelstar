@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36085</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36059.html">36059</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36085">Map</a></td>
+<td class="next">
+Next: <a href="36098.html">36098</a>
+</td>
+</tr>
+</table>
+<div class="description">36085: Restore the saved cursor position and window origin</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Puts back the view saved by <a href="36098.html">36098</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36085"></span>36085</td>
+<td class="instruction">LD HL,(35934)</td>
+<td class="comment-1" rowspan="1">HL=saved cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36088"></span>36088</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36091"></span>36091</td>
+<td class="instruction">LD HL,(35936)</td>
+<td class="comment-1" rowspan="1">HL=saved window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36094"></span>36094</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36097"></span>36097</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36059.html">36059</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36085">Map</a></td>
+<td class="next">
+Next: <a href="36098.html">36098</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

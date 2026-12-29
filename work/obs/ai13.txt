@@ -1,0 +1,67 @@
+# Experiment ai13: Shoot or take cover? An Operative sees a Raider 6 cells away on open floor; its action points at the start of its turn
+are varied (the maximum stays real). Read from the code (26016-26249): it fires while action points >= snap cost + 3,
+where snap cost = 8 x maximum AP / snap shot rate.
+## unit 220 (type 1): weapon LASER HEAD (148), max AP 12, weapon record [3, 255, 255, 35, 0, 167, 8, 16, 24, 5, 3, 0, 4, 16, 0, 0]
+  AP  2: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  3: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  4: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  5: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  6: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  7: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  8: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  9: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 10: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 11: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 12: ammo spent 2, cells visited 1, final (28, 12), finished True
+## unit 230 (type 2): weapon LASER PISTOL (147), max AP 18, weapon record [3, 255, 255, 16, 2, 168, 16, 32, 2, 1, 1, 0, 3, 40, 0, 0]
+  AP  2: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  3: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  4: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  5: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  6: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  7: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  8: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP  9: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 10: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 11: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 12: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 13: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 14: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 15: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 16: ammo spent 4, cells visited 1, final (28, 12), finished True
+  AP 17: ammo spent 4, cells visited 1, final (28, 12), finished True
+  AP 18: ammo spent 4, cells visited 1, final (28, 12), finished True
+## unit 240 (type 4): weapon ZEEKER (151), max AP 24, weapon record [3, 255, 255, 40, 0, 168, 16, 32, 6, 1, 0, 0, 7, 20, 0, 0]
+  AP  2: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  3: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  4: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  5: ammo spent 0, cells visited 1, final (28, 12), finished True
+  AP  6: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  7: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  8: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  9: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 10: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 11: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP 12: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 13: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 14: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 15: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 16: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 17: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP 18: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 19: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 20: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 21: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 22: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 23: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP 24: ammo spent 4, cells visited 1, final (28, 12), finished True
+## unit 250 (type 3): weapon PISTOL (149), max AP 10, weapon record [3, 255, 255, 55, 0, 169, 20, 40, 30, 2, 1, 0, 3, 40, 0, 0]
+  AP  2: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  3: ammo spent 1, cells visited 1, final (28, 12), finished True
+  AP  4: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP  5: ammo spent 2, cells visited 1, final (28, 12), finished True
+  AP  6: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP  7: ammo spent 3, cells visited 1, final (28, 12), finished True
+  AP  8: ammo spent 4, cells visited 1, final (28, 12), finished True
+  AP  9: ammo spent 4, cells visited 1, final (28, 12), finished True
+  AP 10: ammo spent 5, cells visited 1, final (28, 12), finished True

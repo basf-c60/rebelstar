@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 27475</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27468.html">27468</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27475">Map</a></td>
+<td class="next">
+Next: <a href="27638.html">27638</a>
+</td>
+</tr>
+</table>
+<div class="description">27475: Find the nearby cell from which the fewest enemies can be seen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="25811.html">25811</a> when the unit can see an enemy but cannot afford a shot. For the unit's own cell and its eight neighbours, the routine counts the enemies that could be seen from there (<a href="27111.html">27111</a>), and sorts the cells by that count (<a href="25539.html">25539</a>). Cells the unit cannot see through (and so could not stand in) count as 255.
+</div>
+<div class="paragraph">
+The sort puts the smallest count first, so the cell at the front of the list at <a href="25396.html#25420">25420</a> is the one from which the fewest enemies can be seen: the best cover. If that is the unit's own cell, the 'already in the best cell' flag is set.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27475"></span>27475</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27477"></span>27477</td>
+<td class="instruction">LD (27474),A</td>
+<td class="comment-1" rowspan="1">Clear the 'already in the best cell' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27480"></span>27480</td>
+<td class="instruction">LD HL,25420</td>
+<td class="comment-1" rowspan="1">Point at the neighbour list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27483"></span>27483</td>
+<td class="instruction">LD (27468),HL</td>
+<td class="comment-1" rowspan="1">Set the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27486"></span>27486</td>
+<td class="instruction">LD HL,25402</td>
+<td class="comment-1" rowspan="1">Point at the direction table (starting with 'no move')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27489"></span>27489</td>
+<td class="instruction">LD (27470),HL</td>
+<td class="comment-1" rowspan="1">Set the direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27492"></span>27492</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=AI unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27496"></span>27496</td>
+<td class="instruction">LD (27472),DE</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27500"></span>27500</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=map address of the AI unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27503"></span>27503</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27504"></span>27504</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Take the unit off the map while counting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27506"></span>27506</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27507"></span>27507</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27508"></span>27508</td>
+<td class="instruction">LD B,9</td>
+<td class="comment-1" rowspan="1">B=9 (the unit's cell and its eight neighbours)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27510"></span>27510</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27511"></span>27511</td>
+<td class="instruction">LD HL,(27470)</td>
+<td class="comment-1" rowspan="1">HL=direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27514"></span>27514</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27515"></span>27515</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27516"></span>27516</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27517"></span>27517</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27518"></span>27518</td>
+<td class="instruction">LD (27470),HL</td>
+<td class="comment-1" rowspan="1">Store the direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27521"></span>27521</td>
+<td class="instruction">LD HL,(27468)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27524"></span>27524</td>
+<td class="instruction">LD A,(27472)</td>
+<td class="comment-1" rowspan="1">A=AI unit's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27527"></span>27527</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27528"></span>27528</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27529"></span>27529</td>
+<td class="instruction">LD (35804),A</td>
+<td class="comment-1" rowspan="1">Make it the AI unit's row for the count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27532"></span>27532</td>
+<td class="instruction">LD A,(27473)</td>
+<td class="comment-1" rowspan="1">A=AI unit's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27535"></span>27535</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27536"></span>27536</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27537"></span>27537</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27538"></span>27538</td>
+<td class="instruction">LD (35805),A</td>
+<td class="comment-1" rowspan="1">Make it the AI unit's column for the count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27541"></span>27541</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27542"></span>27542</td>
+<td class="instruction">LD (27468),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27545"></span>27545</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27549"></span>27549</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27552"></span>27552</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27553"></span>27553</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at its terrain record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27556"></span>27556</td>
+<td class="instruction">LD A,(IY+6)</td>
+<td class="comment-1" rowspan="1">A=terrain's line-of-sight flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27559"></span>27559</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Can the unit see through it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27560"></span>27560</td>
+<td class="instruction">JR NZ,<a href="27475.html#27566">27566</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27562"></span>27562</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255 (not a cell to stand in)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27564"></span>27564</td>
+<td class="instruction">JR <a href="27475.html#27582">27582</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27566"></span>27566</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Count the enemies that can be seen from the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27569"></span>27569</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255 (count-1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27571"></span>27571</td>
+<td class="instruction">LD HL,27028</td>
+<td class="comment-1" rowspan="1">Point just before the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27574"></span>27574</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27575"></span>27575</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27576"></span>27576</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Count it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27577"></span>27577</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=row byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27578"></span>27578</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it the end of the list?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27580"></span>27580</td>
+<td class="instruction">JR NZ,<a href="27475.html#27574">27574</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27582"></span>27582</td>
+<td class="instruction">LD HL,(27468)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27585"></span>27585</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1">Store the count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27586"></span>27586</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27587"></span>27587</td>
+<td class="instruction">LD (27468),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27590"></span>27590</td>
+<td class="instruction">LD HL,(27472)</td>
+<td class="comment-1" rowspan="1">HL=AI unit's real position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27593"></span>27593</td>
+<td class="instruction">LD (35804),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27596"></span>27596</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27597"></span>27597</td>
+<td class="instruction">DJNZ <a href="27475.html#27510">27510</a></td>
+<td class="comment-1" rowspan="1">Loop back for all nine cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27599"></span>27599</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27600"></span>27600</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27601"></span>27601</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put the unit back on the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27602"></span>27602</td>
+<td class="instruction">LD HL,25420</td>
+<td class="comment-1" rowspan="2">Sort the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27605"></span>27605</td>
+<td class="instruction">LD (25534),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27608"></span>27608</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="2">There are 9 entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27610"></span>27610</td>
+<td class="instruction">LD (25538),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27613"></span>27613</td>
+<td class="instruction">CALL <a href="25539.html">25539</a></td>
+<td class="comment-1" rowspan="1">Sort them by count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27616"></span>27616</td>
+<td class="instruction">LD A,(35804)</td>
+<td class="comment-1" rowspan="1">A=AI unit's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27619"></span>27619</td>
+<td class="instruction">LD HL,25420</td>
+<td class="comment-1" rowspan="1">HL=row of the first cell in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27622"></span>27622</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Are they the same?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27623"></span>27623</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27624"></span>27624</td>
+<td class="instruction">LD A,(35805)</td>
+<td class="comment-1" rowspan="1">A=AI unit's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27627"></span>27627</td>
+<td class="instruction">LD HL,25421</td>
+<td class="comment-1" rowspan="1">HL=column of the first cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27630"></span>27630</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Are they the same?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27631"></span>27631</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27632"></span>27632</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27634"></span>27634</td>
+<td class="instruction">LD (27474),A</td>
+<td class="comment-1" rowspan="1">Set the 'already in the best cell' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27637"></span>27637</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27468.html">27468</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27475">Map</a></td>
+<td class="next">
+Next: <a href="27638.html">27638</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Experiment ai24: The cover decision in 60 random lay-outs: random wall cells near the droid, one to three Raiders at random cells 5 to 10 cells away.
+Unit 230 (18 maximum action points, snap cost 4) starts its turn with 6 action points (below cost + 3, so the cover rule decides).
+Prediction: the number of Raiders seen from each of the nine cells (its own, then the eight neighbours in the table's order) is counted with the game's own sight routine (27111),
+a wall cell counts as 255, and the cell with the fewest wins, ties going to the earlier cell.  If that is the droid's own cell it fires (a round is used) and stays;
+otherwise it steps there first.  Compared with what the game did.
+41 of 41 lay-outs agree with the prediction (those with no Raider in sight from the droid's own cell are left out)
+  2 Raiders, counts own cell then neighbours [2, 2, 2, 2, 2, 2, 1, 0, 255]; predicted (29, 12); game: first step (29, 12); agree
+  2 Raiders, counts own cell then neighbours [1, 2, 2, 0, 2, 1, 255, 1, 2]; predicted (27, 13); game: first step (27, 13); agree
+  2 Raiders, counts own cell then neighbours [1, 1, 255, 255, 1, 1, 1, 1, 2]; predicted (28, 12); game: stayed and fired 1; agree
+  1 Raiders, counts own cell then neighbours [1, 0, 0, 1, 1, 1, 255, 0, 0]; predicted (27, 11); game: first step (27, 11); agree
+  1 Raiders, counts own cell then neighbours [1, 1, 1, 1, 1, 1, 1, 1, 1]; predicted (28, 12); game: stayed and fired 1; agree
+  2 Raiders, counts own cell then neighbours [2, 2, 1, 255, 2, 2, 0, 1, 2]; predicted (29, 11); game: first step (29, 11); agree
+  2 Raiders, counts own cell then neighbours [2, 1, 1, 1, 255, 1, 255, 255, 255]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [2, 2, 2, 2, 2, 2, 1, 1, 1]; predicted (29, 11); game: first step (29, 11); agree
+  3 Raiders, counts own cell then neighbours [3, 255, 3, 3, 3, 3, 3, 3, 3]; predicted (28, 12); game: stayed and fired 1; agree
+  1 Raiders, counts own cell then neighbours [1, 1, 1, 1, 1, 1, 0, 255, 1]; predicted (29, 11); game: first step (29, 11); agree
+  2 Raiders, counts own cell then neighbours [2, 1, 255, 1, 255, 1, 2, 2, 2]; predicted (27, 11); game: first step (27, 11); agree
+  3 Raiders, counts own cell then neighbours [2, 255, 2, 3, 2, 2, 2, 2, 1]; predicted (29, 13); game: first step (29, 13); agree
+  2 Raiders, counts own cell then neighbours [2, 255, 2, 1, 2, 2, 1, 2, 2]; predicted (27, 13); game: first step (27, 13); agree
+  3 Raiders, counts own cell then neighbours [1, 2, 2, 2, 255, 0, 255, 3, 3]; predicted (28, 13); game: first step (28, 13); agree
+  3 Raiders, counts own cell then neighbours [3, 255, 2, 2, 3, 3, 3, 3, 3]; predicted (27, 12); game: first step (27, 12); agree
+  1 Raiders, counts own cell then neighbours [1, 0, 255, 0, 1, 1, 0, 0, 0]; predicted (27, 11); game: first step (27, 11); agree
+  3 Raiders, counts own cell then neighbours [1, 2, 3, 3, 0, 2, 1, 0, 0]; predicted (28, 11); game: first step (28, 11); agree
+  3 Raiders, counts own cell then neighbours [2, 255, 255, 3, 2, 3, 2, 2, 2]; predicted (28, 12); game: stayed and fired 1; agree
+  3 Raiders, counts own cell then neighbours [1, 2, 3, 1, 1, 1, 0, 255, 2]; predicted (29, 11); game: first step (29, 11); agree
+  3 Raiders, counts own cell then neighbours [1, 0, 255, 0, 1, 1, 1, 2, 2]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [2, 1, 2, 2, 255, 2, 2, 2, 2]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [2, 255, 1, 255, 1, 2, 1, 1, 1]; predicted (27, 12); game: first step (27, 12); agree
+  2 Raiders, counts own cell then neighbours [2, 2, 2, 2, 2, 255, 0, 0, 2]; predicted (29, 11); game: first step (29, 11); agree
+  1 Raiders, counts own cell then neighbours [1, 1, 1, 0, 1, 1, 1, 1, 1]; predicted (27, 13); game: first step (27, 13); agree
+  2 Raiders, counts own cell then neighbours [1, 0, 0, 0, 1, 0, 1, 1, 1]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [1, 1, 1, 2, 1, 1, 1, 1, 1]; predicted (28, 12); game: stayed and fired 1; agree
+  2 Raiders, counts own cell then neighbours [1, 0, 0, 255, 1, 1, 1, 1, 1]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [1, 2, 1, 1, 1, 1, 0, 255, 255]; predicted (29, 11); game: first step (29, 11); agree
+  3 Raiders, counts own cell then neighbours [3, 1, 2, 1, 3, 2, 2, 2, 3]; predicted (27, 11); game: first step (27, 11); agree
+  1 Raiders, counts own cell then neighbours [1, 1, 1, 1, 1, 1, 1, 1, 1]; predicted (28, 12); game: stayed and fired 1; agree
+  3 Raiders, counts own cell then neighbours [1, 2, 2, 3, 1, 1, 1, 0, 0]; predicted (29, 12); game: first step (29, 12); agree
+  1 Raiders, counts own cell then neighbours [1, 0, 255, 0, 1, 1, 0, 1, 1]; predicted (27, 11); game: first step (27, 11); agree
+  3 Raiders, counts own cell then neighbours [2, 3, 3, 2, 2, 2, 3, 3, 2]; predicted (28, 12); game: stayed and fired 1; agree
+  3 Raiders, counts own cell then neighbours [1, 0, 0, 0, 1, 3, 2, 1, 1]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [1, 1, 0, 255, 1, 1, 2, 0, 0]; predicted (27, 12); game: first step (27, 12); agree
+  2 Raiders, counts own cell then neighbours [2, 1, 1, 0, 255, 2, 2, 2, 2]; predicted (27, 13); game: first step (27, 13); agree
+  3 Raiders, counts own cell then neighbours [2, 2, 2, 2, 2, 2, 1, 1, 1]; predicted (29, 11); game: first step (29, 11); agree
+  1 Raiders, counts own cell then neighbours [1, 0, 255, 1, 1, 1, 1, 1, 1]; predicted (27, 11); game: first step (27, 11); agree
+  2 Raiders, counts own cell then neighbours [1, 1, 0, 0, 1, 1, 1, 1, 2]; predicted (27, 12); game: first step (27, 12); agree
+  2 Raiders, counts own cell then neighbours [2, 1, 1, 255, 1, 1, 0, 255, 2]; predicted (29, 11); game: first step (29, 11); agree
+  3 Raiders, counts own cell then neighbours [1, 2, 2, 2, 1, 1, 1, 1, 1]; predicted (28, 12); game: stayed and fired 1; agree

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 28874</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28614.html">28614</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28874">Map</a></td>
+<td class="next">
+Next: <a href="29690.html">29690</a>
+</td>
+</tr>
+</table>
+<div class="description">28874: AI zone closeness table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="26966.html">26966</a>. The routine starts reading one byte before this block (at 28873, the last byte of the zone rectangles). A triangle of factors, one row for each zone from 1 to 39, each row ended by 255 (the first byte is the end of the empty row for zone 0). The row for zone n holds the closeness factors of zones 0 to n-1: 4 for a near zone down to 1 for a far one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28874"></span>28874</td>
+<td class="instruction">DEFB 255,3,255,3,4,255,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28882"></span>28882</td>
+<td class="instruction">DEFB 4,255,4,3,3,4,255,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28890"></span>28890</td>
+<td class="instruction">DEFB 3,3,4,4,255,4,2,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28898"></span>28898</td>
+<td class="instruction">DEFB 3,4,4,255,2,3,4,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28906"></span>28906</td>
+<td class="instruction">DEFB 2,2,1,255,2,3,4,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28914"></span>28914</td>
+<td class="instruction">DEFB 2,2,1,4,255,2,3,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28922"></span>28922</td>
+<td class="instruction">DEFB 3,2,2,1,4,4,255,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28930"></span>28930</td>
+<td class="instruction">DEFB 2,3,2,1,1,1,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28938"></span>28938</td>
+<td class="instruction">DEFB 4,255,1,2,3,2,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28946"></span>28946</td>
+<td class="instruction">DEFB 1,4,3,3,3,255,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28954"></span>28954</td>
+<td class="instruction">DEFB 2,2,1,1,1,3,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28962"></span>28962</td>
+<td class="instruction">DEFB 4,3,255,1,1,2,2,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28970"></span>28970</td>
+<td class="instruction">DEFB 2,1,3,3,3,3,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28978"></span>28978</td>
+<td class="instruction">DEFB 255,3,3,3,4,3,3,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28986"></span>28986</td>
+<td class="instruction">DEFB 2,2,2,1,2,3,3,255</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28994"></span>28994</td>
+<td class="instruction">DEFB 1,2,2,3,2,2,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29002"></span>29002</td>
+<td class="instruction">DEFB 2,2,3,3,3,4,4,255</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29010"></span>29010</td>
+<td class="instruction">DEFB 1,1,1,2,1,2,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29018"></span>29018</td>
+<td class="instruction">DEFB 1,1,1,2,2,3,3,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29026"></span>29026</td>
+<td class="instruction">DEFB 255,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29034"></span>29034</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29042"></span>29042</td>
+<td class="instruction">DEFB 2,4,255,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29050"></span>29050</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29058"></span>29058</td>
+<td class="instruction">DEFB 1,2,2,4,4,255,2,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29066"></span>29066</td>
+<td class="instruction">DEFB 1,1,2,3,3,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29074"></span>29074</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,2,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29082"></span>29082</td>
+<td class="instruction">DEFB 3,255,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29090"></span>29090</td>
+<td class="instruction">DEFB 2,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29098"></span>29098</td>
+<td class="instruction">DEFB 1,2,3,4,3,4,255,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29106"></span>29106</td>
+<td class="instruction">DEFB 1,1,1,2,2,3,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29114"></span>29114</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29122"></span>29122</td>
+<td class="instruction">DEFB 4,3,4,4,255,2,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29130"></span>29130</td>
+<td class="instruction">DEFB 2,3,3,4,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29138"></span>29138</td>
+<td class="instruction">DEFB 1,1,1,2,2,2,3,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29146"></span>29146</td>
+<td class="instruction">DEFB 4,4,4,255,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29154"></span>29154</td>
+<td class="instruction">DEFB 2,2,3,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29162"></span>29162</td>
+<td class="instruction">DEFB 2,2,3,3,3,3,2,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29170"></span>29170</td>
+<td class="instruction">DEFB 4,4,4,255,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29178"></span>29178</td>
+<td class="instruction">DEFB 1,2,2,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29186"></span>29186</td>
+<td class="instruction">DEFB 2,2,3,3,3,2,1,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29194"></span>29194</td>
+<td class="instruction">DEFB 3,4,4,4,255,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29202"></span>29202</td>
+<td class="instruction">DEFB 2,1,2,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29210"></span>29210</td>
+<td class="instruction">DEFB 2,2,3,3,4,4,3,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29218"></span>29218</td>
+<td class="instruction">DEFB 3,3,4,3,4,4,255,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29226"></span>29226</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29234"></span>29234</td>
+<td class="instruction">DEFB 1,1,1,2,2,2,4,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29242"></span>29242</td>
+<td class="instruction">DEFB 2,2,3,3,4,4,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29250"></span>29250</td>
+<td class="instruction">DEFB 4,255,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29258"></span>29258</td>
+<td class="instruction">DEFB 2,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29266"></span>29266</td>
+<td class="instruction">DEFB 2,3,2,2,1,4,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29274"></span>29274</td>
+<td class="instruction">DEFB 4,4,4,4,4,255,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29282"></span>29282</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29290"></span>29290</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29298"></span>29298</td>
+<td class="instruction">DEFB 1,2,2,2,3,3,3,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29306"></span>29306</td>
+<td class="instruction">DEFB 2,4,255,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29314"></span>29314</td>
+<td class="instruction">DEFB 2,2,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29322"></span>29322</td>
+<td class="instruction">DEFB 1,1,2,2,3,2,4,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29330"></span>29330</td>
+<td class="instruction">DEFB 4,4,4,4,4,4,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29338"></span>29338</td>
+<td class="instruction">DEFB 255,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29346"></span>29346</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29354"></span>29354</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29362"></span>29362</td>
+<td class="instruction">DEFB 2,2,2,2,3,4,3,255</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29370"></span>29370</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29378"></span>29378</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29386"></span>29386</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,2,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29394"></span>29394</td>
+<td class="instruction">DEFB 3,2,3,3,3,3,3,255</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29402"></span>29402</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29410"></span>29410</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29418"></span>29418</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,2,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29426"></span>29426</td>
+<td class="instruction">DEFB 3,2,2,2,4,2,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29434"></span>29434</td>
+<td class="instruction">DEFB 255,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29442"></span>29442</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29450"></span>29450</td>
+<td class="instruction">DEFB 3,2,1,1,2,2,2,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29458"></span>29458</td>
+<td class="instruction">DEFB 3,4,3,4,3,3,3,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29466"></span>29466</td>
+<td class="instruction">DEFB 4,4,255,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29474"></span>29474</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29482"></span>29482</td>
+<td class="instruction">DEFB 2,2,4,2,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29490"></span>29490</td>
+<td class="instruction">DEFB 1,2,3,3,3,3,3,3</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29498"></span>29498</td>
+<td class="instruction">DEFB 3,2,4,3,4,255,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29506"></span>29506</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29514"></span>29514</td>
+<td class="instruction">DEFB 1,1,1,1,1,3,2,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29522"></span>29522</td>
+<td class="instruction">DEFB 1,1,1,1,1,2,2,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29530"></span>29530</td>
+<td class="instruction">DEFB 2,2,3,2,2,4,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29538"></span>29538</td>
+<td class="instruction">DEFB 4,255,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29546"></span>29546</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29554"></span>29554</td>
+<td class="instruction">DEFB 2,3,2,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29562"></span>29562</td>
+<td class="instruction">DEFB 1,1,2,2,3,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29570"></span>29570</td>
+<td class="instruction">DEFB 2,2,2,4,4,255,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29578"></span>29578</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29586"></span>29586</td>
+<td class="instruction">DEFB 1,2,2,2,2,4,2,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29594"></span>29594</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,2,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29602"></span>29602</td>
+<td class="instruction">DEFB 2,1,2,1,2,2,2,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29610"></span>29610</td>
+<td class="instruction">DEFB 3,4,255,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29618"></span>29618</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29626"></span>29626</td>
+<td class="instruction">DEFB 1,1,2,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29634"></span>29634</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29642"></span>29642</td>
+<td class="instruction">DEFB 1,1,2,2,2,3,4,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29650"></span>29650</td>
+<td class="instruction">DEFB 255,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29658"></span>29658</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29666"></span>29666</td>
+<td class="instruction">DEFB 3,1,1,1,1,1,1,1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29674"></span>29674</td>
+<td class="instruction">DEFB 1,1,2,2,1,2,1,2</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="29682"></span>29682</td>
+<td class="instruction">DEFB 2,3,3,4,4,4,3,4</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28614.html">28614</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28874">Map</a></td>
+<td class="next">
+Next: <a href="29690.html">29690</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

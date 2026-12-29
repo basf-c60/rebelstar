@@ -1,0 +1,31 @@
+# Experiment ai14: Cover: the droid at (28,12) sees a Raider at (28,18); a wall at (27,13)-(27,15) hides the cell above the droid (27,12).
+Action points at the start of the turn are varied. Prediction from the code: a droid with at least snap cost + 3 action
+points fires; with fewer it steps to the hidden cell and stops; if it cannot afford the step it does nothing.
+## unit 230: max AP 18, snap shot cost 8 x 18 / 32 = 4, fires freely from AP 7
+  AP  2: ammo spent 0, route [(28, 12)]
+  AP  3: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  4: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  5: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  6: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  7: ammo spent 1, route [(28, 12), (27, 11)]
+  AP  8: ammo spent 1, route [(28, 12), (27, 11)]
+  AP  9: ammo spent 1, route [(28, 12), (27, 11)]
+  AP 10: ammo spent 1, route [(28, 12), (27, 11)]
+  AP 11: ammo spent 2, route [(28, 12), (27, 11)]
+  AP 12: ammo spent 2, route [(28, 12), (27, 11)]
+  AP 13: ammo spent 2, route [(28, 12), (27, 11)]
+  AP 14: ammo spent 2, route [(28, 12), (27, 11)]
+  AP 15: ammo spent 3, route [(28, 12), (27, 11)]
+  AP 16: ammo spent 3, route [(28, 12), (27, 11)]
+  AP 17: ammo spent 3, route [(28, 12), (27, 11)]
+  AP 18: ammo spent 3, route [(28, 12), (27, 11)]
+## unit 250: max AP 10, snap shot cost 8 x 10 / 40 = 2, fires freely from AP 5
+  AP  2: ammo spent 0, route [(28, 12)]
+  AP  3: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  4: ammo spent 0, route [(28, 12), (27, 11)]
+  AP  5: ammo spent 1, route [(28, 12), (27, 11)]
+  AP  6: ammo spent 1, route [(28, 12), (27, 11)]
+  AP  7: ammo spent 2, route [(28, 12), (27, 11)]
+  AP  8: ammo spent 2, route [(28, 12), (27, 11)]
+  AP  9: ammo spent 3, route [(28, 12), (27, 11)]
+  AP 10: ammo spent 3, route [(28, 12), (27, 11)]

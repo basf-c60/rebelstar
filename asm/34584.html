@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34584</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34556.html">34556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34584">Map</a></td>
+<td class="next">
+Next: <a href="34611.html">34611</a>
+</td>
+</tr>
+</table>
+<div class="description">34584: Draw the map tile under the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="34024.html">34024</a> and <a href="34502.html">34502</a> (which uses the entry point at <a href="34584.html#34598">34598</a>). In fire mode the box cursor is flashed instead (<a href="32906.html">32906</a>).
+</div>
+<div class="paragraph">
+The entry point at <a href="34584.html#34598">34598</a> draws the map tile for a tile position HL in the map window whose origin is DE.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was UNPRIN (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34584"></span>34584</td>
+<td class="instruction">LD A,(33023)</td>
+<td class="comment-1" rowspan="1">A=fire mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34587"></span>34587</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the game in fire mode?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34588"></span>34588</td>
+<td class="instruction">JP NZ,<a href="32906.html">32906</a></td>
+<td class="comment-1" rowspan="1">Flash the box cursor instead if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34591"></span>34591</td>
+<td class="instruction">LD DE,(33464)</td>
+<td class="comment-1" rowspan="1">DE=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34595"></span>34595</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34598"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="34502.html">34502</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34598"></span>34598</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">[UP2] Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34601"></span>34601</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34602"></span>34602</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34603"></span>34603</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34606"></span>34606</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34607"></span>34607</td>
+<td class="instruction">CALL <a href="30620.html">30620</a></td>
+<td class="comment-1" rowspan="1">Draw the tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34610"></span>34610</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34556.html">34556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34584">Map</a></td>
+<td class="next">
+Next: <a href="34611.html">34611</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

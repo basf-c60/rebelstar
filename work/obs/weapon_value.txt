@@ -1,0 +1,258 @@
+# Experiment weapon_value: What is each weapon worth? Real shots fired by the game's own fire mode, 250 for each case, at a target standing on open floor 1, 3, 6 or 9 cells away in the same row.
+Firer: Leon Trotsky (201, weapon skill 2, the middle of the Raiders' range) for the hand weapons and the Raiders' combat droid (208, skill 0) for the BLAST TORCH; both with 20 action
+points. Targets with their own armour and size: Sentry droid 220, android 230, patrol droid 240, master droid 250, and a human (202) for the 2 Players game; constitution set to 250 so
+that all the damage is counted. The PISTOL is the 2 Players one (its record is copied in; the firing code is the same). For each shot the random pool, the R register and the frame counter
+are set at random. The shot is run to the end of the fire routine (39899). Logged: cost, shots a turn (20 action points, no moving), share of the shots that did damage, mean damage a shot
+(misses count 0), mean damage a turn, and the average number of whole turns needed to kill the target from full constitution (worked out by drawing from the damages seen).
+LASER GUN | Sentry droid | 1 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 243 of 250 did damage, mean damage a shot 13.72, a turn 13.7, largest 30, turns to kill 4.2
+LASER GUN | Sentry droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 237 of 250 did damage, mean damage a shot 12.52, a turn 25.0, largest 30, turns to kill 2.5
+LASER GUN | Sentry droid | 3 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 233 of 250 did damage, mean damage a shot 12.78, a turn 12.8, largest 29, turns to kill 4.6
+LASER GUN | Sentry droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 215 of 250 did damage, mean damage a shot 11.76, a turn 23.5, largest 30, turns to kill 2.7
+LASER GUN | Sentry droid | 6 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 196 of 250 did damage, mean damage a shot 10.16, a turn 10.2, largest 29, turns to kill 5.7
+LASER GUN | Sentry droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 144 of 250 did damage, mean damage a shot 7.54, a turn 15.1, largest 29, turns to kill 4.0
+LASER GUN | Sentry droid | 9 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 161 of 250 did damage, mean damage a shot 9.08, a turn 9.1, largest 29, turns to kill 6.4
+LASER GUN | Sentry droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 117 of 250 did damage, mean damage a shot 6.51, a turn 13.0, largest 30, turns to kill 4.7
+LASER GUN | android | 1 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 250 of 250 did damage, mean damage a shot 16.54, a turn 16.5, largest 34, turns to kill 2.8
+LASER GUN | android | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 249 of 250 did damage, mean damage a shot 16.63, a turn 33.3, largest 34, turns to kill 1.6
+LASER GUN | android | 3 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 227 of 250 did damage, mean damage a shot 14.79, a turn 14.8, largest 33, turns to kill 3.1
+LASER GUN | android | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 212 of 250 did damage, mean damage a shot 14.09, a turn 28.2, largest 33, turns to kill 1.8
+LASER GUN | android | 6 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 183 of 250 did damage, mean damage a shot 12.29, a turn 12.3, largest 34, turns to kill 3.7
+LASER GUN | android | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 136 of 250 did damage, mean damage a shot 8.96, a turn 17.9, largest 34, turns to kill 2.8
+LASER GUN | android | 9 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 142 of 250 did damage, mean damage a shot 9.80, a turn 9.8, largest 33, turns to kill 4.7
+LASER GUN | android | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 106 of 250 did damage, mean damage a shot 6.93, a turn 13.9, largest 32, turns to kill 3.6
+LASER GUN | patrol droid | 1 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 238 of 250 did damage, mean damage a shot 16.60, a turn 16.6, largest 34, turns to kill 1.2
+LASER GUN | patrol droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 214 of 250 did damage, mean damage a shot 14.69, a turn 29.4, largest 33, turns to kill 1.1
+LASER GUN | patrol droid | 3 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 177 of 250 did damage, mean damage a shot 11.56, a turn 11.6, largest 34, turns to kill 1.6
+LASER GUN | patrol droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 132 of 250 did damage, mean damage a shot 8.44, a turn 16.9, largest 32, turns to kill 1.4
+LASER GUN | patrol droid | 6 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 124 of 250 did damage, mean damage a shot 8.26, a turn 8.3, largest 32, turns to kill 2.3
+LASER GUN | patrol droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 94 of 250 did damage, mean damage a shot 6.46, a turn 12.9, largest 33, turns to kill 1.8
+LASER GUN | patrol droid | 9 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 107 of 250 did damage, mean damage a shot 7.34, a turn 7.3, largest 34, turns to kill 2.5
+LASER GUN | patrol droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 63 of 250 did damage, mean damage a shot 3.96, a turn 7.9, largest 29, turns to kill 2.5
+LASER GUN | master droid | 1 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 213 of 250 did damage, mean damage a shot 9.14, a turn 9.1, largest 25, turns to kill 13.9
+LASER GUN | master droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 214 of 250 did damage, mean damage a shot 9.10, a turn 18.2, largest 25, turns to kill 7.2
+LASER GUN | master droid | 3 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 219 of 250 did damage, mean damage a shot 9.26, a turn 9.3, largest 26, turns to kill 13.7
+LASER GUN | master droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 217 of 250 did damage, mean damage a shot 9.34, a turn 18.7, largest 24, turns to kill 7.0
+LASER GUN | master droid | 6 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 207 of 250 did damage, mean damage a shot 8.88, a turn 8.9, largest 24, turns to kill 14.3
+LASER GUN | master droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 171 of 250 did damage, mean damage a shot 6.93, a turn 13.9, largest 25, turns to kill 9.4
+LASER GUN | master droid | 9 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 180 of 250 did damage, mean damage a shot 8.13, a turn 8.1, largest 26, turns to kill 15.7
+LASER GUN | master droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 139 of 250 did damage, mean damage a shot 5.75, a turn 11.5, largest 23, turns to kill 11.2
+LASER GUN | human | 1 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 249 of 250 did damage, mean damage a shot 21.80, a turn 21.8, largest 42, turns to kill 1.9
+LASER GUN | human | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 20.60, a turn 41.2, largest 43, turns to kill 1.2
+LASER GUN | human | 3 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 237 of 250 did damage, mean damage a shot 19.26, a turn 19.3, largest 42, turns to kill 2.1
+LASER GUN | human | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 216 of 250 did damage, mean damage a shot 18.82, a turn 37.6, largest 43, turns to kill 1.3
+LASER GUN | human | 6 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 188 of 250 did damage, mean damage a shot 17.50, a turn 17.5, largest 43, turns to kill 2.4
+LASER GUN | human | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 128 of 250 did damage, mean damage a shot 10.12, a turn 20.2, largest 42, turns to kill 2.3
+LASER GUN | human | 9 cells | aimed | skill own: chance 32, cost 20, shots a turn 1, 133 of 250 did damage, mean damage a shot 11.57, a turn 11.6, largest 41, turns to kill 3.5
+LASER GUN | human | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 97 of 250 did damage, mean damage a shot 7.72, a turn 15.4, largest 41, turns to kill 2.9
+LASER PISTOL | Sentry droid | 1 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 230 of 250 did damage, mean damage a shot 9.55, a turn 19.1, largest 24, turns to kill 3.2
+LASER PISTOL | Sentry droid | 1 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 226 of 250 did damage, mean damage a shot 9.54, a turn 38.1, largest 24, turns to kill 1.9
+LASER PISTOL | Sentry droid | 3 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 231 of 250 did damage, mean damage a shot 10.09, a turn 20.2, largest 24, turns to kill 3.1
+LASER PISTOL | Sentry droid | 3 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 218 of 250 did damage, mean damage a shot 9.47, a turn 37.9, largest 24, turns to kill 1.9
+LASER PISTOL | Sentry droid | 6 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 149 of 250 did damage, mean damage a shot 6.18, a turn 12.4, largest 23, turns to kill 4.8
+LASER PISTOL | Sentry droid | 6 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 124 of 250 did damage, mean damage a shot 5.35, a turn 21.4, largest 23, turns to kill 3.0
+LASER PISTOL | Sentry droid | 9 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 134 of 250 did damage, mean damage a shot 5.66, a turn 11.3, largest 22, turns to kill 5.2
+LASER PISTOL | Sentry droid | 9 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 83 of 250 did damage, mean damage a shot 3.34, a turn 13.4, largest 24, turns to kill 4.6
+LASER PISTOL | android | 1 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 14.12, a turn 28.2, largest 27, turns to kill 1.8
+LASER PISTOL | android | 1 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 250 of 250 did damage, mean damage a shot 13.17, a turn 52.7, largest 26, turns to kill 1.1
+LASER PISTOL | android | 3 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 213 of 250 did damage, mean damage a shot 12.08, a turn 24.2, largest 27, turns to kill 2.1
+LASER PISTOL | android | 3 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 203 of 250 did damage, mean damage a shot 11.01, a turn 44.0, largest 28, turns to kill 1.3
+LASER PISTOL | android | 6 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 128 of 250 did damage, mean damage a shot 6.80, a turn 13.6, largest 28, turns to kill 3.4
+LASER PISTOL | android | 6 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 120 of 250 did damage, mean damage a shot 6.55, a turn 26.2, largest 26, turns to kill 2.0
+LASER PISTOL | android | 9 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 117 of 250 did damage, mean damage a shot 6.31, a turn 12.6, largest 28, turns to kill 3.7
+LASER PISTOL | android | 9 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 68 of 250 did damage, mean damage a shot 3.70, a turn 14.8, largest 26, turns to kill 3.3
+LASER PISTOL | patrol droid | 1 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 222 of 250 did damage, mean damage a shot 12.26, a turn 24.5, largest 27, turns to kill 1.1
+LASER PISTOL | patrol droid | 1 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 211 of 250 did damage, mean damage a shot 11.17, a turn 44.7, largest 27, turns to kill 1.0
+LASER PISTOL | patrol droid | 3 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 140 of 250 did damage, mean damage a shot 7.85, a turn 15.7, largest 28, turns to kill 1.3
+LASER PISTOL | patrol droid | 3 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 117 of 250 did damage, mean damage a shot 6.22, a turn 24.9, largest 25, turns to kill 1.1
+LASER PISTOL | patrol droid | 6 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 110 of 250 did damage, mean damage a shot 6.16, a turn 12.3, largest 26, turns to kill 1.6
+LASER PISTOL | patrol droid | 6 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 77 of 250 did damage, mean damage a shot 4.10, a turn 16.4, largest 28, turns to kill 1.4
+LASER PISTOL | patrol droid | 9 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 85 of 250 did damage, mean damage a shot 4.77, a turn 9.5, largest 27, turns to kill 2.0
+LASER PISTOL | patrol droid | 9 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 58 of 250 did damage, mean damage a shot 3.33, a turn 13.3, largest 27, turns to kill 1.7
+LASER PISTOL | master droid | 1 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 191 of 250 did damage, mean damage a shot 6.38, a turn 12.8, largest 20, turns to kill 10.1
+LASER PISTOL | master droid | 1 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 194 of 250 did damage, mean damage a shot 6.10, a turn 24.4, largest 19, turns to kill 5.5
+LASER PISTOL | master droid | 3 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 192 of 250 did damage, mean damage a shot 6.48, a turn 13.0, largest 20, turns to kill 9.9
+LASER PISTOL | master droid | 3 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 201 of 250 did damage, mean damage a shot 6.44, a turn 25.7, largest 20, turns to kill 5.2
+LASER PISTOL | master droid | 6 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 182 of 250 did damage, mean damage a shot 5.88, a turn 11.8, largest 19, turns to kill 10.9
+LASER PISTOL | master droid | 6 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 147 of 250 did damage, mean damage a shot 4.67, a turn 18.7, largest 20, turns to kill 7.1
+LASER PISTOL | master droid | 9 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 143 of 250 did damage, mean damage a shot 4.39, a turn 8.8, largest 18, turns to kill 14.4
+LASER PISTOL | master droid | 9 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 116 of 250 did damage, mean damage a shot 3.16, a turn 12.6, largest 19, turns to kill 10.3
+LASER PISTOL | human | 1 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 248 of 250 did damage, mean damage a shot 14.72, a turn 29.4, largest 30, turns to kill 1.5
+LASER PISTOL | human | 1 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 250 of 250 did damage, mean damage a shot 15.50, a turn 62.0, largest 30, turns to kill 1.0
+LASER PISTOL | human | 3 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 219 of 250 did damage, mean damage a shot 13.05, a turn 26.1, largest 32, turns to kill 1.7
+LASER PISTOL | human | 3 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 183 of 250 did damage, mean damage a shot 11.90, a turn 47.6, largest 31, turns to kill 1.2
+LASER PISTOL | human | 6 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 159 of 250 did damage, mean damage a shot 10.40, a turn 20.8, largest 30, turns to kill 2.1
+LASER PISTOL | human | 6 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 122 of 250 did damage, mean damage a shot 7.44, a turn 29.7, largest 31, turns to kill 1.6
+LASER PISTOL | human | 9 cells | aimed | skill own: chance 20, cost 10, shots a turn 2, 116 of 250 did damage, mean damage a shot 6.99, a turn 14.0, largest 29, turns to kill 3.0
+LASER PISTOL | human | 9 cells | snap | skill own: chance 10, cost 5, shots a turn 4, 87 of 250 did damage, mean damage a shot 5.03, a turn 20.1, largest 29, turns to kill 2.3
+PHOTON | Sentry droid | 1 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 246 of 250 did damage, mean damage a shot 18.38, a turn 73.5, largest 39, turns to kill 1.1
+PHOTON | Sentry droid | 1 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 244 of 250 did damage, mean damage a shot 18.16, a turn 181.6, largest 40, turns to kill 1.0
+PHOTON | Sentry droid | 3 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 209 of 250 did damage, mean damage a shot 15.67, a turn 62.7, largest 38, turns to kill 1.3
+PHOTON | Sentry droid | 3 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 208 of 250 did damage, mean damage a shot 14.33, a turn 143.3, largest 40, turns to kill 1.0
+PHOTON | Sentry droid | 6 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 127 of 250 did damage, mean damage a shot 9.16, a turn 36.6, largest 40, turns to kill 2.0
+PHOTON | Sentry droid | 6 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 109 of 250 did damage, mean damage a shot 8.12, a turn 81.2, largest 36, turns to kill 1.2
+PHOTON | Sentry droid | 9 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 98 of 250 did damage, mean damage a shot 7.28, a turn 29.1, largest 39, turns to kill 2.5
+PHOTON | Sentry droid | 9 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 68 of 250 did damage, mean damage a shot 5.01, a turn 50.1, largest 38, turns to kill 1.6
+PHOTON | android | 1 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 250 of 250 did damage, mean damage a shot 21.89, a turn 87.6, largest 43, turns to kill 1.0
+PHOTON | android | 1 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 250 of 250 did damage, mean damage a shot 22.68, a turn 226.8, largest 44, turns to kill 1.0
+PHOTON | android | 3 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 209 of 250 did damage, mean damage a shot 18.57, a turn 74.3, largest 42, turns to kill 1.1
+PHOTON | android | 3 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 197 of 250 did damage, mean damage a shot 17.18, a turn 171.8, largest 43, turns to kill 1.0
+PHOTON | android | 6 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 105 of 250 did damage, mean damage a shot 9.27, a turn 37.1, largest 41, turns to kill 1.7
+PHOTON | android | 6 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 96 of 250 did damage, mean damage a shot 8.30, a turn 83.0, largest 42, turns to kill 1.1
+PHOTON | android | 9 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 90 of 250 did damage, mean damage a shot 7.60, a turn 30.4, largest 42, turns to kill 2.0
+PHOTON | android | 9 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 56 of 250 did damage, mean damage a shot 4.44, a turn 44.4, largest 44, turns to kill 1.6
+PHOTON | patrol droid | 1 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 209 of 250 did damage, mean damage a shot 17.76, a turn 71.1, largest 44, turns to kill 1.0
+PHOTON | patrol droid | 1 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 201 of 250 did damage, mean damage a shot 18.40, a turn 184.0, largest 42, turns to kill 1.0
+PHOTON | patrol droid | 3 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 120 of 250 did damage, mean damage a shot 9.94, a turn 39.8, largest 41, turns to kill 1.1
+PHOTON | patrol droid | 3 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 99 of 250 did damage, mean damage a shot 8.42, a turn 84.2, largest 42, turns to kill 1.0
+PHOTON | patrol droid | 6 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 53 of 250 did damage, mean damage a shot 4.87, a turn 19.5, largest 43, turns to kill 1.8
+PHOTON | patrol droid | 6 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 56 of 250 did damage, mean damage a shot 5.31, a turn 53.1, largest 38, turns to kill 1.1
+PHOTON | patrol droid | 9 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 50 of 250 did damage, mean damage a shot 4.03, a turn 16.1, largest 37, turns to kill 1.7
+PHOTON | patrol droid | 9 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 39 of 250 did damage, mean damage a shot 3.18, a turn 31.8, largest 35, turns to kill 1.3
+PHOTON | master droid | 1 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 231 of 250 did damage, mean damage a shot 14.14, a turn 56.5, largest 36, turns to kill 2.7
+PHOTON | master droid | 1 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 221 of 250 did damage, mean damage a shot 13.96, a turn 139.6, largest 36, turns to kill 1.2
+PHOTON | master droid | 3 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 226 of 250 did damage, mean damage a shot 13.38, a turn 53.5, largest 34, turns to kill 2.8
+PHOTON | master droid | 3 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 225 of 250 did damage, mean damage a shot 14.24, a turn 142.4, largest 36, turns to kill 1.2
+PHOTON | master droid | 6 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 187 of 250 did damage, mean damage a shot 11.64, a turn 46.5, largest 33, turns to kill 3.2
+PHOTON | master droid | 6 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 176 of 250 did damage, mean damage a shot 11.05, a turn 110.5, largest 36, turns to kill 1.6
+PHOTON | master droid | 9 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 119 of 250 did damage, mean damage a shot 7.64, a turn 30.6, largest 35, turns to kill 4.6
+PHOTON | master droid | 9 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 110 of 250 did damage, mean damage a shot 6.49, a turn 64.9, largest 35, turns to kill 2.4
+PHOTON | human | 1 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 250 of 250 did damage, mean damage a shot 25.58, a turn 102.3, largest 50, turns to kill 1.0
+PHOTON | human | 1 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 248 of 250 did damage, mean damage a shot 24.39, a turn 243.9, largest 52, turns to kill 1.0
+PHOTON | human | 3 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 201 of 250 did damage, mean damage a shot 20.94, a turn 83.8, largest 50, turns to kill 1.0
+PHOTON | human | 3 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 179 of 250 did damage, mean damage a shot 19.05, a turn 190.5, largest 50, turns to kill 1.0
+PHOTON | human | 6 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 120 of 250 did damage, mean damage a shot 12.31, a turn 49.2, largest 50, turns to kill 1.3
+PHOTON | human | 6 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 112 of 250 did damage, mean damage a shot 10.64, a turn 106.4, largest 50, turns to kill 1.0
+PHOTON | human | 9 cells | aimed | skill own: chance 8, cost 5, shots a turn 4, 73 of 250 did damage, mean damage a shot 7.29, a turn 29.2, largest 50, turns to kill 1.9
+PHOTON | human | 9 cells | snap | skill own: chance 4, cost 2, shots a turn 10, 66 of 250 did damage, mean damage a shot 7.20, a turn 72.0, largest 52, turns to kill 1.2
+BLAST TORCH | Sentry droid | 1 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 250 of 250 did damage, mean damage a shot 68.59, a turn 68.6, largest 133, turns to kill 1.3
+BLAST TORCH | Sentry droid | 1 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 64.70, a turn 129.4, largest 129, turns to kill 1.0
+BLAST TORCH | Sentry droid | 3 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 249 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0, 1 hung
+BLAST TORCH | Sentry droid | 3 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | Sentry droid | 6 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | Sentry droid | 6 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | Sentry droid | 9 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | Sentry droid | 9 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 1 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 250 of 250 did damage, mean damage a shot 69.08, a turn 69.1, largest 136, turns to kill 1.2
+BLAST TORCH | android | 1 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 71.34, a turn 142.7, largest 135, turns to kill 1.0
+BLAST TORCH | android | 3 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 3 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 6 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 6 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 9 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | android | 9 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | patrol droid | 1 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 250 of 250 did damage, mean damage a shot 68.93, a turn 68.9, largest 135, turns to kill 1.0
+BLAST TORCH | patrol droid | 1 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 246 of 250 did damage, mean damage a shot 68.90, a turn 137.8, largest 136, turns to kill 1.0
+BLAST TORCH | patrol droid | 3 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | patrol droid | 3 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | patrol droid | 6 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | patrol droid | 6 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | patrol droid | 9 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 249 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0, 1 hung
+BLAST TORCH | patrol droid | 9 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 1 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 244 of 249 did damage, mean damage a shot 61.34, a turn 61.3, largest 130, turns to kill 2.6, 1 hung
+BLAST TORCH | master droid | 1 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 247 of 250 did damage, mean damage a shot 61.36, a turn 122.7, largest 126, turns to kill 1.5
+BLAST TORCH | master droid | 3 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 3 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 6 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 6 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 9 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | master droid | 9 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | human | 1 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 249 of 250 did damage, mean damage a shot 59.19, a turn 59.2, largest 114, turns to kill 1.1
+BLAST TORCH | human | 1 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 58.81, a turn 117.6, largest 114, turns to kill 1.0
+BLAST TORCH | human | 3 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | human | 3 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | human | 6 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 248 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0, 2 hung
+BLAST TORCH | human | 6 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | human | 9 cells | aimed | skill own: chance 85, cost 14, shots a turn 1, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+BLAST TORCH | human | 9 cells | snap | skill own: chance 42, cost 10, shots a turn 2, 0 of 250 did damage, mean damage a shot 0.00, a turn 0.0, largest 0, turns to kill 200.0
+AUTO-RIFLE | Sentry droid | 1 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 247 of 250 did damage, mean damage a shot 19.86, a turn 19.9, largest 41, turns to kill 3.1
+AUTO-RIFLE | Sentry droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 243 of 250 did damage, mean damage a shot 19.81, a turn 39.6, largest 42, turns to kill 1.8
+AUTO-RIFLE | Sentry droid | 3 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 231 of 250 did damage, mean damage a shot 17.70, a turn 17.7, largest 41, turns to kill 3.4
+AUTO-RIFLE | Sentry droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 225 of 250 did damage, mean damage a shot 15.98, a turn 32.0, largest 40, turns to kill 2.2
+AUTO-RIFLE | Sentry droid | 6 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 196 of 250 did damage, mean damage a shot 12.73, a turn 12.7, largest 38, turns to kill 4.8
+AUTO-RIFLE | Sentry droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 159 of 250 did damage, mean damage a shot 10.88, a turn 21.8, largest 36, turns to kill 3.0
+AUTO-RIFLE | Sentry droid | 9 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 158 of 250 did damage, mean damage a shot 10.19, a turn 10.2, largest 33, turns to kill 5.9
+AUTO-RIFLE | Sentry droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 104 of 250 did damage, mean damage a shot 6.02, a turn 12.0, largest 33, turns to kill 5.2
+AUTO-RIFLE | android | 1 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 250 of 250 did damage, mean damage a shot 24.23, a turn 24.2, largest 46, turns to kill 2.1
+AUTO-RIFLE | android | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 23.84, a turn 47.7, largest 48, turns to kill 1.2
+AUTO-RIFLE | android | 3 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 235 of 250 did damage, mean damage a shot 20.83, a turn 20.8, largest 46, turns to kill 2.3
+AUTO-RIFLE | android | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 201 of 250 did damage, mean damage a shot 16.32, a turn 32.6, largest 43, turns to kill 1.7
+AUTO-RIFLE | android | 6 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 190 of 250 did damage, mean damage a shot 15.58, a turn 15.6, largest 42, turns to kill 3.1
+AUTO-RIFLE | android | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 146 of 250 did damage, mean damage a shot 11.79, a turn 23.6, largest 42, turns to kill 2.3
+AUTO-RIFLE | android | 9 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 160 of 250 did damage, mean damage a shot 12.36, a turn 12.4, largest 38, turns to kill 3.8
+AUTO-RIFLE | android | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 107 of 250 did damage, mean damage a shot 8.11, a turn 16.2, largest 34, turns to kill 3.1
+AUTO-RIFLE | patrol droid | 1 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 237 of 250 did damage, mean damage a shot 21.60, a turn 21.6, largest 48, turns to kill 1.1
+AUTO-RIFLE | patrol droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 218 of 250 did damage, mean damage a shot 20.10, a turn 40.2, largest 47, turns to kill 1.0
+AUTO-RIFLE | patrol droid | 3 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 177 of 250 did damage, mean damage a shot 15.52, a turn 15.5, largest 45, turns to kill 1.6
+AUTO-RIFLE | patrol droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 136 of 250 did damage, mean damage a shot 12.26, a turn 24.5, largest 43, turns to kill 1.3
+AUTO-RIFLE | patrol droid | 6 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 119 of 250 did damage, mean damage a shot 10.13, a turn 10.1, largest 41, turns to kill 2.3
+AUTO-RIFLE | patrol droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 86 of 250 did damage, mean damage a shot 6.74, a turn 13.5, largest 40, turns to kill 1.9
+AUTO-RIFLE | patrol droid | 9 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 126 of 250 did damage, mean damage a shot 9.80, a turn 9.8, largest 36, turns to kill 2.1
+AUTO-RIFLE | patrol droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 80 of 250 did damage, mean damage a shot 6.11, a turn 12.2, largest 35, turns to kill 2.0
+AUTO-RIFLE | master droid | 1 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 223 of 250 did damage, mean damage a shot 15.13, a turn 15.1, largest 39, turns to kill 8.6
+AUTO-RIFLE | master droid | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 227 of 250 did damage, mean damage a shot 16.08, a turn 32.2, largest 39, turns to kill 4.3
+AUTO-RIFLE | master droid | 3 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 223 of 250 did damage, mean damage a shot 13.84, a turn 13.8, largest 35, turns to kill 9.4
+AUTO-RIFLE | master droid | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 226 of 250 did damage, mean damage a shot 14.35, a turn 28.7, largest 35, turns to kill 4.8
+AUTO-RIFLE | master droid | 6 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 217 of 250 did damage, mean damage a shot 12.80, a turn 12.8, largest 34, turns to kill 10.1
+AUTO-RIFLE | master droid | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 203 of 250 did damage, mean damage a shot 11.99, a turn 24.0, largest 32, turns to kill 5.6
+AUTO-RIFLE | master droid | 9 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 189 of 250 did damage, mean damage a shot 9.76, a turn 9.8, largest 29, turns to kill 13.1
+AUTO-RIFLE | master droid | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 150 of 250 did damage, mean damage a shot 7.70, a turn 15.4, largest 29, turns to kill 8.6
+AUTO-RIFLE | human | 1 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 250 of 250 did damage, mean damage a shot 22.54, a turn 22.5, largest 47, turns to kill 1.9
+AUTO-RIFLE | human | 1 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 250 of 250 did damage, mean damage a shot 24.06, a turn 48.1, largest 47, turns to kill 1.1
+AUTO-RIFLE | human | 3 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 235 of 250 did damage, mean damage a shot 21.41, a turn 21.4, largest 44, turns to kill 1.9
+AUTO-RIFLE | human | 3 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 212 of 250 did damage, mean damage a shot 19.29, a turn 38.6, largest 42, turns to kill 1.3
+AUTO-RIFLE | human | 6 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 184 of 250 did damage, mean damage a shot 14.75, a turn 14.7, largest 42, turns to kill 2.7
+AUTO-RIFLE | human | 6 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 142 of 250 did damage, mean damage a shot 12.22, a turn 24.4, largest 42, turns to kill 1.9
+AUTO-RIFLE | human | 9 cells | aimed | skill own: chance 33, cost 16, shots a turn 1, 147 of 250 did damage, mean damage a shot 11.05, a turn 11.0, largest 36, turns to kill 3.6
+AUTO-RIFLE | human | 9 cells | snap | skill own: chance 16, cost 10, shots a turn 2, 112 of 250 did damage, mean damage a shot 8.48, a turn 17.0, largest 36, turns to kill 2.6
+PISTOL (2 Players) | Sentry droid | 1 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 238 of 250 did damage, mean damage a shot 13.81, a turn 13.8, largest 30, turns to kill 4.2
+PISTOL (2 Players) | Sentry droid | 1 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 234 of 250 did damage, mean damage a shot 13.53, a turn 40.6, largest 31, turns to kill 1.8
+PISTOL (2 Players) | Sentry droid | 3 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 210 of 250 did damage, mean damage a shot 10.82, a turn 10.8, largest 27, turns to kill 5.3
+PISTOL (2 Players) | Sentry droid | 3 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 206 of 250 did damage, mean damage a shot 9.80, a turn 29.4, largest 27, turns to kill 2.3
+PISTOL (2 Players) | Sentry droid | 6 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 144 of 250 did damage, mean damage a shot 5.98, a turn 6.0, largest 24, turns to kill 9.4
+PISTOL (2 Players) | Sentry droid | 6 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 117 of 250 did damage, mean damage a shot 4.84, a turn 14.5, largest 24, turns to kill 4.2
+PISTOL (2 Players) | Sentry droid | 9 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 103 of 250 did damage, mean damage a shot 3.24, a turn 3.2, largest 19, turns to kill 17.0
+PISTOL (2 Players) | Sentry droid | 9 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 89 of 250 did damage, mean damage a shot 2.89, a turn 8.7, largest 18, turns to kill 6.7
+PISTOL (2 Players) | android | 1 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 250 of 250 did damage, mean damage a shot 18.47, a turn 18.5, largest 36, turns to kill 2.5
+PISTOL (2 Players) | android | 1 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 248 of 250 did damage, mean damage a shot 17.80, a turn 53.4, largest 34, turns to kill 1.1
+PISTOL (2 Players) | android | 3 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 197 of 250 did damage, mean damage a shot 12.31, a turn 12.3, largest 30, turns to kill 3.6
+PISTOL (2 Players) | android | 3 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 195 of 250 did damage, mean damage a shot 11.48, a turn 34.4, largest 30, turns to kill 1.6
+PISTOL (2 Players) | android | 6 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 114 of 250 did damage, mean damage a shot 5.98, a turn 6.0, largest 27, turns to kill 7.2
+PISTOL (2 Players) | android | 6 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 95 of 250 did damage, mean damage a shot 5.14, a turn 15.4, largest 27, turns to kill 3.2
+PISTOL (2 Players) | android | 9 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 100 of 250 did damage, mean damage a shot 4.16, a turn 4.2, largest 22, turns to kill 9.9
+PISTOL (2 Players) | android | 9 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 70 of 250 did damage, mean damage a shot 3.16, a turn 9.5, largest 21, turns to kill 4.8
+PISTOL (2 Players) | patrol droid | 1 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 218 of 250 did damage, mean damage a shot 15.94, a turn 15.9, largest 35, turns to kill 1.3
+PISTOL (2 Players) | patrol droid | 1 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 203 of 250 did damage, mean damage a shot 13.77, a turn 41.3, largest 34, turns to kill 1.0
+PISTOL (2 Players) | patrol droid | 3 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 120 of 250 did damage, mean damage a shot 7.34, a turn 7.3, largest 32, turns to kill 2.4
+PISTOL (2 Players) | patrol droid | 3 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 100 of 250 did damage, mean damage a shot 6.31, a turn 18.9, largest 31, turns to kill 1.4
+PISTOL (2 Players) | patrol droid | 6 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 73 of 250 did damage, mean damage a shot 4.27, a turn 4.3, largest 27, turns to kill 3.9
+PISTOL (2 Players) | patrol droid | 6 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 59 of 250 did damage, mean damage a shot 2.88, a turn 8.6, largest 27, turns to kill 2.1
+PISTOL (2 Players) | patrol droid | 9 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 67 of 250 did damage, mean damage a shot 2.88, a turn 2.9, largest 20, turns to kill 4.7
+PISTOL (2 Players) | patrol droid | 9 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 44 of 250 did damage, mean damage a shot 1.89, a turn 5.7, largest 21, turns to kill 2.9
+PISTOL (2 Players) | master droid | 1 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 219 of 250 did damage, mean damage a shot 10.22, a turn 10.2, largest 28, turns to kill 12.4
+PISTOL (2 Players) | master droid | 1 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 211 of 250 did damage, mean damage a shot 9.34, a turn 28.0, largest 27, turns to kill 4.9
+PISTOL (2 Players) | master droid | 3 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 203 of 250 did damage, mean damage a shot 7.60, a turn 7.6, largest 24, turns to kill 16.5
+PISTOL (2 Players) | master droid | 3 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 215 of 250 did damage, mean damage a shot 8.43, a turn 25.3, largest 24, turns to kill 5.3
+PISTOL (2 Players) | master droid | 6 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 159 of 250 did damage, mean damage a shot 4.79, a turn 4.8, largest 19, turns to kill 26.1
+PISTOL (2 Players) | master droid | 6 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 152 of 250 did damage, mean damage a shot 4.66, a turn 14.0, largest 20, turns to kill 9.3
+PISTOL (2 Players) | master droid | 9 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 103 of 250 did damage, mean damage a shot 2.76, a turn 2.8, largest 16, turns to kill 45.0
+PISTOL (2 Players) | master droid | 9 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 91 of 250 did damage, mean damage a shot 2.30, a turn 6.9, largest 15, turns to kill 18.3
+PISTOL (2 Players) | human | 1 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 250 of 250 did damage, mean damage a shot 18.09, a turn 18.1, largest 35, turns to kill 2.2
+PISTOL (2 Players) | human | 1 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 249 of 250 did damage, mean damage a shot 17.37, a turn 52.1, largest 36, turns to kill 1.0
+PISTOL (2 Players) | human | 3 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 212 of 250 did damage, mean damage a shot 13.52, a turn 13.5, largest 30, turns to kill 2.8
+PISTOL (2 Players) | human | 3 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 189 of 250 did damage, mean damage a shot 12.10, a turn 36.3, largest 31, turns to kill 1.3
+PISTOL (2 Players) | human | 6 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 123 of 250 did damage, mean damage a shot 6.70, a turn 6.7, largest 27, turns to kill 5.4
+PISTOL (2 Players) | human | 6 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 114 of 250 did damage, mean damage a shot 6.07, a turn 18.2, largest 28, turns to kill 2.4
+PISTOL (2 Players) | human | 9 cells | aimed | skill own: chance 12, cost 13, shots a turn 1, 95 of 250 did damage, mean damage a shot 4.13, a turn 4.1, largest 20, turns to kill 8.5
+PISTOL (2 Players) | human | 9 cells | snap | skill own: chance 6, cost 6, shots a turn 3, 70 of 250 did damage, mean damage a shot 2.94, a turn 8.8, largest 20, turns to kill 4.3
+LASER GUN | Sentry droid | 6 cells | aimed | skill 0: chance 24, cost 20, shots a turn 1, 164 of 250 did damage, mean damage a shot 8.88, a turn 8.9, largest 30, turns to kill 6.6
+LASER GUN | Sentry droid | 6 cells | snap | skill 0: chance 12, cost 10, shots a turn 2, 144 of 250 did damage, mean damage a shot 7.73, a turn 15.5, largest 30, turns to kill 4.0
+LASER GUN | Sentry droid | 6 cells | aimed | skill 4: chance 40, cost 20, shots a turn 1, 213 of 250 did damage, mean damage a shot 11.28, a turn 11.3, largest 30, turns to kill 5.1
+LASER GUN | Sentry droid | 6 cells | snap | skill 4: chance 20, cost 10, shots a turn 2, 153 of 250 did damage, mean damage a shot 8.32, a turn 16.6, largest 30, turns to kill 3.8
+LASER GUN | Sentry droid | 6 cells | aimed | skill 7: chance 52, cost 20, shots a turn 1, 232 of 250 did damage, mean damage a shot 12.38, a turn 12.4, largest 29, turns to kill 4.7
+LASER GUN | Sentry droid | 6 cells | snap | skill 7: chance 26, cost 10, shots a turn 2, 182 of 250 did damage, mean damage a shot 9.36, a turn 18.7, largest 30, turns to kill 3.3
+PHOTON | Sentry droid | 6 cells | aimed | skill 0: chance 4, cost 5, shots a turn 4, 122 of 250 did damage, mean damage a shot 8.64, a turn 34.5, largest 39, turns to kill 2.1
+PHOTON | Sentry droid | 6 cells | snap | skill 0: chance 2, cost 2, shots a turn 10, 113 of 250 did damage, mean damage a shot 8.76, a turn 87.6, largest 40, turns to kill 1.1
+PHOTON | Sentry droid | 6 cells | aimed | skill 4: chance 12, cost 5, shots a turn 4, 142 of 250 did damage, mean damage a shot 9.82, a turn 39.3, largest 40, turns to kill 1.9
+PHOTON | Sentry droid | 6 cells | snap | skill 4: chance 6, cost 2, shots a turn 10, 120 of 250 did damage, mean damage a shot 9.12, a turn 91.2, largest 39, turns to kill 1.1
+PHOTON | Sentry droid | 6 cells | aimed | skill 7: chance 18, cost 5, shots a turn 4, 162 of 250 did damage, mean damage a shot 12.49, a turn 50.0, largest 39, turns to kill 1.6
+PHOTON | Sentry droid | 6 cells | snap | skill 7: chance 9, cost 2, shots a turn 10, 130 of 250 did damage, mean damage a shot 9.64, a turn 96.4, largest 38, turns to kill 1.1

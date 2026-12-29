@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 40370</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40321.html">40321</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40370">Map</a></td>
+<td class="next">
+Next: <a href="40547.html">40547</a>
+</td>
+</tr>
+</table>
+<div class="description">40370: Load the weapon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38483.html">38483</a> when L is pressed. Loading costs half the unit's maximum action points (rounded). The unit must carry a clip of the right ammunition type (byte 5 of the weapon's record): the clip is used up and the weapon's ammunition is set to the clip's size (byte 1 of the clip's record), whatever was left in it before. See <a href="../pages/objects.html#ammo">the objects page</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">0</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40370"></span>40370</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40374"></span>40374</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40377"></span>40377</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40378"></span>40378</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40379"></span>40379</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40382"></span>40382</td>
+<td class="instruction">LD (33032),IX</td>
+<td class="comment-1" rowspan="1">Store the address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40386"></span>40386</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Can it fire (bit 1)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40390"></span>40390</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40391"></span>40391</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40395"></span>40395</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40398"></span>40398</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="1">B=2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40400"></span>40400</td>
+<td class="instruction">CALL <a href="36612.html">36612</a></td>
+<td class="comment-1" rowspan="1">C=half of them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40403"></span>40403</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40404"></span>40404</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40407"></span>40407</td>
+<td class="instruction">JR NZ,<a href="40370.html#40415">40415</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40409"></span>40409</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40412"></span>40412</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40414"></span>40414</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40415"></span>40415</td>
+<td class="instruction">LD IY,(33032)</td>
+<td class="comment-1" rowspan="1">IY=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40419"></span>40419</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40422"></span>40422</td>
+<td class="instruction">LD DE,19</td>
+<td class="comment-1" rowspan="2">Point HL at byte 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40425"></span>40425</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40426"></span>40426</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4 (slots)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40428"></span>40428</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40429"></span>40429</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point at the next slot's object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40430"></span>40430</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40431"></span>40431</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the slot empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40432"></span>40432</td>
+<td class="instruction">JR Z,<a href="40370.html#40439">40439</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40434"></span>40434</td>
+<td class="instruction">CP (IY+5)</td>
+<td class="comment-1" rowspan="1">Is it the weapon's ammunition type?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40437"></span>40437</td>
+<td class="instruction">JR Z,<a href="40370.html#40472">40472</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40439"></span>40439</td>
+<td class="instruction">DJNZ <a href="40370.html#40428">40428</a></td>
+<td class="comment-1" rowspan="1">Loop back for all four slots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40441"></span>40441</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40444"></span>40444</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40446"></span>40446</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40449"></span>40449</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40452"></span>40452</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40455"></span>40455</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="1">Message 40 ("NO AMMO TO LOAD")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40457"></span>40457</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40460"></span>40460</td>
+<td class="instruction">LD HL,42603</td>
+<td class="comment-1" rowspan="1">Make the 'no ammunition' sound (<a href="42483.html#42603">42603</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40463"></span>40463</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40466"></span>40466</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40469"></span>40469</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40471"></span>40471</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40472"></span>40472</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Use up the clip (empty the slot)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40474"></span>40474</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the clip's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40477"></span>40477</td>
+<td class="instruction">LD C,(IX+1)</td>
+<td class="comment-1" rowspan="1">C=clip's size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40480"></span>40480</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40484"></span>40484</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=same</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40487"></span>40487</td>
+<td class="instruction">LD DE,19</td>
+<td class="comment-1" rowspan="2">Point HL at byte 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40490"></span>40490</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40491"></span>40491</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next object byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40492"></span>40492</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next object byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40493"></span>40493</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40494"></span>40494</td>
+<td class="instruction">CP (IX+19)</td>
+<td class="comment-1" rowspan="1">Is it the object in use?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40497"></span>40497</td>
+<td class="instruction">JR NZ,<a href="40370.html#40491">40491</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40499"></span>40499</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to its ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40500"></span>40500</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40501"></span>40501</td>
+<td class="instruction">CP (IX+1)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40504"></span>40504</td>
+<td class="instruction">JR NZ,<a href="40370.html#40492">40492</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40506"></span>40506</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Load the weapon in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40507"></span>40507</td>
+<td class="instruction">LD (IX+1),C</td>
+<td class="comment-1" rowspan="1">Load the object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40510"></span>40510</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40513"></span>40513</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Set the unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40516"></span>40516</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40519"></span>40519</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40521"></span>40521</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40524"></span>40524</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40527"></span>40527</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40530"></span>40530</td>
+<td class="instruction">LD A,41</td>
+<td class="comment-1" rowspan="1">Message 41 ("WEAPON IS LOADED")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40532"></span>40532</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40535"></span>40535</td>
+<td class="instruction">LD HL,42717</td>
+<td class="comment-1" rowspan="1">Make the 'weapon loaded' sound (<a href="42483.html#42717">42717</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40538"></span>40538</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40541"></span>40541</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40544"></span>40544</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40546"></span>40546</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40321.html">40321</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40370">Map</a></td>
+<td class="next">
+Next: <a href="40547.html">40547</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

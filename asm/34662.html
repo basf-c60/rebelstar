@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34662</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34661.html">34661</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34662">Map</a></td>
+<td class="next">
+Next: <a href="34767.html">34767</a>
+</td>
+</tr>
+</table>
+<div class="description">34662: Show what is under the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="30853.html">30853</a> and <a href="34112.html">34112</a>. Prints the name of the terrain in the cell under the cursor beside 'MAP:', the object there beside 'OBJECT:', the unit beside 'UNIT:' and its object in use beside 'OBJECT IN USE:'.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34662"></span>34662</td>
+<td class="instruction">LD DE,(34014)</td>
+<td class="comment-1" rowspan="1">DE=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34666"></span>34666</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34669"></span>34669</td>
+<td class="instruction">LD A,70</td>
+<td class="comment-1" rowspan="1">Attribute: bright yellow ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34671"></span>34671</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34674"></span>34674</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34675"></span>34675</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34676"></span>34676</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34679"></span>34679</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34680"></span>34680</td>
+<td class="instruction">LD (34661),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34683"></span>34683</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34685"></span>34685</td>
+<td class="instruction">JR NC,<a href="34662.html#34698">34698</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34687"></span>34687</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34689"></span>34689</td>
+<td class="instruction">JR NC,<a href="34662.html#34745">34745</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34691"></span>34691</td>
+<td class="instruction">LD HL,6145</td>
+<td class="comment-1" rowspan="1">Print position: row 1, column 24 (beside 'MAP:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34694"></span>34694</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the terrain's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34697"></span>34697</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34698"></span>34698</td>
+<td class="instruction">LD HL,6153</td>
+<td class="comment-1" rowspan="1">[CHR_DO] Print position: row 9, column 24 (beside 'UNIT:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34701"></span>34701</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the unit's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34704"></span>34704</td>
+<td class="instruction">LD A,(34661)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34707"></span>34707</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34710"></span>34710</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34713"></span>34713</td>
+<td class="instruction">LD HL,6158</td>
+<td class="comment-1" rowspan="1">Print position: row 14, column 24 (beside 'OBJECT IN USE:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34716"></span>34716</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the object's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34719"></span>34719</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34722"></span>34722</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34724"></span>34724</td>
+<td class="instruction">JR C,<a href="34662.html#34738">34738</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34726"></span>34726</td>
+<td class="instruction">LD HL,6149</td>
+<td class="comment-1" rowspan="1">Print position: row 5, column 24 (beside 'OBJECT:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34729"></span>34729</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the object's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34732"></span>34732</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34735"></span>34735</td>
+<td class="instruction">LD A,(35757)</td>
+<td class="comment-1" rowspan="1">A=terrain under the objects</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34738"></span>34738</td>
+<td class="instruction">LD HL,6145</td>
+<td class="comment-1" rowspan="1">[NOT_OB] Print position: row 1, column 24 (beside 'MAP:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34741"></span>34741</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the terrain's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34744"></span>34744</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34745"></span>34745</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">[OBJ_DO] Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34748"></span>34748</td>
+<td class="instruction">LD A,(35757)</td>
+<td class="comment-1" rowspan="1">A=terrain under them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34751"></span>34751</td>
+<td class="instruction">LD HL,6145</td>
+<td class="comment-1" rowspan="1">Print position: row 1, column 24 (beside 'MAP:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34754"></span>34754</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the terrain's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34757"></span>34757</td>
+<td class="instruction">LD A,(34661)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34760"></span>34760</td>
+<td class="instruction">LD HL,6149</td>
+<td class="comment-1" rowspan="1">Print position: row 5, column 24 (beside 'OBJECT:')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34763"></span>34763</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the object's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34766"></span>34766</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34661.html">34661</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34662">Map</a></td>
+<td class="next">
+Next: <a href="34767.html">34767</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

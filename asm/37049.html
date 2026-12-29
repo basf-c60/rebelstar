@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37049</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37048.html">37048</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37049">Map</a></td>
+<td class="next">
+Next: <a href="37116.html">37116</a>
+</td>
+</tr>
+</table>
+<div class="description">37049: Choose the object to show in a cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines after <a href="35811.html">35811</a>. Of the objects in the cell, the one shown on the map is the one with the highest obstruction (byte 10 of its record); when several share the highest obstruction, the first one in the list wins.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R35758</td>
+<td class="register-desc">List of objects in the cell</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R37048</td>
+<td class="register-desc">Object to show (0 if there are none)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37049"></span>37049</td>
+<td class="instruction">LD HL,35758</td>
+<td class="comment-1" rowspan="1">Point at the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37052"></span>37052</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Set the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37055"></span>37055</td>
+<td class="instruction">LD A,(35758)</td>
+<td class="comment-1" rowspan="1">A=first object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37058"></span>37058</td>
+<td class="instruction">LD (37048),A</td>
+<td class="comment-1" rowspan="1">Start with it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37061"></span>37061</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">B=10 (list entries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37063"></span>37063</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37064"></span>37064</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37067"></span>37067</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37068"></span>37068</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the entry empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37069"></span>37069</td>
+<td class="instruction">JR Z,<a href="37049.html#37095">37095</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37071"></span>37071</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37074"></span>37074</td>
+<td class="instruction">LD A,(IX+10)</td>
+<td class="comment-1" rowspan="1">A=its obstruction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37077"></span>37077</td>
+<td class="instruction">LD (36630),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37080"></span>37080</td>
+<td class="instruction">LD A,(37048)</td>
+<td class="comment-1" rowspan="1">A=object chosen so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37083"></span>37083</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37086"></span>37086</td>
+<td class="instruction">LD A,(IX+10)</td>
+<td class="comment-1" rowspan="1">A=obstruction of the object chosen so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37089"></span>37089</td>
+<td class="instruction">LD HL,36630</td>
+<td class="comment-1" rowspan="1">HL=obstruction of this object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37092"></span>37092</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is this object's obstruction higher?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37093"></span>37093</td>
+<td class="instruction">JR C,<a href="37049.html#37107">37107</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37095"></span>37095</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37098"></span>37098</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37099"></span>37099</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37100"></span>37100</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37103"></span>37103</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37104"></span>37104</td>
+<td class="instruction">DJNZ <a href="37049.html#37063">37063</a></td>
+<td class="comment-1" rowspan="1">Loop back for all ten entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37106"></span>37106</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37107"></span>37107</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37110"></span>37110</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=this object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37111"></span>37111</td>
+<td class="instruction">LD (37048),A</td>
+<td class="comment-1" rowspan="1">Choose it instead</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37114"></span>37114</td>
+<td class="instruction">JR <a href="37049.html#37095">37095</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37048.html">37048</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37049">Map</a></td>
+<td class="next">
+Next: <a href="37116.html">37116</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

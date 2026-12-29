@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36612</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36552.html">36552</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36612">Map</a></td>
+<td class="next">
+Next: <a href="36628.html">36628</a>
+</td>
+</tr>
+</table>
+<div class="description">36612: Divide A by B and round</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines, mostly to work out an action cost as a fraction of a unit's maximum action points.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Dividend</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Divisor</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">A/B rounded to the nearest whole number (halves round up)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36612"></span>36612</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">C=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36614"></span>36614</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is A less than B?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36615"></span>36615</td>
+<td class="instruction">JR C,<a href="36612.html#36621">36621</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36617"></span>36617</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Take B away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36618"></span>36618</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Count it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36619"></span>36619</td>
+<td class="instruction">JR <a href="36612.html#36614">36614</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36621"></span>36621</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="2">B=(B+1)/2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36622"></span>36622</td>
+<td class="instruction">SRL B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36624"></span>36624</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is the remainder less than half of B?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36625"></span>36625</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36626"></span>36626</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Otherwise round up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36627"></span>36627</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36552.html">36552</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36612">Map</a></td>
+<td class="next">
+Next: <a href="36628.html">36628</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

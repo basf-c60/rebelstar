@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 61950</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55535.html">55535</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61950">Map</a></td>
+<td class="next">
+Next: <a href="62440.html">62440</a>
+</td>
+</tr>
+</table>
+<div class="description">61950: Object type records</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines (<a href="34811.html">34811</a> finds a record). 16 bytes for each object code from 146: use flags, damage drop-off (or, for a clip, its size), range, base accuracy, accuracy per skill point, ammunition type, aimed and snap shot rates, weight, bulk, obstruction, melee damage row, fire damage row, melee rate, and two unused bytes. See <a href="../pages/objects.html">the objects page</a> for what each byte does and a table of them all.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this table was OBJECT (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61950"></span>61950</td>
+<td class="instruction">DEFB 3,255,255,24,4,167,8,16</td>
+<td class="comment-1" rowspan="2">Object 146 (LASER GUN): flags 3, drop-off/size 255, range 255, accuracy 24+4/skill, ammo LASER PACK-1 (167), rates 8/16, weight 5, bulk 2, obstruction 1, melee row 0, fire row 2, melee rate 48</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61958"></span>61958</td>
+<td class="instruction">DEFB 5,2,1,0,2,48,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61966"></span>61966</td>
+<td class="instruction">DEFB 3,255,255,16,2,168,16,32</td>
+<td class="comment-1" rowspan="2">Object 147 (LASER PISTOL): flags 3, drop-off/size 255, range 255, accuracy 16+2/skill, ammo LASER PACK-2 (168), rates 16/32, weight 2, bulk 1, obstruction 1, melee row 0, fire row 3, melee rate 40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61974"></span>61974</td>
+<td class="instruction">DEFB 2,1,1,0,3,40,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61982"></span>61982</td>
+<td class="instruction">DEFB 3,255,255,35,0,167,8,16</td>
+<td class="comment-1" rowspan="2">Object 148 (LASER HEAD): flags 3, drop-off/size 255, range 255, accuracy 35+0/skill, ammo LASER PACK-1 (167), rates 8/16, weight 24, bulk 5, obstruction 3, melee row 0, fire row 4, melee rate 16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61990"></span>61990</td>
+<td class="instruction">DEFB 24,5,3,0,4,16,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61998"></span>61998</td>
+<td class="instruction">DEFB 3,255,255,55,0,169,20,40</td>
+<td class="comment-1" rowspan="2">Object 149 (PISTOL): flags 3, drop-off/size 255, range 255, accuracy 55+0/skill, ammo PISTOL CLIP (169), rates 20/40, weight 30, bulk 2, obstruction 1, melee row 0, fire row 3, melee rate 40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62006"></span>62006</td>
+<td class="instruction">DEFB 30,2,1,0,3,40,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62014"></span>62014</td>
+<td class="instruction">DEFB 3,6,255,27,3,170,10,16</td>
+<td class="comment-1" rowspan="2">Object 150 (AUTO- RIFLE): flags 3, drop-off/size 6, range 255, accuracy 27+3/skill, ammo RIFLE CLIP (170), rates 10/16, weight 4, bulk 2, obstruction 1, melee row 0, fire row 6, melee rate 40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62022"></span>62022</td>
+<td class="instruction">DEFB 4,2,1,0,6,40,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62030"></span>62030</td>
+<td class="instruction">DEFB 3,255,255,40,0,168,16,32</td>
+<td class="comment-1" rowspan="2">Object 151 (ZEEKER): flags 3, drop-off/size 255, range 255, accuracy 40+0/skill, ammo LASER PACK-2 (168), rates 16/32, weight 6, bulk 1, obstruction 0, melee row 0, fire row 7, melee rate 20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62038"></span>62038</td>
+<td class="instruction">DEFB 6,1,0,0,7,20,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62046"></span>62046</td>
+<td class="instruction">DEFB 3,255,5,85,0,0,11,16</td>
+<td class="comment-1" rowspan="2">Object 152 (BLAST TORCH): flags 3, drop-off/size 255, range 5, accuracy 85+0/skill, ammo nothing, rates 11/16, weight 52, bulk 6, obstruction 2, melee row 0, fire row 8, melee rate 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62054"></span>62054</td>
+<td class="instruction">DEFB 52,6,2,0,8,24,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62062"></span>62062</td>
+<td class="instruction">DEFB 1,0,0,20,7,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 153 (LIGHT SABRE): flags 1, drop-off/size 0, range 0, accuracy 20+7/skill, ammo nothing, rates 0/0, weight 3, bulk 1, obstruction 0, melee row 1, fire row 9, melee rate 40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62070"></span>62070</td>
+<td class="instruction">DEFB 3,1,0,1,9,40,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62078"></span>62078</td>
+<td class="instruction">DEFB 3,255,255,4,2,172,32,64</td>
+<td class="comment-1" rowspan="2">Object 154 (PHOTON): flags 3, drop-off/size 255, range 255, accuracy 4+2/skill, ammo LASER PACK-3 (172), rates 32/64, weight 10, bulk 8, obstruction 2, melee row 0, fire row 10, melee rate 40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62086"></span>62086</td>
+<td class="instruction">DEFB 10,8,2,0,10,40,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62094"></span>62094</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 155 (DEAD BODY): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 35, bulk 10, obstruction 4, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62102"></span>62102</td>
+<td class="instruction">DEFB 35,10,4,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62110"></span>62110</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 156 (SENTRY DROID): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 80, bulk 10, obstruction 5, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62118"></span>62118</td>
+<td class="instruction">DEFB 80,10,5,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62126"></span>62126</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 157 (ANDROID): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 71, bulk 15, obstruction 4, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62134"></span>62134</td>
+<td class="instruction">DEFB 71,15,4,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62142"></span>62142</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 158 (MASTER DROID): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 210, bulk 18, obstruction 7, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62150"></span>62150</td>
+<td class="instruction">DEFB 210,18,7,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62158"></span>62158</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 159 (PATROL DROID): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 10, bulk 4, obstruction 2, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62166"></span>62166</td>
+<td class="instruction">DEFB 10,4,2,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62174"></span>62174</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 160 (COMBAT DROID): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 110, bulk 14, obstruction 6, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62182"></span>62182</td>
+<td class="instruction">DEFB 110,14,6,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62190"></span>62190</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 161 (COFFEE TOKEN): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62198"></span>62198</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62206"></span>62206</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 162 (CRATES): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 50, bulk 20, obstruction 6, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62214"></span>62214</td>
+<td class="instruction">DEFB 50,20,6,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62222"></span>62222</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 163 (DROID PROBE): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 1, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62230"></span>62230</td>
+<td class="instruction">DEFB 1,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62238"></span>62238</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 164 (MEDI- PROBE): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 1, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62246"></span>62246</td>
+<td class="instruction">DEFB 1,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62254"></span>62254</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 165 (DROID KEY): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 1, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62262"></span>62262</td>
+<td class="instruction">DEFB 1,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62270"></span>62270</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 166 (LAWN MOWER): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 2, bulk 2, obstruction 1, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62278"></span>62278</td>
+<td class="instruction">DEFB 2,2,1,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62286"></span>62286</td>
+<td class="instruction">DEFB 0,6,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 167 (LASER PACK-1): flags 0, drop-off/size 6, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 1, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62294"></span>62294</td>
+<td class="instruction">DEFB 1,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62302"></span>62302</td>
+<td class="instruction">DEFB 0,10,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 168 (LASER PACK-2): flags 0, drop-off/size 10, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 1, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62310"></span>62310</td>
+<td class="instruction">DEFB 1,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62318"></span>62318</td>
+<td class="instruction">DEFB 0,8,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 169 (PISTOL CLIP): flags 0, drop-off/size 8, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62326"></span>62326</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62334"></span>62334</td>
+<td class="instruction">DEFB 0,14,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 170 (RIFLE CLIP): flags 0, drop-off/size 14, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62342"></span>62342</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62350"></span>62350</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 171 (KEY): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62358"></span>62358</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62366"></span>62366</td>
+<td class="instruction">DEFB 0,18,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 172 (LASER PACK-3): flags 0, drop-off/size 18, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 2, bulk 1, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62374"></span>62374</td>
+<td class="instruction">DEFB 2,1,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62382"></span>62382</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 173 (COFFEE): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62390"></span>62390</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62398"></span>62398</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 174 (DEAD BODY): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 35, bulk 10, obstruction 4, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62406"></span>62406</td>
+<td class="instruction">DEFB 35,10,4,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62414"></span>62414</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 175 (?): flags 0, drop-off/size 0, range 0, accuracy 0+0/skill, ammo nothing, rates 0/0, weight 0, bulk 0, obstruction 0, melee row 0, fire row 0, melee rate 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62422"></span>62422</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62430"></span>62430</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="2">Object 176 (no name): use flags 0, all zero</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62438"></span>62438</td>
+<td class="instruction">DEFB 0,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55535.html">55535</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61950">Map</a></td>
+<td class="next">
+Next: <a href="62440.html">62440</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

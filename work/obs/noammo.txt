@@ -1,0 +1,5 @@
+# Experiment noammo: An Operative with no ammunition that can see a Raider.
+ammo 5: turn finished within 3000 frames: True; sentry AP 0, ammo 4, PC 24947, turn 1 side 2
+panel: SENTRY / DROID / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 12 / PROTEC: / 50 / K=CANCEL / I=INFO / F=FIRE /   MODE / M=DROP /   OBJECT / O=CHANGE /   OBJECT / P=PICKUP /   OBJECT / L=LOAD
+ammo 0: turn finished within 3000 frames: False; sentry AP 12, ammo 0, PC 31328, turn 1 side 1
+panel: SENTRY / DROID / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 12 / PROTEC: / 0 / K=CANCEL / I=INFO / F=FIRE /   MODE / M=DROP /   OBJECT / O=CHANGE /   OBJECT / P=PICKUP /   OBJECT / L=LOAD

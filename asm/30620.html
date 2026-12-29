@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30620</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30606.html">30606</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30620">Map</a></td>
+<td class="next">
+Next: <a href="30645.html">30645</a>
+</td>
+</tr>
+</table>
+<div class="description">30620: Draw a map tile</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Draws the 16x16 tile for a map code at a position in the map window. Each entry in the tile graphic table (normally <a href="54000.html">54000</a>) is three bytes: the address of the tile's four characters (32 bytes) and the attribute byte.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Map code</td>
+</tr>
+<tr>
+<td class="register">#R33466</td>
+<td class="register-desc">Tile position (row, column) in the map window</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30620"></span>30620</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30622"></span>30622</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30623"></span>30623</td>
+<td class="instruction">LD HL,(30618)</td>
+<td class="comment-1" rowspan="1">HL=address of the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30626"></span>30626</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=table+code (the entries are 3 bytes each)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30627"></span>30627</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=table+2*code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30628"></span>30628</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=table+3*code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30629"></span>30629</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the graphic address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30630"></span>30630</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30631"></span>30631</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30632"></span>30632</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30633"></span>30633</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30634"></span>30634</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=graphic address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30635"></span>30635</td>
+<td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Point CHARS at the tile's characters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30638"></span>30638</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30641"></span>30641</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Draw the tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30644"></span>30644</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30606.html">30606</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30620">Map</a></td>
+<td class="next">
+Next: <a href="30645.html">30645</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

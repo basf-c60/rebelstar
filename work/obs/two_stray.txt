@@ -1,0 +1,9 @@
+# Experiment two_stray: Who really destroyed the computer in the 2 Players games that a stray shot ended (two_games.txt)? Those games are played again and the computer's cell is looked at after every order and every shot.
+If it goes while a Raider takes a step, the only thing that fires is the Operatives' opportunity fire; if it goes while a Raider fires, the shot was his.
+advance against guard, seed 14: win on turn 13, side 0; the computer fell to: shot of LEEDER KRENON (200) at PATROL DROID (226) at (13, 40), from (13, 42), with PHOTON
+advance against guard, seed 21: win on turn 25, side 0; the computer fell to: shot of LEEDER KRENON (200) at BURT (232) at (14, 37), from (9, 38), with PHOTON
+advance against guard, seed 23: win on turn 20, side 0; the computer fell to: opportunity fire of the other side while NELSON SMITH (213) stepped from (12, 41)
+advance against guard, seed 27: win on turn 10, side 0; the computer fell to: opportunity fire of the other side while COMBAT DROID (209) stepped from (13, 41)
+lasers against stand, seed 11: win on turn 43, side 0; the computer fell to: opportunity fire of the other side while COMBAT DROID (209) stepped from (10, 39)
+lasers against stand, seed 12: win on turn 32, side 0; the computer fell to: opportunity fire of the other side while COMBAT DROID (214) stepped from (11, 38)
+race against stand, seed 24: win on turn 11, side 0; the computer fell to: opportunity fire of the other side while COMBAT DROID (208) stepped from (9, 38)

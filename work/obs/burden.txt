@@ -1,0 +1,7 @@
+# Experiment burden: Burdened units: the cost of one step east on floor for Leon Trotsky (strength 20) with different loads.
+Claimed: a unit is burdened when the total weight it carries is at least its strength, and every move then costs double.
+nothing: weight 0; one step east: action points spent, from, to: [(0, (20, 11), (20, 11)), (2, (31, 1), (31, 2)), (2, (28, 14), (28, 15))]
+LASER GUN x3 + AUTO-RIFLE (5+5+5+4 = 19, one less than the strength): weight 19; one step east: action points spent, from, to: [(0, (20, 11), (20, 11)), (2, (31, 1), (31, 2)), (2, (28, 14), (28, 15))]
+LASER GUN x4 (20, equal to the strength): weight 20; one step east: action points spent, from, to: [(0, (20, 11), (20, 11)), (4, (31, 1), (31, 2)), (4, (28, 14), (28, 15))]
+LASER HEAD (24): weight 24; one step east: action points spent, from, to: [(0, (20, 11), (20, 11)), (4, (31, 1), (31, 2)), (4, (28, 14), (28, 15))]
+CRATES (50): weight 50; one step east: action points spent, from, to: [(0, (20, 11), (20, 11)), (4, (31, 1), (31, 2)), (4, (28, 14), (28, 15))]

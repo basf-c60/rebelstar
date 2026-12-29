@@ -1,0 +1,35 @@
+# Experiment ai3: An Operative that starts its turn in no zone (zone 255), with a Raider in a zone.
+## unit in the no-zone rectangle (30,6); Raider in zone 6 at (8,20) | cell code 0 passable-class0 cost 2
+  f   0 at (30, 6) waypoint (0,0) zone 0 target 0
+  f 461 at (29, 5) waypoint (0,0) zone 255 target 6
+  f 475 at (28, 4) waypoint (0,0) zone 255 target 6
+  f 489 at (28, 5) waypoint (0,0) zone 255 target 6
+  f 503 at (28, 6) waypoint (0,0) zone 255 target 6
+  f 517 at (28, 7) waypoint (0,0) zone 255 target 6
+  f 530 at (28, 8) waypoint (0,0) zone 255 target 6
+  f 544 at (28, 9) waypoint (0,0) zone 255 target 6
+  f 558 at (29, 8) waypoint (0,0) zone 255 target 6
+  f 572 at (29, 7) waypoint (0,0) zone 255 target 6
+  f 586 at (29, 6) waypoint (0,0) zone 255 target 6
+  f 600 at (30, 5) waypoint (0,0) zone 255 target 6
+   {'done': True, 'frames': 812, 'ap': 0, 'final': (32, 4)} | 25305 (route lookup) reached: True | 26966 reached: True | target zone var 6 unit zone var 255
+## unit outside every rectangle (40,20); Raider in zone 6 at (8,20) | cell code 59 passable-class0 cost 4
+  f   0 at (40, 20) waypoint (0,0) zone 0 target 0
+  f 463 at (39, 19) waypoint (0,0) zone 255 target 6
+  f 477 at (38, 18) waypoint (0,0) zone 255 target 6
+  f 491 at (39, 18) waypoint (0,0) zone 255 target 6
+   {'done': True, 'frames': 506, 'ap': 0, 'final': (39, 18)} | 25305 (route lookup) reached: True | 26966 reached: True | target zone var 6 unit zone var 255
+## control: unit in zone 3 (31,23); Raider in zone 6 at (8,20) | cell code 222 passable-class0 cost 0
+  f   0 at (31, 23) waypoint (0,0) zone 0 target 0
+  f 145 at (30, 24) waypoint (12,27) zone 3 target 6
+  f 159 at (29, 25) waypoint (12,27) zone 3 target 6
+  f 172 at (28, 26) waypoint (12,27) zone 3 target 6
+  f 186 at (27, 27) waypoint (12,27) zone 3 target 6
+  f 200 at (26, 27) waypoint (12,27) zone 3 target 6
+  f 214 at (25, 27) waypoint (12,27) zone 3 target 6
+  f 227 at (24, 27) waypoint (12,27) zone 3 target 6
+  f 241 at (23, 27) waypoint (12,27) zone 3 target 6
+  f 255 at (22, 27) waypoint (12,27) zone 3 target 6
+  f 269 at (21, 27) waypoint (12,27) zone 3 target 6
+  f 282 at (20, 27) waypoint (12,27) zone 3 target 6
+   {'done': True, 'frames': 529, 'ap': 0, 'final': (10, 19)} | 25305 (route lookup) reached: True | 26966 reached: True | target zone var 6 unit zone var 6

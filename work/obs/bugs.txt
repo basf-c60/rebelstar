@@ -1,0 +1,34 @@
+# Experiment bugs: Tests of the suspected bugs.
+## Turn 80 with the ISAAC computer destroyed
+turn 79, computer destroyed=True: first reached 30078 (RAIDERS WIN)
+turn 79, computer destroyed=False: first reached 25621 (Operatives play (game goes on))
+turn 40, computer destroyed=True: first reached 30078 (RAIDERS WIN)
+
+## A unit that cannot be placed after 255 tries
+unit 210 TOPPER HENLEY area rows 4-12, columns 0-3
+blocked=False: reached the Raiders' turn 2: True; unit on map: None; PC=34922; 40666 executed: False
+unit 210 TOPPER HENLEY area rows 4-12, columns 0-3
+blocked=True: reached the Raiders' turn 2: True; unit on map: None; PC=34186; 40666 executed: False
+
+## Scores after destroying terrain in melee
+chair record [3, 255, 2, 2, 10, 0, 1, 0, 0, 0] unit morale 250
+cell now 200 | unit morale 100 | scores 0 0
+
+## Zone closeness factor (26966) for pairs of zones
+zones 0,0: factor 6, T-states 562697
+zones 5,5: factor 6, T-states 789
+zones 0,5: factor 4, T-states 771
+zones 5,0: factor 4, T-states 778
+zones 1,0: factor 3, T-states 218
+zones 39,38: factor 4, T-states 26114
+
+## What the panel calls units 229 and 240
+228 type 1 leaves SENTRY DROID weapon LASER HEAD | panel UNIT: ['SENTRY', 'DROID']
+229 type 1 leaves SENTRY DROID weapon LASER HEAD | panel UNIT: ['ANDROID', 'DROID']
+239 type 2 leaves ANDROID weapon LASER PISTOL | panel UNIT: ['ANDROID', 'DROID']
+240 type 4 leaves PATROL DROID weapon ZEEKER | panel UNIT: ['ANDROID', 'DROID']
+241 type 4 leaves PATROL DROID weapon ZEEKER | panel UNIT: ['PATROLD', 'DROID']
+
+## Selecting the Raiders' combat droid when switched off
+switched off=False: panel top line ['COMBAT', 'DROID']
+switched off=True: panel top line ['MAP:', '']

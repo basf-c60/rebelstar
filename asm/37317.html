@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37317</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37174.html">37174</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37317">Map</a></td>
+<td class="next">
+Next: <a href="37377.html">37377</a>
+</td>
+</tr>
+</table>
+<div class="description">37317: Take the object in use out of the inventory</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="37174.html">37174</a>. Finds the first slot holding the object in use with the same ammunition, empties it, and clears the object in use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37317"></span>37317</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37320"></span>37320</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=same</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37324"></span>37324</td>
+<td class="instruction">LD DE,21</td>
+<td class="comment-1" rowspan="2">Point at the first slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37327"></span>37327</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37328"></span>37328</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37331"></span>37331</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4 (slots)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37333"></span>37333</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37334"></span>37334</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37337"></span>37337</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37340"></span>37340</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it in this slot?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37341"></span>37341</td>
+<td class="instruction">JR NZ,<a href="37317.html#37365">37365</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37343"></span>37343</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the slot's ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37344"></span>37344</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="1">A=ammunition of the object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37347"></span>37347</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37348"></span>37348</td>
+<td class="instruction">JR NZ,<a href="37317.html#37365">37365</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37350"></span>37350</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Empty the ammunition byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37352"></span>37352</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the object byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37353"></span>37353</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Empty the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37355"></span>37355</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37357"></span>37357</td>
+<td class="instruction">LD (IX+19),A</td>
+<td class="comment-1" rowspan="1">No object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37360"></span>37360</td>
+<td class="instruction">LD (IX+1),A</td>
+<td class="comment-1" rowspan="1">No ammunition in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37363"></span>37363</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37364"></span>37364</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37365"></span>37365</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37368"></span>37368</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37369"></span>37369</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37370"></span>37370</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37373"></span>37373</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37374"></span>37374</td>
+<td class="instruction">DJNZ <a href="37317.html#37333">37333</a></td>
+<td class="comment-1" rowspan="1">Loop back for all four slots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37376"></span>37376</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37174.html">37174</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37317">Map</a></td>
+<td class="next">
+Next: <a href="37377.html">37377</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

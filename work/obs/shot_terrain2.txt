@@ -1,0 +1,24 @@
+# Experiment shot_terrain2: Shots against terrain: Leon Trotsky (laser gun, aimed shots) fires at a piece of terrain in the next cell (so that almost every shot stops on it), 100 shots per kind.
+Terrain of damage class 2 against the laser gun's row 2 gives base damage 12. Destroyed terrain becomes floor (code 0).
+The log gives the fraction destroyed and what each reading of 'one less on each number' predicts: rolls from 0 to 10, 0 to 11 or 0 to 12.
+Laser gun first (as in the earlier run), then other weapons: damage table row of the weapon at terrain damage class 2 (45388 + 8 x row + 2).
+terrain code 42, toughness 7: 79 of 100 shots destroyed it; weapon 146 (base damage 12); predicted with rolls 0 to base-1 (the best fit for the laser gun): 81, 0 to base-2: 77, 0 to base: 83 of 100
+terrain code 44, toughness 10: 53 of 100 shots destroyed it; weapon 146 (base damage 12); predicted with rolls 0 to base-1 (the best fit for the laser gun): 62, 0 to base-2: 55, 0 to base: 67 of 100
+terrain code 105, toughness 12: 46 of 100 shots destroyed it; weapon 146 (base damage 12); predicted with rolls 0 to base-1 (the best fit for the laser gun): 46, 0 to base-2: 37, 0 to base: 54 of 100
+terrain code 43, toughness 18: 15 of 100 shots destroyed it; weapon 146 (base damage 12); predicted with rolls 0 to base-1 (the best fit for the laser gun): 10, 0 to base-2: 5, 0 to base: 17 of 100
+terrain code 42, toughness 7: 72 of 100 shots destroyed it; weapon 147 (base damage 10); predicted with rolls 0 to base-1 (the best fit for the laser gun): 72, 0 to base-2: 65, 0 to base: 77 of 100
+terrain code 44, toughness 10: 46 of 100 shots destroyed it; weapon 147 (base damage 10); predicted with rolls 0 to base-1 (the best fit for the laser gun): 45, 0 to base-2: 35, 0 to base: 55 of 100
+terrain code 105, toughness 12: 28 of 100 shots destroyed it; weapon 147 (base damage 10); predicted with rolls 0 to base-1 (the best fit for the laser gun): 28, 0 to base-2: 19, 0 to base: 37 of 100
+terrain code 43, toughness 18: 1 of 100 shots destroyed it; weapon 147 (base damage 10); predicted with rolls 0 to base-1 (the best fit for the laser gun): 1, 0 to base-2: 0, 0 to base: 5 of 100
+terrain code 42, toughness 7: 85 of 100 shots destroyed it; weapon 150 (base damage 14); predicted with rolls 0 to base-1 (the best fit for the laser gun): 86, 0 to base-2: 83, 0 to base: 88 of 100
+terrain code 44, toughness 10: 70 of 100 shots destroyed it; weapon 150 (base damage 14); predicted with rolls 0 to base-1 (the best fit for the laser gun): 72, 0 to base-2: 67, 0 to base: 76 of 100
+terrain code 105, toughness 12: 46 of 100 shots destroyed it; weapon 150 (base damage 14); predicted with rolls 0 to base-1 (the best fit for the laser gun): 60, 0 to base-2: 54, 0 to base: 65 of 100
+terrain code 43, toughness 18: 17 of 100 shots destroyed it; weapon 150 (base damage 14); predicted with rolls 0 to base-1 (the best fit for the laser gun): 23, 0 to base-2: 17, 0 to base: 29 of 100
+terrain code 42, toughness 7: 87 of 100 shots destroyed it; weapon 154 (base damage 16); predicted with rolls 0 to base-1 (the best fit for the laser gun): 89, 0 to base-2: 88, 0 to base: 90 of 100
+terrain code 44, toughness 10: 82 of 100 shots destroyed it; weapon 154 (base damage 16); predicted with rolls 0 to base-1 (the best fit for the laser gun): 79, 0 to base-2: 76, 0 to base: 81 of 100
+terrain code 105, toughness 12: 62 of 100 shots destroyed it; weapon 154 (base damage 16); predicted with rolls 0 to base-1 (the best fit for the laser gun): 70, 0 to base-2: 65, 0 to base: 73 of 100
+terrain code 43, toughness 18: 35 of 100 shots destroyed it; weapon 154 (base damage 16); predicted with rolls 0 to base-1 (the best fit for the laser gun): 36, 0 to base-2: 29, 0 to base: 42 of 100
+terrain code 42, toughness 7: 100 of 100 shots destroyed it; weapon 152 (base damage 90); predicted with rolls 0 to base-1 (the best fit for the laser gun): 100, 0 to base-2: 100, 0 to base: 100 of 100
+terrain code 44, toughness 10: 97 of 100 shots destroyed it; weapon 152 (base damage 90); predicted with rolls 0 to base-1 (the best fit for the laser gun): 99, 0 to base-2: 99, 0 to base: 99 of 100
+terrain code 105, toughness 12: 100 of 100 shots destroyed it; weapon 152 (base damage 90); predicted with rolls 0 to base-1 (the best fit for the laser gun): 99, 0 to base-2: 99, 0 to base: 99 of 100
+terrain code 43, toughness 18: 95 of 100 shots destroyed it; weapon 152 (base damage 90); predicted with rolls 0 to base-1 (the best fit for the laser gun): 98, 0 to base-2: 98, 0 to base: 98 of 100

@@ -1,0 +1,17 @@
+# Experiment terrain_value: The 'value' of terrain: what the attacker gains when a piece of terrain with a value is destroyed, by melee and by a shot, whether
+the gain stops at the maximum morale, and what the scores do. Only three terrain types have a value (map codes 42, 114, 125).
+DEFENCE LASER (map code 42): record [255, 255, 255, 2, 7, 8, 0, 0, 0, 0]: toughness 7, value 8
+  melee, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 108, 0, 0)
+  melee, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 208, 0, 0)
+  shot, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 108, 0, 0)
+  shot, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 208, 0, 0)
+ISAAC COMPUTER (map code 114): record [255, 255, 255, 2, 12, 50, 0, 0, 0, 0]: toughness 12, value 50
+  melee, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 150, 0, 0)
+  melee, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (2, 0, 230, 0, 0)
+  shot, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (2, 0, 150, 0, 0)
+  shot, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 230, 0, 0)
+REACTOR (map code 125): record [255, 255, 255, 2, 10, 50, 0, 0, 0, 0]: toughness 10, value 50
+  melee, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 150, 0, 0)
+  melee, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (2, 0, 230, 0, 0)
+  shot, morale 100 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 150, 0, 0)
+  shot, morale 200 (maximum 230): attacks until destroyed / cell after / morale after / scores (Raiders, Operatives): (1, 0, 230, 0, 0)

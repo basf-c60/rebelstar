@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 24900</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24785.html">24785</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24900">Map</a></td>
+<td class="next">
+Next: <a href="24956.html">24956</a>
+</td>
+</tr>
+</table>
+<div class="description">24900: Play one game turn</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+BASIC line 5 (RANDOMIZE USR 24900: GO TO 5) calls this routine again and again, so each call plays one complete game turn: the Raiders' turn and then the Operatives' turn (<a href="24956.html">24956</a>). The game never returns to BASIC for good; it ends with a jump to the ROM reset at address 0 (see <a href="30002.html">30002</a>).
+</div>
+<div class="paragraph">
+On the very first call the turn number is still 0, so the routine first puts every unit whose arrival turn is 0 onto the map (<a href="40547.html">40547</a>), the Raiders first and then the Operatives.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="24900"></span>24900</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24901"></span>24901</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Save IX and IY, which BASIC needs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24903"></span>24903</td>
+<td class="instruction">PUSH IY</td>
+<td class="comment-1" rowspan="1">Save IY</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24905"></span>24905</td>
+<td class="instruction">LD A,(30645)</td>
+<td class="comment-1" rowspan="1">A=turn number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24908"></span>24908</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is this the first turn (turn number 0)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24909"></span>24909</td>
+<td class="instruction">JR NZ,<a href="24900.html#24932">24932</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24911"></span>24911</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Side 0 (the Raiders)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24913"></span>24913</td>
+<td class="instruction">LD (35933),A</td>
+<td class="comment-1" rowspan="1">Set the current side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24916"></span>24916</td>
+<td class="instruction">CALL <a href="40547.html">40547</a></td>
+<td class="comment-1" rowspan="1">Put the Raiders who arrive on turn 0 onto the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24919"></span>24919</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Side 1 (the Operatives)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24921"></span>24921</td>
+<td class="instruction">LD (35933),A</td>
+<td class="comment-1" rowspan="1">Set the current side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24924"></span>24924</td>
+<td class="instruction">CALL <a href="40547.html">40547</a></td>
+<td class="comment-1" rowspan="1">Put the Operatives who arrive on turn 0 onto the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24927"></span>24927</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Side 0 again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24929"></span>24929</td>
+<td class="instruction">LD (35933),A</td>
+<td class="comment-1" rowspan="1">Set the current side</td>
+</tr>
+<tr>
+<td class="address-2"><span id="24932"></span>24932</td>
+<td class="instruction">CALL <a href="33648.html">33648</a></td>
+<td class="comment-1" rowspan="1">Draw the border around the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24935"></span>24935</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24938"></span>24938</td>
+<td class="instruction">CALL <a href="30541.html">30541</a></td>
+<td class="comment-1" rowspan="1">Check whether the Raiders' reinforcements are due</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24941"></span>24941</td>
+<td class="instruction">CALL <a href="24956.html">24956</a></td>
+<td class="comment-1" rowspan="1">Play the turn for both sides</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24944"></span>24944</td>
+<td class="instruction">LD HL,15360</td>
+<td class="comment-1" rowspan="2">Point CHARS back at the ROM character set (15360) for BASIC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24947"></span>24947</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24950"></span>24950</td>
+<td class="instruction">POP IY</td>
+<td class="comment-1" rowspan="1">Restore IY and IX</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24952"></span>24952</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore IX</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24954"></span>24954</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24955"></span>24955</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC (which calls this routine again)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="24785.html">24785</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#24900">Map</a></td>
+<td class="next">
+Next: <a href="24956.html">24956</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

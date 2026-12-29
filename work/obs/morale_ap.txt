@@ -1,0 +1,8 @@
+# Experiment morale_ap: Does morale change the action points a unit gets at the start of its turn, as low stamina does (halved below 32)?
+Each Raider is given morale and stamina in turn, its action points are set to 0, and the game plays through to the next Raiders' turn.
+The action points are read once the Raiders' turn has begun, before any order is given.
+morale 230, stamina 180: action points / maximum for the Raiders: [1.0]; examples (unit, AP, max AP, stamina after): [(200, 22, 22, 224), (201, 19, 19, 180), (202, 17, 17, 214), (203, 18, 18, 175)]
+morale 0, stamina 180: action points / maximum for the Raiders: [1.0]; examples (unit, AP, max AP, stamina after): [(200, 22, 22, 224), (201, 19, 19, 180), (202, 17, 17, 214), (203, 18, 18, 175)]
+morale 60, stamina 180: action points / maximum for the Raiders: [1.0]; examples (unit, AP, max AP, stamina after): [(200, 22, 22, 224), (201, 19, 19, 180), (202, 17, 17, 214), (203, 18, 18, 175)]
+morale 230, stamina 20: action points / maximum for the Raiders: [0.5, 1.0]; examples (unit, AP, max AP, stamina after): [(200, 22, 22, 64), (201, 19, 19, 58), (202, 17, 17, 54), (203, 18, 18, 56)]
+morale 0, stamina 20: action points / maximum for the Raiders: [0.5, 1.0]; examples (unit, AP, max AP, stamina after): [(200, 22, 22, 64), (201, 19, 19, 58), (202, 17, 17, 54), (203, 18, 18, 56)]

@@ -1,0 +1,103 @@
+## older build against the finished 1 Player game, inventory part (40861 to 42643 against 36382 to 38182)
+same: 40861 to 41391 = 36382 to 36912 (moved by 4479)
+different: older build []; finished game ['36915 LD HL,42615', '36918 CALL 42767']
+same: 41394 to 41775 = 36921 to 37302 (moved by 4473)
+different: older build []; finished game ['37305 LD HL,42563', '37308 CALL 42767']
+same: 41778 to 42579 = 37311 to 38112 (moved by 4467)
+different: older build []; finished game ['38115 LD HL,42573', '38118 CALL 42767']
+same: 42582 to 42643 = 38121 to 38182 (moved by 4461)
+806 of the 806 instructions of the older build are in the finished game, in the same order; the finished game has 812, with 3 calls of the sound routine: [36918, 37308, 38118]
+## older build against the finished 2 Players game, inventory part (40861 to 42643 against 31702 to 33502)
+same: 40861 to 41391 = 31702 to 32232 (moved by 9159)
+different: older build []; finished game ['32235 LD HL,37925', '32238 CALL 38077']
+same: 41394 to 41775 = 32241 to 32622 (moved by 9153)
+different: older build []; finished game ['32625 LD HL,37873', '32628 CALL 38077']
+same: 41778 to 42579 = 32631 to 33432 (moved by 9147)
+different: older build []; finished game ['33435 LD HL,37883', '33438 CALL 38077']
+same: 42582 to 42643 = 33441 to 33502 (moved by 9141)
+806 of the 806 instructions of the older build are in the finished game, in the same order; the finished game has 812, with 3 calls of the sound routine: [32238, 32628, 33438]
+
+## older build against the finished 1 Player game, opportunity fire, probes and details part (43072 to 44422 against 41095 to 42466)
+same: 43072 to 43826 = 41095 to 41849 (moved by 1977)
+different: older build ['43829 JR Z,43941']; finished game ['41852 JP Z,41983']
+same: 43831 to 43853 = 41855 to 41877 (moved by 1976)
+different: older build []; finished game ['41881 LD HL,42637', '41884 CALL 42767']
+same: 43857 to 43878 = 41887 to 41908 (moved by 1970)
+different: older build []; finished game ['41911 LD HL,42647', '41914 CALL 42767']
+same: 43881 to 43938 = 41917 to 41974 (moved by 1964)
+different: older build []; finished game ['41977 LD HL,42671', '41980 CALL 42767']
+same: 43941 to 43997 = 41983 to 42039 (moved by 1958)
+different: older build []; finished game ['42042 LD HL,42621', '42045 CALL 42767']
+same: 44000 to 44257 = 42048 to 42305 (moved by 1952)
+different: older build []; finished game ['42308 CALL 31155']
+same: 44260 to 44269 = 42311 to 42320 (moved by 1949)
+different: older build []; finished game ['42321 CALL 33852']
+same: 44270 to 44397 = 42324 to 42451 (moved by 1946)
+different: older build ['44400 LD B,255', '44402 CALL 38662', '44405 CALL 38662', '44408 CALL 38662', '44411 CALL 38662', '44414 DJNZ 44402']; finished game ['42454 LD HL,42659', '42457 CALL 42767']
+same: 44416 to 44422 = 42460 to 42466 (moved by 1956)
+543 of the 550 instructions of the older build are in the finished game, in the same order; the finished game has 556, with 5 calls of the sound routine: [41884, 41914, 41980, 42045, 42457]
+## older build against the finished 2 Players game, opportunity fire, probes and details part (43072 to 44422 against 36405 to 37776)
+same: 43072 to 43826 = 36405 to 37159 (moved by 6667)
+different: older build ['43829 JR Z,43941']; finished game ['37162 JP Z,37293']
+same: 43831 to 43853 = 37165 to 37187 (moved by 6666)
+different: older build []; finished game ['37191 LD HL,37947', '37194 CALL 38077']
+same: 43857 to 43878 = 37197 to 37218 (moved by 6660)
+different: older build []; finished game ['37221 LD HL,37957', '37224 CALL 38077']
+same: 43881 to 43938 = 37227 to 37284 (moved by 6654)
+different: older build []; finished game ['37287 LD HL,37981', '37290 CALL 38077']
+same: 43941 to 43997 = 37293 to 37349 (moved by 6648)
+different: older build []; finished game ['37352 LD HL,37931', '37355 CALL 38077']
+same: 44000 to 44257 = 37358 to 37615 (moved by 6642)
+different: older build []; finished game ['37618 CALL 26475']
+same: 44260 to 44269 = 37621 to 37630 (moved by 6639)
+different: older build []; finished game ['37631 CALL 29172']
+same: 44270 to 44397 = 37634 to 37761 (moved by 6636)
+different: older build ['44400 LD B,255', '44402 CALL 38662', '44405 CALL 38662', '44408 CALL 38662', '44411 CALL 38662', '44414 DJNZ 44402']; finished game ['37764 LD HL,37969', '37767 CALL 38077']
+same: 44416 to 44422 = 37770 to 37776 (moved by 6646)
+543 of the 550 instructions of the older build are in the finished game, in the same order; the finished game has 556, with 5 calls of the sound routine: [37194, 37224, 37290, 37355, 37767]
+
+message table B of the older build (42644): all 47 lengths as in both finished games: True; texts 42 to 46 the same: True
+its first 26 entries are the values of the labels R0 to R25: True
+
+## addresses outside the surviving part (older build -> 2 Players game): the first half of the program
+30133->25674, 30620->26173, 30910->26475, 30934->26499, 31058->26623, 31059->26624, 31121->26690, 31139->26708, 31140->26709, 31790->27432, 31792->27434, 31794->27436, 31796->27438, 31798->27440, 31800->27442, 31806->27448, 31808->27450, 31810->27452, 31812->27454, 31816->27458, 31818->27460, 31820->27462, 31822->27464, 31824->27466, 31847->27489, 32171->27818, 32591->28225, 32709->28343, 32712->28346, 32716->28350, 32718->28352, 32773->28407, 33548->33903, 33674->34029, 34065->34420, 34313->34668, 34949->35629, 34950->35630, 34951->35631
+how much longer the finished 2 Players game is between two of these addresses (2 Players addresses, 1 Player addresses in brackets; 28784 to 33502 is the inventory part of the second half, which lies inside the first half there):
+longer: 25674 (30618) to 26173 (30853): +12 bytes
+longer: 26173 (30853) to 26475 (31155): +12 bytes
+longer: 26624 (31304) to 26690 (31370): +4 bytes
+longer: 26709 (31389) to 27432 (32112): +73 bytes
+longer: 27489 (32169) to 27818 (32498): +5 bytes
+longer: 27818 (32498) to 28225 (32905): -13 bytes
+longer: 28407 (33087) to 33903 (38583): +2 bytes
+longer: 34668 (39348) to 35629 (40319): +325 bytes
+
+## the end of the older build
+44423 CALL 40400
+44426 JP 30537
+44429 LD HL,(40283)
+44432 LD (44432),HL
+44435 CALL 44438
+44438 LD HL,0
+44441 LD (31790),HL
+44444 LD (31792),HL
+44447 LD (31794),HL
+44450 LD (31796),HL
+44453 LD (44453),HL
+44456 LD A,(40283)
+44459 LD (31792),A
+44462 LD (31800),A
+44465 LD A,(40284)
+44468 LD (31790),A
+44471 LD (31798),A
+## the same place in the finished 2 Players game
+37777 CALL 31241
+37780 JP 26074
+37783 LD HL,(31124)
+37786 LD (37786),HL
+37789 CALL 37792
+37792 RET
+
+## the scrap at 48820 to 48839, the same in both images: True
+48821 on: ['LD A,(IX+34)', 'LD B,(IX+35)', 'CALL 62962', 'LD A,C', 'NEG', 'LD (40140),A', 'LD A,(40138)']
+25105 on: ['LD A,(IX+34)', 'LD B,(IX+35)', 'CALL 36612', 'LD A,C', 'NEG', 'LD (40319),A', 'LD A,(36056)']
+the same instructions with other addresses: True; the byte before is the end of LD (IX+34),A in both: True; the byte after begins LD B,(IX+34): True

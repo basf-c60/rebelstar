@@ -1,0 +1,7 @@
+# Experiment ai27: Timing instead of seeds: the 32-byte pool and the R register are left as the saved state has them, and only the number of idle frames before the computer's turn varies (0 to 700, at random), as when a person takes a different time over a move.
+Three and four Raiders, 600 shots each. Based on ai25: Which of five and six visible Raiders does the computer aim at? (Continuation of ai23.) The target cell of each shot is read from the saved cursor position (33035-33038)
+after the shot, so a shot that misses is counted by the Raider it was aimed at.  Android 230 at (28,12), one snap shot (7 action points);
+five Raiders, then six, spread to the east of it in map order.
+Expected: the counted odds on the random numbers page.
+three Raiders in sight, 600 snap shots: aimed at the first, second, ... [213, 206, 181] = [35.5, 34.3, 30.2] per cent; target not one of the Raiders 0
+four Raiders in sight, 600 snap shots: aimed at the first, second, ... [154, 167, 130, 149] = [25.7, 27.8, 21.7, 24.8] per cent; target not one of the Raiders 0

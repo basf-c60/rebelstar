@@ -1,0 +1,4 @@
+# Experiment recheck2: Release review: how long messages stay on the panel. 'WEAPON IS LOADED' (a LASER PACK-1 carried) against 'NO AMMO TO LOAD' (no clip; also in recheck1), read every frame
+after L is pressed (held for 8 frames). Leon Trotsky (201) with his LASER GUN in use.
+clip carried: "LOADED" on the panel on 87 frames, from frame 5 to 91; ammunition now 6
+no clip: "AMMO" on the panel on 38 frames, from frame 5 to 42; ammunition now 2

@@ -1,0 +1,2 @@
+# Experiment two_starts: Where the Raiders start: in each game's snapshot the 17 Raiders that are on the map are checked against their own arrival area (record bytes 30, 31, 37, 38) and compared cell by cell.
+17 Raiders on the map in both games; inside their own arrival area: 17 (1 Player), 17 (2 Players); on the same cell in both: 0

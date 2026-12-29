@@ -1,0 +1,7 @@
+# Experiment morale_trace: Why does a PANICKED unit hit less often in melee? Stop at the hit test (38916) and read the random number and the chance.
+morale 230, 0 extra frames before the attack: 21/100 attacks did damage
+morale 230, 1 extra frames before the attack: 21/100 attacks did damage
+morale 230, 2 extra frames before the attack: 21/100 attacks did damage
+morale 230, 3 extra frames before the attack: 21/100 attacks did damage
+morale 230, 5 extra frames before the attack: 19/100 attacks did damage
+morale 230, 7 extra frames before the attack: 32/100 attacks did damage

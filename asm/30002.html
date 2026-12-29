@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30002</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30000.html">30000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30002">Map</a></td>
+<td class="next">
+Next: <a href="30102.html">30102</a>
+</td>
+</tr>
+</table>
+<div class="description">30002: Check whether the game is over</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="24956.html">24956</a> after each side's turn. The checks are made in this order:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>If the turn number is 80, the Raiders lose.</li>
+<li>If no Raider is on the map, the Raiders lose.</li>
+<li>If the ISAAC computer at row 13, column 38 (map address <a href="50000.html#51078">51078</a>) has been destroyed, the Raiders win.</li>
+</ul>
+</div>
+<div class="paragraph">
+Because the turn limit is checked first, destroying the computer during the Raiders' 80th turn still loses the game; see <a href="../reference/bugs.html#turn80">the bugs page</a>. Either way the game ends by clearing the screen, drawing a picture (<a href="30211.html">30211</a> or <a href="30376.html">30376</a>) and playing a tune, waiting for a key, and then resetting the Spectrum with a jump to address 0.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30002"></span>30002</td>
+<td class="instruction">LD A,(30645)</td>
+<td class="comment-1" rowspan="1">A=turn number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30005"></span>30005</td>
+<td class="instruction">CP 80</td>
+<td class="comment-1" rowspan="1">Is it turn 80?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30007"></span>30007</td>
+<td class="instruction">JR Z,<a href="30002.html#30047">30047</a></td>
+<td class="comment-1" rowspan="1">Jump if so (the Raiders lose)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30009"></span>30009</td>
+<td class="instruction">LD HL,50000</td>
+<td class="comment-1" rowspan="2">Start at the top left of the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30012"></span>30012</td>
+<td class="instruction">LD (30000),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30015"></span>30015</td>
+<td class="instruction">LD HL,(30000)</td>
+<td class="comment-1" rowspan="1">HL=scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30018"></span>30018</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30019"></span>30019</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30021"></span>30021</td>
+<td class="instruction">JR C,<a href="30002.html#30032">30032</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30023"></span>30023</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30026"></span>30026</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30029"></span>30029</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it a Raider?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30030"></span>30030</td>
+<td class="instruction">JR Z,<a href="30002.html#30071">30071</a></td>
+<td class="comment-1" rowspan="1">Jump if so (at least one Raider is left)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30032"></span>30032</td>
+<td class="instruction">LD HL,(30000)</td>
+<td class="comment-1" rowspan="1">HL=scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30035"></span>30035</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30036"></span>30036</td>
+<td class="instruction">LD (30000),HL</td>
+<td class="comment-1" rowspan="1">Store the scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30039"></span>30039</td>
+<td class="instruction">LD DE,54000</td>
+<td class="comment-1" rowspan="3">Has the scan reached the end of the map (54000)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30042"></span>30042</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30043"></span>30043</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30045"></span>30045</td>
+<td class="instruction">JR NZ,<a href="30002.html#30015">30015</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30047"></span>
+<div class="comments">
+<div class="paragraph">
+The Raiders have lost.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30047"></span>30047</td>
+<td class="instruction">CALL <a href="30102.html">30102</a></td>
+<td class="comment-1" rowspan="1">Clear the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30050"></span>30050</td>
+<td class="instruction">LD HL,30376</td>
+<td class="comment-1" rowspan="2">The 'RAIDERS LOSE' picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30053"></span>30053</td>
+<td class="instruction">LD (30165),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30056"></span>30056</td>
+<td class="instruction">CALL <a href="30167.html">30167</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30059"></span>30059</td>
+<td class="instruction">CALL <a href="30116.html">30116</a></td>
+<td class="comment-1" rowspan="1">Play the end-of-game tune</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30062"></span>30062</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30065"></span>30065</td>
+<td class="instruction">CALL <a href="31179.html">31179</a></td>
+<td class="comment-1" rowspan="1">Wait for a key press</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30068"></span>30068</td>
+<td class="instruction">JP 0</td>
+<td class="comment-1" rowspan="1">Reset the Spectrum</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30071"></span>30071</td>
+<td class="instruction">LD HL,51078</td>
+<td class="comment-1" rowspan="1">HL=map address of the ISAAC computer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30074"></span>30074</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30075"></span>30075</td>
+<td class="instruction">CP 114</td>
+<td class="comment-1" rowspan="1">Is it still the ISAAC computer (114)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30077"></span>30077</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so (the game goes on)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="30078"></span>
+<div class="comments">
+<div class="paragraph">
+The Raiders have won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30078"></span>30078</td>
+<td class="instruction">CALL <a href="30102.html">30102</a></td>
+<td class="comment-1" rowspan="1">Clear the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30081"></span>30081</td>
+<td class="instruction">LD HL,30211</td>
+<td class="comment-1" rowspan="2">The 'RAIDERS WIN' picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30084"></span>30084</td>
+<td class="instruction">LD (30165),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30087"></span>30087</td>
+<td class="instruction">CALL <a href="30167.html">30167</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30090"></span>30090</td>
+<td class="instruction">CALL <a href="30116.html">30116</a></td>
+<td class="comment-1" rowspan="1">Play the end-of-game tune</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30093"></span>30093</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30096"></span>30096</td>
+<td class="instruction">CALL <a href="31179.html">31179</a></td>
+<td class="comment-1" rowspan="1">Wait for a key press</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30099"></span>30099</td>
+<td class="instruction">JP 0</td>
+<td class="comment-1" rowspan="1">Reset the Spectrum</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30000.html">30000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30002">Map</a></td>
+<td class="next">
+Next: <a href="30102.html">30102</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Experiment ai16: Opportunity fire for real: Leon Trotsky (Raider 201) sets opportunity fire along row 28 (key U in fire mode), then ends the turn;
+a Sentry droid (220), sight switched off, walks towards him along that row. Control: no opportunity fire set.
+seed 0: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 0 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->231
+  seed 0 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250
+seed 1: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 1 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->220
+  seed 1 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250
+seed 2: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 2 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->202
+  seed 2 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250
+seed 3: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 3 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->231
+  seed 3 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250
+seed 4: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 4 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->202
+  seed 4 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250
+seed 5: pressed U, Leon AP 19->19, buffer cells: [(28, 45), (28, 46), (28, 47), (28, 48), (28, 49), (28, 50)]
+  seed 5 opportunity fire set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->4; droid con 250->227
+  seed 5 opportunity fire not set: droid route [(28, 54), (28, 53), (28, 52), (28, 51), (28, 50), (28, 49), (28, 48)]; Leon ammo 6->6; droid con 250->250

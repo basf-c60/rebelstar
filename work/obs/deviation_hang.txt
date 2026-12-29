@@ -1,0 +1,6 @@
+# Experiment deviation_hang: Does the deviation routine at 33257 really hang? It is called with chance 95, 72, 71 and 60 and a varied timer, allowing 20000 frames (6.6 minutes of game time)
+for each call; the first call that has not returned by then is reported, with the loop it is in.
+chance 95 (random range 0 to 227): call number 55 had not returned after 120 frames of game time (an ordinary call needs under one)
+chance 72 (random range 0 to 193): call number 24 had not returned after 120 frames of game time (an ordinary call needs under one)
+chance 71 (random range 0 to 191): all 1200 calls returned within 120 frames
+chance 60 (random range 0 to 175): all 1200 calls returned within 120 frames

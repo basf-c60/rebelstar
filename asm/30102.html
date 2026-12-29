@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30102</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30002.html">30002</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30102">Map</a></td>
+<td class="next">
+Next: <a href="30116.html">30116</a>
+</td>
+</tr>
+</table>
+<div class="description">30102: Clear the screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24700.html">24700</a> and <a href="30002.html">30002</a>. Fills the display file and the attribute file with 0 (black ink on black paper).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30102"></span>30102</td>
+<td class="instruction">LD HL,16384</td>
+<td class="comment-1" rowspan="3">HL=16384 (start of the display file), DE=16385, BC=6911</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30105"></span>30105</td>
+<td class="instruction">LD DE,16385</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30108"></span>30108</td>
+<td class="instruction">LD BC,6911</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30111"></span>30111</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Clear the first byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30113"></span>30113</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy it to the rest of the display file and attributes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30115"></span>30115</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30002.html">30002</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30102">Map</a></td>
+<td class="next">
+Next: <a href="30116.html">30116</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

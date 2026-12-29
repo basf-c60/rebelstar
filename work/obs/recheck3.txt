@@ -1,0 +1,9 @@
+# Experiment recheck3: Release review: what the 2 Players game shows when it starts. The 2 Players snapshot is run with no key pressed, and the side panel is read every 10 frames for 400 frames;
+then K is pressed (as the 2 Players driver does) and the panel read again.
+frame 10: side 1, turn 0, panel: ???????? / ???????? / ???????? / ???????? / ???????? / ???????? / ??????? / ?????? / ???? 
+frame 20: side 0, turn 1, panel: THE / RAIDERS
+frame 90: side 0, turn 1, panel: MAP: / OBJECT: / UNIT: / OBJECT / IN USE: / S=SELECT / 0=END / TURN / N=NEXT / UNIT / I=IN
+after K: panel: MAP: / OBJECT: / UNIT: / OBJECT / IN USE: / S=SELECT / 0=END / TURN / N=NEXT / UNIT / I=IN
+ending the Raiders' turn (K, then 0 held), panel read every 10 frames:
+  frame 10: side 1, turn 1, panel: THE / OPERA- / TIVES
+  frame 70: side 1, turn 1, panel: MAP: / OBJECT: / UNIT: / OBJECT / IN USE: / S=SELECT / 0=END / TURN / N=NEXT / UNIT / I=IN

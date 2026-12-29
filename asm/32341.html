@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32341</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32169.html">32169</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32341">Map</a></td>
+<td class="next">
+Next: <a href="32434.html">32434</a>
+</td>
+</tr>
+</table>
+<div class="description">32341: Draw a shot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="39348.html">39348</a>. Moves the shot one pixel at a time from the firer towards the target point, scrolling the map window when the shot leaves it, until it hits something (a pixel that was already set), reaches the edge of the map or reaches the weapon's range. The trail is then rubbed out.
+</div>
+<div class="paragraph">
+On return, <a href="31886.html#31888">31888</a> is non-zero if the shot hit something; <a href="32112.html#32120">32120</a> and <a href="32112.html#32122">32122</a> hold its last position in the window and <a href="32112.html#32144">32144</a> the distance it travelled.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32341"></span>32341</td>
+<td class="instruction">CALL <a href="32169.html">32169</a></td>
+<td class="comment-1" rowspan="1">Set up the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32344"></span>32344</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32346"></span>32346</td>
+<td class="instruction">LD (42840),A</td>
+<td class="comment-1" rowspan="1">Start the shot sound at its highest pitch</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32349"></span>32349</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">A=11</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32351"></span>32351</td>
+<td class="instruction">LD (32576),A</td>
+<td class="comment-1" rowspan="1">Scroll the window by up to 11 cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32354"></span>32354</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32356"></span>32356</td>
+<td class="instruction">LD (32577),A</td>
+<td class="comment-1" rowspan="1">Clear the 'shot left the map' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32359"></span>32359</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=pixel column of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32362"></span>32362</td>
+<td class="instruction">CP 176</td>
+<td class="comment-1" rowspan="1">Has it gone off the right of the window?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32364"></span>32364</td>
+<td class="instruction">CALL Z,<a href="32578.html">32578</a></td>
+<td class="comment-1" rowspan="1">Scroll the window right if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32367"></span>32367</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=pixel column of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32370"></span>32370</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Has it gone off the left of the window?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32372"></span>32372</td>
+<td class="instruction">CALL Z,<a href="32640.html">32640</a></td>
+<td class="comment-1" rowspan="1">Scroll the window left if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32375"></span>32375</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=pixel row of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32378"></span>32378</td>
+<td class="instruction">CP 176</td>
+<td class="comment-1" rowspan="1">Has it gone off the bottom of the window?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32380"></span>32380</td>
+<td class="instruction">CALL Z,<a href="32695.html">32695</a></td>
+<td class="comment-1" rowspan="1">Scroll the window down if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32383"></span>32383</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=pixel row of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32386"></span>32386</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Has it gone off the top of the window?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32388"></span>32388</td>
+<td class="instruction">CALL Z,<a href="32762.html">32762</a></td>
+<td class="comment-1" rowspan="1">Scroll the window up if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32391"></span>32391</td>
+<td class="instruction">LD A,(32577)</td>
+<td class="comment-1" rowspan="1">A='shot left the map' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32394"></span>32394</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32395"></span>32395</td>
+<td class="instruction">JP NZ,<a href="32509.html">32509</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32398"></span>32398</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32401"></span>32401</td>
+<td class="instruction">LD (31886),A</td>
+<td class="comment-1" rowspan="1">Store it for plotting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32404"></span>32404</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32407"></span>32407</td>
+<td class="instruction">LD (31887),A</td>
+<td class="comment-1" rowspan="1">Store it for plotting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32410"></span>32410</td>
+<td class="instruction">CALL <a href="32053.html">32053</a></td>
+<td class="comment-1" rowspan="1">Plot the shot and rub out the end of its trail</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32413"></span>32413</td>
+<td class="instruction">LD A,(31888)</td>
+<td class="comment-1" rowspan="1">A=non-zero if the pixel was already set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32416"></span>32416</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the shot hit something?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32417"></span>32417</td>
+<td class="instruction">JP NZ,<a href="32509.html">32509</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32420"></span>32420</td>
+<td class="instruction">CALL <a href="42843.html">42843</a></td>
+<td class="comment-1" rowspan="1">Make a tick of the shot sound</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32423"></span>32423</td>
+<td class="instruction">CALL <a href="32434.html">32434</a></td>
+<td class="comment-1" rowspan="1">Take one step along the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32426"></span>32426</td>
+<td class="instruction">CALL <a href="32498.html">32498</a></td>
+<td class="comment-1" rowspan="1">Is the shot still in range?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32429"></span>32429</td>
+<td class="instruction">JR NC,<a href="32509.html">32509</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32431"></span>32431</td>
+<td class="instruction">JP <a href="32341.html#32349">32349</a></td>
+<td class="comment-1" rowspan="1">Jump back for the next pixel</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32169.html">32169</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32341">Map</a></td>
+<td class="next">
+Next: <a href="32434.html">32434</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

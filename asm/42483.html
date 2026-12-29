@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 42483</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42467.html">42467</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42483">Map</a></td>
+<td class="next">
+Next: <a href="42758.html">42758</a>
+</td>
+</tr>
+</table>
+<div class="description">42483: Sound effects</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="42767.html">42767</a>. Each sound effect is: the number of steps, the number of sweeps in each step, a delay scale, the number of half-cycles n, and then n pairs of (delay, change). In each sweep the speaker is toggled n times, after delay x scale loops each time; after each step every delay has its change added to it. The routine always copies 20 bytes, so a definition can run on into the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42483"></span>42483</td>
+<td class="instruction">DEFB 20,1,2,2,1,8,1,8</td>
+<td class="comment-1" rowspan="1">Footstep (<a href="31053.html">31053</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42491"></span>42491</td>
+<td class="instruction">DEFB 9,1,1,5,1,2,0,32</td>
+<td class="comment-1" rowspan="2">Shot hits (<a href="40229.html">40229</a>) and the end-of-game tune</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42499"></span>42499</td>
+<td class="instruction">DEFB 50,15,80,86,30,50</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42505"></span>42505</td>
+<td class="instruction">DEFB 6,1,2,5,1,12,0,34</td>
+<td class="comment-1" rowspan="2">Explosion (<a href="31806.html">31806</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42513"></span>42513</td>
+<td class="instruction">DEFB 1,12,0,222,1,12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42519"></span>42519</td>
+<td class="instruction">DEFB 255,1,1,7,0,3,30,3</td>
+<td class="comment-1" rowspan="3">Unused sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42527"></span>42527</td>
+<td class="instruction">DEFB 60,3,90,3,120,3,150,3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42535"></span>42535</td>
+<td class="instruction">DEFB 180,3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42537"></span>42537</td>
+<td class="instruction">DEFB 12,1,1,5,1,4,0,20</td>
+<td class="comment-1" rowspan="2">Terrain hit (<a href="33384.html">33384</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42545"></span>42545</td>
+<td class="instruction">DEFB 1,4,0,50,1,4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42551"></span>42551</td>
+<td class="instruction">DEFB 40,1,1,4,0,8,0,36</td>
+<td class="comment-1" rowspan="2">Key accepted (<a href="24700.html">24700</a>, <a href="30646.html">30646</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42559"></span>42559</td>
+<td class="instruction">DEFB 0,248,0,220</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42563"></span>42563</td>
+<td class="instruction">DEFB 63,1,1,3,1,4,0,1</td>
+<td class="comment-1" rowspan="2">Object dropped (<a href="37174.html">37174</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42571"></span>42571</td>
+<td class="instruction">DEFB 0,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42573"></span>42573</td>
+<td class="instruction">DEFB 63,1,1,3,255,253,0,3</td>
+<td class="comment-1" rowspan="2">Object picked up (<a href="37965.html">37965</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42581"></span>42581</td>
+<td class="instruction">DEFB 0,253</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42583"></span>42583</td>
+<td class="instruction">DEFB 70,1,1,8,1,3,0,20</td>
+<td class="comment-1" rowspan="3">Unit dies (<a href="31394.html">31394</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42591"></span>42591</td>
+<td class="instruction">DEFB 1,3,0,40,1,3,0,80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42599"></span>42599</td>
+<td class="instruction">DEFB 1,3,0,160</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42603"></span>42603</td>
+<td class="instruction">DEFB 126,1,1,5,0,4,0,20</td>
+<td class="comment-1" rowspan="2">No ammunition to load (<a href="40370.html">40370</a>): its fifth pair is the first two bytes of the next sound</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42611"></span>42611</td>
+<td class="instruction">DEFB 0,252,0,236</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42615"></span>42615</td>
+<td class="instruction">DEFB 127,1,5,1,1,8</td>
+<td class="comment-1" rowspan="1">Object changed (<a href="36635.html">36635</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42621"></span>42621</td>
+<td class="instruction">DEFB 255,1,1,6,0,4,0,8</td>
+<td class="comment-1" rowspan="2">Probe used (<a href="42000.html">42000</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42629"></span>42629</td>
+<td class="instruction">DEFB 0,16,0,252,0,248,0,240</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42637"></span>42637</td>
+<td class="instruction">DEFB 255,1,2,3,1,6,30,1</td>
+<td class="comment-1" rowspan="2">Droid switched on (<a href="41744.html">41744</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42645"></span>42645</td>
+<td class="instruction">DEFB 240,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42647"></span>42647</td>
+<td class="instruction">DEFB 30,1,5,4,255,253,1,3</td>
+<td class="comment-1" rowspan="2">Lawn mower (<a href="41744.html">41744</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42655"></span>42655</td>
+<td class="instruction">DEFB 0,6,0,250</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42659"></span>42659</td>
+<td class="instruction">DEFB 255,1,3,4,128,255,0,254</td>
+<td class="comment-1" rowspan="2">Coffee drunk (<a href="42321.html">42321</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42667"></span>42667</td>
+<td class="instruction">DEFB 0,30,0,50</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42671"></span>42671</td>
+<td class="instruction">DEFB 255,1,1,6,0,10,0,246</td>
+<td class="comment-1" rowspan="2">Coffee machine (<a href="41744.html">41744</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42679"></span>42679</td>
+<td class="instruction">DEFB 0,11,0,245,1,255,0,255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42687"></span>42687</td>
+<td class="instruction">DEFB 80,1,2,5,0,1,0,255</td>
+<td class="comment-1" rowspan="2">End-of-game tune only (<a href="30116.html">30116</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42695"></span>42695</td>
+<td class="instruction">DEFB 0,3,0,253,0,243</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42701"></span>42701</td>
+<td class="instruction">DEFB 127,1,2,6,0,1,0,255</td>
+<td class="comment-1" rowspan="2">New turn (<a href="24956.html">24956</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42709"></span>42709</td>
+<td class="instruction">DEFB 0,3,0,252,0,12,0,245</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42717"></span>42717</td>
+<td class="instruction">DEFB 255,1,2,4,0,3,0,253</td>
+<td class="comment-1" rowspan="2">Weapon loaded (<a href="40370.html">40370</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42725"></span>42725</td>
+<td class="instruction">DEFB 0,7,0,248</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42729"></span>42729</td>
+<td class="instruction">DEFB 120,1,1,2,0,251,0,251</td>
+<td class="comment-1" rowspan="1">Unit selected (<a href="30694.html">30694</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42737"></span>42737</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="3">Sound workspace (a copy of the effect being played)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42745"></span>42745</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42753"></span>42753</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42757"></span>42757</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Speaker state (bit 4)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42467.html">42467</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42483">Map</a></td>
+<td class="next">
+Next: <a href="42758.html">42758</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34852</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34847.html">34847</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34852">Map</a></td>
+<td class="next">
+Next: <a href="34930.html">34930</a>
+</td>
+</tr>
+</table>
+<div class="description">34852: Print a message from table A</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. There are two message tables: table A (<a href="42923.html">42923</a>, 112 messages: names and the difficulty prompt) and table B (<a href="40667.html">40667</a>, 47 messages: panel text and game messages). Each entry is four bytes: the address of the text, its length and an unused 0. The text has no end marker, and '/' starts a new line at the column where the message began.
+</div>
+<div class="paragraph">
+The entry point at <a href="34852.html#34857">34857</a> prints a message from table B.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was MPRINT (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Message number</td>
+</tr>
+<tr>
+<td class="register">#R34850</td>
+<td class="register-desc">Print position (row, column)</td>
+</tr>
+<tr>
+<td class="register">#R33471</td>
+<td class="register-desc">Attribute</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34852"></span>34852</td>
+<td class="instruction">LD DE,42923</td>
+<td class="comment-1" rowspan="1">DE=table A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34855"></span>34855</td>
+<td class="instruction">JR <a href="34852.html#34860">34860</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34857"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="24956.html">24956</a>, <a href="30853.html">30853</a>, <a href="33087.html">33087</a>, <a href="34112.html">34112</a>, <a href="36390.html">36390</a>, <a href="36635.html">36635</a>, <a href="37174.html">37174</a>, <a href="37378.html">37378</a>, <a href="37517.html">37517</a>, <a href="37740.html">37740</a>, <a href="37965.html">37965</a>, <a href="38583.html">38583</a>, <a href="38807.html">38807</a>, <a href="39348.html">39348</a>, <a href="40370.html">40370</a>, <a href="41132.html">41132</a>, <a href="42086.html">42086</a> and <a href="42321.html">42321</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34857"></span>34857</td>
+<td class="instruction">LD DE,40667</td>
+<td class="comment-1" rowspan="1">DE=table B</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34860"></span>34860</td>
+<td class="instruction">LD HL,48944</td>
+<td class="comment-1" rowspan="2">[CONT7] Point CHARS at the game's font (48944 is 256 bytes before <a href="49200.html">49200</a>, so character 32 is the first one there)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34863"></span>34863</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34866"></span>34866</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="4">HL=4*message number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34868"></span>34868</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34869"></span>34869</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34870"></span>34870</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34871"></span>34871</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the table entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34872"></span>34872</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the text address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34873"></span>34873</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34874"></span>34874</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34875"></span>34875</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34876"></span>34876</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34877"></span>34877</td>
+<td class="instruction">LD (34847),DE</td>
+<td class="comment-1" rowspan="1">Store the text address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34881"></span>34881</td>
+<td class="instruction">LD (34849),A</td>
+<td class="comment-1" rowspan="1">Store the length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34884"></span>34884</td>
+<td class="instruction">LD HL,(34850)</td>
+<td class="comment-1" rowspan="1">HL=print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34887"></span>34887</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Make it the character print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34890"></span>34890</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=length</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34891"></span>34891</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">[LOO_7] Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34892"></span>34892</td>
+<td class="instruction">LD HL,(34847)</td>
+<td class="comment-1" rowspan="1">HL=text pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34895"></span>34895</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34896"></span>34896</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move the pointer on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34897"></span>34897</td>
+<td class="instruction">LD (34847),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34900"></span>34900</td>
+<td class="instruction">CP 47</td>
+<td class="comment-1" rowspan="1">Is it '/'?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34902"></span>34902</td>
+<td class="instruction">JR NZ,<a href="34852.html#34916">34916</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34904"></span>34904</td>
+<td class="instruction">LD HL,(34850)</td>
+<td class="comment-1" rowspan="1">HL=message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34907"></span>34907</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move down a row (back to the message's first column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34908"></span>34908</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34911"></span>34911</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Make it the character print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34914"></span>34914</td>
+<td class="instruction">JR <a href="34852.html#34926">34926</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34916"></span>34916</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">[NONEW] Print the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34919"></span>34919</td>
+<td class="instruction">LD HL,(33468)</td>
+<td class="comment-1" rowspan="1">HL=print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34922"></span>34922</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move one column right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34923"></span>34923</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34926"></span>34926</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">[LOOBAK] Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34927"></span>34927</td>
+<td class="instruction">DJNZ <a href="34852.html#34891">34891</a></td>
+<td class="comment-1" rowspan="1">Loop back for every character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34929"></span>34929</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34847.html">34847</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34852">Map</a></td>
+<td class="next">
+Next: <a href="34930.html">34930</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

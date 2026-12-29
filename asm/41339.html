@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 41339</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41132.html">41132</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41339">Map</a></td>
+<td class="next">
+Next: <a href="41365.html">41365</a>
+</td>
+</tr>
+</table>
+<div class="description">41339: Add a cell to the opportunity fire buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="41132.html">41132</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if the buffer is now full</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41339"></span>41339</td>
+<td class="instruction">LD HL,(41090)</td>
+<td class="comment-1" rowspan="1">HL=buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41342"></span>41342</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=current row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41345"></span>41345</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41346"></span>41346</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41347"></span>41347</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=current column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41350"></span>41350</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41351"></span>41351</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41352"></span>41352</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=firer's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41355"></span>41355</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41356"></span>41356</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41357"></span>41357</td>
+<td class="instruction">LD (41090),HL</td>
+<td class="comment-1" rowspan="1">Store the buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41360"></span>41360</td>
+<td class="instruction">LD HL,41092</td>
+<td class="comment-1" rowspan="2">One cell fewer left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41363"></span>41363</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41364"></span>41364</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41132.html">41132</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41339">Map</a></td>
+<td class="next">
+Next: <a href="41365.html">41365</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

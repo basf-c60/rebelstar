@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32509</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32498.html">32498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32509">Map</a></td>
+<td class="next">
+Next: <a href="32562.html">32562</a>
+</td>
+</tr>
+</table>
+<div class="description">32509: Rub out the rest of a shot's trail</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32341.html">32341</a> when the shot stops.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32509"></span>32509</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32511"></span>32511</td>
+<td class="instruction">LD (31889),A</td>
+<td class="comment-1" rowspan="1">Mode 1: reset pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32514"></span>32514</td>
+<td class="instruction">LD B,44</td>
+<td class="comment-1" rowspan="1">B=44 (entries in the trail buffer)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32516"></span>32516</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32517"></span>32517</td>
+<td class="instruction">LD HL,(32051)</td>
+<td class="comment-1" rowspan="1">HL=trail buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32520"></span>32520</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32521"></span>32521</td>
+<td class="instruction">CP 254</td>
+<td class="comment-1" rowspan="1">Is it the end of the buffer?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32523"></span>32523</td>
+<td class="instruction">JR NZ,<a href="32509.html#32531">32531</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32525"></span>32525</td>
+<td class="instruction">LD HL,31961</td>
+<td class="comment-1" rowspan="2">Go back to the start of the buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32528"></span>32528</td>
+<td class="instruction">LD (32051),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32531"></span>32531</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32532"></span>32532</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the entry empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32534"></span>32534</td>
+<td class="instruction">JR Z,<a href="32509.html#32550">32550</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32536"></span>32536</td>
+<td class="instruction">LD (31886),A</td>
+<td class="comment-1" rowspan="1">Store the pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32539"></span>32539</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32540"></span>32540</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32541"></span>32541</td>
+<td class="instruction">LD (31887),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32544"></span>32544</td>
+<td class="instruction">CALL <a href="31890.html">31890</a></td>
+<td class="comment-1" rowspan="1">Rub out the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32547"></span>32547</td>
+<td class="instruction">CALL <a href="42843.html">42843</a></td>
+<td class="comment-1" rowspan="1">Make a tick of the shot sound</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32550"></span>32550</td>
+<td class="instruction">LD HL,(32051)</td>
+<td class="comment-1" rowspan="1">HL=trail buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32553"></span>32553</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32554"></span>32554</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32555"></span>32555</td>
+<td class="instruction">LD (32051),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32558"></span>32558</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32559"></span>32559</td>
+<td class="instruction">DJNZ <a href="32509.html#32516">32516</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 44 entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32561"></span>32561</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32498.html">32498</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32509">Map</a></td>
+<td class="next">
+Next: <a href="32562.html">32562</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

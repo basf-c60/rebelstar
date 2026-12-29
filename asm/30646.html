@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30646</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30645.html">30645</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30646">Map</a></td>
+<td class="next">
+Next: <a href="30694.html">30694</a>
+</td>
+</tr>
+</table>
+<div class="description">30646: Play the Raiders' turn</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="24956.html">24956</a>. The player moves the cursor around the map (<a href="34024.html">34024</a>) and presses a key:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Action</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">0</td>
+<td class="" colspan="1" rowspan="1">End the turn</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">J</td>
+<td class="" colspan="1" rowspan="1">Centre the map window on the cursor (<a href="36121.html">36121</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">Select the next unit with action points left (<a href="35943.html">35943</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">I</td>
+<td class="" colspan="1" rowspan="1">Show information about the unit under the cursor (<a href="42066.html">42066</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">S</td>
+<td class="" colspan="1" rowspan="1">Select the unit under the cursor and control it (<a href="30694.html">30694</a>)</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Cursor movement (Q, W, E, A, D, Z, X and C) is handled inside <a href="34024.html">34024</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30646"></span>30646</td>
+<td class="instruction">CALL <a href="34024.html">34024</a></td>
+<td class="comment-1" rowspan="1">Wait for a key, moving the cursor if a direction key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30649"></span>30649</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30652"></span>30652</td>
+<td class="instruction">CP 35</td>
+<td class="comment-1" rowspan="1">Is it '0' (end the turn)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30654"></span>30654</td>
+<td class="instruction">JR Z,<a href="30646.html#30687">30687</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30656"></span>30656</td>
+<td class="instruction">CP 9</td>
+<td class="comment-1" rowspan="1">Is it 'J' (centre)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30658"></span>30658</td>
+<td class="instruction">CALL Z,<a href="36121.html">36121</a></td>
+<td class="comment-1" rowspan="1">Centre the map window on the cursor if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30661"></span>30661</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30664"></span>30664</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="1">Is it 'N' (next unit)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30666"></span>30666</td>
+<td class="instruction">CALL Z,<a href="35943.html">35943</a></td>
+<td class="comment-1" rowspan="1">Select the next unit if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30669"></span>30669</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30672"></span>30672</td>
+<td class="instruction">CP 18</td>
+<td class="comment-1" rowspan="1">Is it 'I' (information)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30674"></span>30674</td>
+<td class="instruction">CALL Z,<a href="42066.html">42066</a></td>
+<td class="comment-1" rowspan="1">Show information about the unit under the cursor if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30677"></span>30677</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30680"></span>30680</td>
+<td class="instruction">CP 30</td>
+<td class="comment-1" rowspan="1">Is it 'S' (select)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30682"></span>30682</td>
+<td class="instruction">CALL Z,<a href="30694.html">30694</a></td>
+<td class="comment-1" rowspan="1">Select the unit under the cursor if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30685"></span>30685</td>
+<td class="instruction">JR <a href="30646.html#30646">30646</a></td>
+<td class="comment-1" rowspan="1">Jump back for the next key</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30687"></span>30687</td>
+<td class="instruction">LD HL,42551</td>
+<td class="comment-1" rowspan="1">Make the 'key accepted' sound</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30690"></span>30690</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Call it to end the turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30693"></span>30693</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30645.html">30645</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30646">Map</a></td>
+<td class="next">
+Next: <a href="30694.html">30694</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Experiment two_oppfire: 2 Players game: opportunity fire for both sides. An Operative (Crimson Pluck, 227, a human with a laser gun) sets opportunity fire
+along a row (fire mode, key U) in the Operatives' turn; in the Raiders' turn Leon Trotsky (201) walks along the row. Then the
+other way round. Control: no opportunity fire set. The Raider/Operative buffers are read after pressing U.
+Operative sets, Raider walks
+  setter side 1: pressed U, AP 21->21; buffer at 46100 holds [(28, 13), (28, 14), (28, 15), (28, 16), (28, 17), (28, 18), (28, 19), (28, 20)]; other buffer holds []
+  opportunity fire set: (side playing, start, end, shots fired, damage to walker) per seed: [(0, (28, 24), (28, 18), 2, 0), (0, (28, 24), (28, 17), 2, 0), (0, (28, 24), (28, 19), 2, 32), (0, (28, 24), (28, 18), 2, 0), (0, (28, 24), (28, 18), 2, 0)]
+  opportunity fire not set: (side playing, start, end, shots fired, damage to walker) per seed: [(0, (28, 24), (28, 15), 0, 0), (0, (28, 24), (28, 15), 0, 0), (0, (28, 24), (28, 15), 0, 0), (0, (28, 24), (28, 15), 0, 0), (0, (28, 24), (28, 15), 0, 0)]
+Raider sets, Operative walks
+  setter side 0: pressed U, AP 19->19; buffer at 45600 holds [(28, 13), (28, 14), (28, 15), (28, 16), (28, 17), (28, 18), (28, 19), (28, 20)]; other buffer holds [(1, 78), (84, 95), (204, 168), (47, 180)]
+  opportunity fire set: (side playing, start, end, shots fired, damage to walker) per seed: [(1, (28, 24), (28, 18), 2, 29), (1, (28, 24), (28, 18), 2, 21), (1, (28, 24), (28, 18), 2, 31), (1, (28, 24), (28, 17), 2, 0), (1, (28, 24), (28, 18), 2, 45)]
+  opportunity fire not set: (side playing, start, end, shots fired, damage to walker) per seed: [(1, (28, 24), (28, 14), 0, 0), (1, (28, 24), (28, 14), 0, 0), (1, (28, 24), (28, 14), 0, 0), (1, (28, 24), (28, 14), 0, 0), (1, (28, 24), (28, 14), 0, 0)]

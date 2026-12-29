@@ -1,0 +1,15 @@
+# Experiment two_new_weapons: 2 Players game, other weapons: new Raiders 220 and 225 and original Leon Trotsky (201) fire the laser pistol, pistol, auto-rifle and PHOTON; panel chance against byte 3 + byte 4 x skill of the weapon record, aimed cost against 8 x max AP / rate (byte 6).
+(Based on two_new_raiders: the five new Raiders (220, 221, 222, 224, 225) fire their laser gun (object in use set to the laser gun in their first slot) in the Raiders' turn at Crimson Pluck (227, armour 0, constitution 250), 4 cells away,
+20 aimed shots each: the chance and costs on the panel against the record (24 + 4 x skill; aimed cost 8 x max AP / 8), hits and damage.
+weapon 147, unit 201 (max AP 19, skill 2): panel chance [20] (record: 20), aimed cost [9] (record: 9); 12 of 20 shots did damage, largest 31
+weapon 147, unit 220 (max AP 17, skill 0): panel chance [16] (record: 16), aimed cost [8] (record: 8); 15 of 20 shots did damage, largest 27
+weapon 147, unit 225 (max AP 18, skill 0): panel chance [16] (record: 16), aimed cost [9] (record: 9); 9 of 20 shots did damage, largest 24
+weapon 149, unit 201 (max AP 19, skill 2): panel chance [12] (record: 12), aimed cost [12] (record: 12); 17 of 20 shots did damage, largest 25
+weapon 149, unit 220 (max AP 17, skill 0): panel chance [8] (record: 8), aimed cost [11] (record: 11); 8 of 20 shots did damage, largest 29
+weapon 149, unit 225 (max AP 18, skill 0): panel chance [8] (record: 8), aimed cost [12] (record: 12); 12 of 20 shots did damage, largest 21
+weapon 150, unit 201 (max AP 19, skill 2): panel chance [33] (record: 33), aimed cost [15] (record: 15); 18 of 20 shots did damage, largest 43
+weapon 150, unit 220 (max AP 17, skill 0): panel chance [27] (record: 27), aimed cost [13] (record: 13); 18 of 20 shots did damage, largest 41
+weapon 150, unit 225 (max AP 18, skill 0): panel chance [27] (record: 27), aimed cost [14] (record: 14); 18 of 20 shots did damage, largest 43
+weapon 154, unit 201 (max AP 19, skill 2): panel chance [8] (record: 8), aimed cost [4] (record: 4); 11 of 20 shots did damage, largest 44
+weapon 154, unit 220 (max AP 17, skill 0): panel chance [4] (record: 4), aimed cost [4] (record: 4); 7 of 20 shots did damage, largest 49
+weapon 154, unit 225 (max AP 18, skill 0): panel chance [4] (record: 4), aimed cost [4] (record: 4); 8 of 20 shots did damage, largest 30

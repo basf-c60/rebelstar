@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37965</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37964.html">37964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37965">Map</a></td>
+<td class="next">
+Next: <a href="38158.html">38158</a>
+</td>
+</tr>
+</table>
+<div class="description">37965: Pick up an object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38483.html">38483</a> when P is pressed. Lists the objects in the unit's cell (<a href="37517.html">37517</a>) and waits for a number key (or K to cancel). Picking up an object:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>needs a free inventory slot (<a href="37740.html">37740</a>),</li>
+<li>costs a quarter of the unit's maximum action points (rounded),</li>
+<li>and is refused with 'OBJECT IS TOO HEAVY TO CARRY' if the total weight would reach twice the unit's strength (<a href="37853.html">37853</a>).</li>
+</ul>
+</div>
+<div class="paragraph">
+The object goes into the inventory and becomes the object in use (<a href="37910.html">37910</a>), and leaves the object table (<a href="37678.html">37678</a>). The cell then shows the next object chosen by <a href="37049.html">37049</a>, or the terrain if no objects are left. Units with bit 1 of their flags set (all the droids) cannot pick up objects.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37965"></span>37965</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37969"></span>37969</td>
+<td class="instruction">BIT 1,(IX+39)</td>
+<td class="comment-1" rowspan="1">Can the unit pick up objects (bit 1 of its flags)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37973"></span>37973</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37974"></span>37974</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37977"></span>37977</td>
+<td class="instruction">LD A,(35757)</td>
+<td class="comment-1" rowspan="1">A=terrain under them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37980"></span>37980</td>
+<td class="instruction">LD (37964),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37983"></span>37983</td>
+<td class="instruction">LD A,(35758)</td>
+<td class="comment-1" rowspan="1">A=first object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37986"></span>37986</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Are there any?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37987"></span>37987</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37988"></span>37988</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37991"></span>37991</td>
+<td class="instruction">CALL <a href="37517.html">37517</a></td>
+<td class="comment-1" rowspan="1">List the objects</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37994"></span>37994</td>
+<td class="instruction">CALL 703</td>
+<td class="comment-1" rowspan="1">Read the keyboard (ROM KEYBOARD routine): A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37997"></span>37997</td>
+<td class="instruction">CP 75</td>
+<td class="comment-1" rowspan="1">Is it 'K'?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37999"></span>37999</td>
+<td class="instruction">JP Z,<a href="37965.html#38146">38146</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38002"></span>38002</td>
+<td class="instruction">CP 49</td>
+<td class="comment-1" rowspan="1">Is it below '1'?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38004"></span>38004</td>
+<td class="instruction">JR C,<a href="37965.html#37994">37994</a></td>
+<td class="comment-1" rowspan="1">Jump back if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38006"></span>38006</td>
+<td class="instruction">LD HL,37514</td>
+<td class="comment-1" rowspan="1">HL=number after the last object listed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38009"></span>38009</td>
+<td class="instruction">SUB 48</td>
+<td class="comment-1" rowspan="1">A=number pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38011"></span>38011</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it one of the numbers listed?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38012"></span>38012</td>
+<td class="instruction">JR NC,<a href="37965.html#37994">37994</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38014"></span>38014</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">A=list entry (0 up)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38015"></span>38015</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="3">DE=2*entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38017"></span>38017</td>
+<td class="instruction">LD D,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38019"></span>38019</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38020"></span>38020</td>
+<td class="instruction">LD HL,35758</td>
+<td class="comment-1" rowspan="1">Point at the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38023"></span>38023</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the chosen pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38024"></span>38024</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38025"></span>38025</td>
+<td class="instruction">LD (37116),A</td>
+<td class="comment-1" rowspan="1">It is the object to pick up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38028"></span>38028</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38029"></span>38029</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38030"></span>38030</td>
+<td class="instruction">LD (37117),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38033"></span>38033</td>
+<td class="instruction">CALL <a href="37740.html">37740</a></td>
+<td class="comment-1" rowspan="1">Has the unit a free slot?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38036"></span>38036</td>
+<td class="instruction">JP Z,<a href="37965.html#38146">38146</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38039"></span>38039</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38042"></span>38042</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38044"></span>38044</td>
+<td class="instruction">CALL <a href="36612.html">36612</a></td>
+<td class="comment-1" rowspan="1">C=a quarter of them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38047"></span>38047</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38048"></span>38048</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38051"></span>38051</td>
+<td class="instruction">JP Z,<a href="37965.html#38146">38146</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38054"></span>38054</td>
+<td class="instruction">CALL <a href="37853.html">37853</a></td>
+<td class="comment-1" rowspan="1">Can the unit lift the object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38057"></span>38057</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38061"></span>38061</td>
+<td class="instruction">JR Z,<a href="37965.html#38100">38100</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38063"></span>38063</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38066"></span>38066</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38068"></span>38068</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38071"></span>38071</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38074"></span>38074</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38077"></span>38077</td>
+<td class="instruction">LD A,26</td>
+<td class="comment-1" rowspan="1">Message 26 ("OBJECT IS TOO HEAVY TO CARRY")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38079"></span>38079</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38082"></span>38082</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38084"></span>38084</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="4">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38087"></span>38087</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38090"></span>38090</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38093"></span>38093</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38096"></span>38096</td>
+<td class="instruction">DJNZ <a href="37965.html#38084">38084</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38098"></span>38098</td>
+<td class="instruction">JR <a href="37965.html#38146">38146</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38100"></span>38100</td>
+<td class="instruction">CALL <a href="37910.html">37910</a></td>
+<td class="comment-1" rowspan="1">Put the object in a free slot and in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38103"></span>38103</td>
+<td class="instruction">CALL <a href="37888.html">37888</a></td>
+<td class="comment-1" rowspan="1">Check whether the unit is now burdened</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38106"></span>38106</td>
+<td class="instruction">CALL <a href="37678.html">37678</a></td>
+<td class="comment-1" rowspan="1">Take the object out of the object table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38109"></span>38109</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects left in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38112"></span>38112</td>
+<td class="instruction">CALL <a href="37049.html">37049</a></td>
+<td class="comment-1" rowspan="1">Choose the object to show</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38115"></span>38115</td>
+<td class="instruction">LD HL,42573</td>
+<td class="comment-1" rowspan="1">Make the 'object picked up' sound (<a href="42483.html#42573">42573</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38118"></span>38118</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38121"></span>38121</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38125"></span>38125</td>
+<td class="instruction">LD A,(37048)</td>
+<td class="comment-1" rowspan="1">A=object to show</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38128"></span>38128</td>
+<td class="instruction">LD (IX+20),A</td>
+<td class="comment-1" rowspan="1">Make it the map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38131"></span>38131</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Are there any objects left?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38132"></span>38132</td>
+<td class="instruction">JR NZ,<a href="37965.html#38140">38140</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38134"></span>38134</td>
+<td class="instruction">LD A,(37964)</td>
+<td class="comment-1" rowspan="1">A=terrain under the objects</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38137"></span>38137</td>
+<td class="instruction">LD (IX+20),A</td>
+<td class="comment-1" rowspan="1">Make it the map code under the unit</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38140"></span>38140</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38143"></span>38143</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Set the unit's action points</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38146"></span>38146</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38149"></span>38149</td>
+<td class="instruction">CALL <a href="36939.html">36939</a></td>
+<td class="comment-1" rowspan="1">Change the unit's tile to show the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38152"></span>38152</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38155"></span>38155</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38157"></span>38157</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37964.html">37964</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37965">Map</a></td>
+<td class="next">
+Next: <a href="38158.html">38158</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

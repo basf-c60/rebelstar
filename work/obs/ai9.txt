@@ -1,0 +1,10 @@
+# Experiment ai9: Does the model of the AI's walking (tools/aimodel.py) reproduce the game's own steps?
+Random one-turn walks on the real map, sight switched off, unit 220 (Sentry droid, 12 action points).
+## unit 220: type 1, movement class 1, 12 action points; cells passable for the class: 2584
+model and game agree on the whole path in 39 of 39 walks (1 more: the unit had no zone worth chasing and stayed put)
+## unit 230: type 2, movement class 1, 18 action points; cells passable for the class: 2584
+model and game agree on the whole path in 38 of 38 walks (2 more: the unit had no zone worth chasing and stayed put)
+## unit 240: type 4, movement class 2, 24 action points; cells passable for the class: 2861
+model and game agree on the whole path in 39 of 39 walks (1 more: the unit had no zone worth chasing and stayed put)
+## unit 250: type 3, movement class 1, 10 action points; cells passable for the class: 2584
+model and game agree on the whole path in 37 of 37 walks (3 more: the unit had no zone worth chasing and stayed put)

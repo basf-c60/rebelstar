@@ -1,0 +1,8 @@
+# Experiment long_shots: Long shots and scrolling: Leon Trotsky (laser gun, chance 32) fires aimed shots at a Sentry droid (armour 0, constitution 250) in a cleared row of floor,
+at 4, 10, 20, 30 and 40 cells, 30 shots each with different timer values. The cursor is put 8 cells away (inside the window) for the longer shots, so the shot flies on past the cursor, out of the window, and the window scrolls.
+Hits: shots that did damage; the damage figures should not depend on distance (the laser gun has no drop-off).
+4 cells: 25 of 30 shots did damage; mean damage 17.2; largest 30; window top-left after the shots (row, column) 20, 0
+10 cells: 13 of 30 shots did damage; mean damage 13.5; largest 31; window top-left after the shots (row, column) 20, 0
+20 cells: 10 of 30 shots did damage; mean damage 16.5; largest 26; window top-left after the shots (row, column) 20, 0
+30 cells: 7 of 30 shots did damage; mean damage 14.1; largest 24; window top-left after the shots (row, column) 20, 0
+40 cells: 6 of 30 shots did damage; mean damage 15.5; largest 21; window top-left after the shots (row, column) 20, 0

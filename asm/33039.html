@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33039</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33023.html">33023</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33039">Map</a></td>
+<td class="next">
+Next: <a href="33080.html">33080</a>
+</td>
+</tr>
+</table>
+<div class="description">33039: Convert the fire-mode cursor to map pixel coordinates</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39100.html">39100</a> and <a href="39348.html">39348</a>. In fire mode the cursor position (<a href="34013.html#34014">34014</a>) is in pixels within the map window, so the map pixel position is 16 times the window origin plus the cursor position.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R33080</td>
+<td class="register-desc">Map pixel column</td>
+</tr>
+<tr>
+<td class="register">#R33082</td>
+<td class="register-desc">Map pixel row</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33039"></span>33039</td>
+<td class="instruction">LD A,(33465)</td>
+<td class="comment-1" rowspan="1">A=left column of the window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33042"></span>33042</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="6">HL=16*left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33044"></span>33044</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33045"></span>33045</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33046"></span>33046</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33047"></span>33047</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33048"></span>33048</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33049"></span>33049</td>
+<td class="instruction">LD A,(34015)</td>
+<td class="comment-1" rowspan="1">A=pixel column of the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33052"></span>33052</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="3">Add it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33054"></span>33054</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33055"></span>33055</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33056"></span>33056</td>
+<td class="instruction">LD (33080),HL</td>
+<td class="comment-1" rowspan="1">Store the map pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33059"></span>33059</td>
+<td class="instruction">LD A,(33464)</td>
+<td class="comment-1" rowspan="1">A=top row of the window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33062"></span>33062</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="6">HL=16*top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33064"></span>33064</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33065"></span>33065</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33066"></span>33066</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33067"></span>33067</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33068"></span>33068</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33069"></span>33069</td>
+<td class="instruction">LD A,(34014)</td>
+<td class="comment-1" rowspan="1">A=pixel row of the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33072"></span>33072</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="3">Add it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33074"></span>33074</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33075"></span>33075</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33076"></span>33076</td>
+<td class="instruction">LD (33082),HL</td>
+<td class="comment-1" rowspan="1">Store the map pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33079"></span>33079</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33023.html">33023</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33039">Map</a></td>
+<td class="next">
+Next: <a href="33080.html">33080</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

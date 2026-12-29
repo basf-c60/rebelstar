@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36028</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35943.html">35943</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36028">Map</a></td>
+<td class="next">
+Next: <a href="36056.html">36056</a>
+</td>
+</tr>
+</table>
+<div class="description">36028: Get the row and column of a map address</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Map address</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R35804</td>
+<td class="register-desc">Row and column</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36028"></span>36028</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36029"></span>36029</td>
+<td class="instruction">LD DE,50000</td>
+<td class="comment-1" rowspan="1">DE=50000</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36032"></span>36032</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=offset into the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36034"></span>36034</td>
+<td class="instruction">LD DE,80</td>
+<td class="comment-1" rowspan="1">DE=80 (cells in a row)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36037"></span>36037</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 (rows)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36039"></span>36039</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Take away a row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36041"></span>36041</td>
+<td class="instruction">JR C,<a href="36028.html#36046">36046</a></td>
+<td class="comment-1" rowspan="1">Jump if the result went below 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36043"></span>36043</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Count the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36044"></span>36044</td>
+<td class="instruction">JR <a href="36028.html#36039">36039</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36046"></span>36046</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36047"></span>36047</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36048"></span>36048</td>
+<td class="instruction">LD (35804),A</td>
+<td class="comment-1" rowspan="1">Store the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36051"></span>36051</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36052"></span>36052</td>
+<td class="instruction">LD (35805),A</td>
+<td class="comment-1" rowspan="1">Store the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36055"></span>36055</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35943.html">35943</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36028">Map</a></td>
+<td class="next">
+Next: <a href="36056.html">36056</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

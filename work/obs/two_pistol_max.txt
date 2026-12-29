@@ -1,0 +1,2 @@
+# Experiment two_pistol_max: 2 Players game: can the pistol do more than 32 damage (impossible with the 1 Player pistol's row 3: 16 + 16)?  300 aimed shots at a Raider in the next cell (no distance drop), armour 0.
+298 of 300 aimed shots at 1 cell did damage; largest 35; mean 17.0; number above 32: 9; the 8 largest [33, 34, 34, 34, 34, 34, 35, 35]

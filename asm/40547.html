@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 40547</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40370.html">40370</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40547">Map</a></td>
+<td class="next">
+Next: <a href="40667.html">40667</a>
+</td>
+</tr>
+</table>
+<div class="description">40547: Put the units that arrive this turn onto the map</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24900.html">24900</a> and <a href="24956.html">24956</a>. Every unit of the current side whose arrival turn (byte 29) is the current turn is placed at a random cell in its arrival area: row = top row (byte 30) + a random number below the height (byte 37), column = left column (byte 31) + a random number below the width (byte 38).
+</div>
+<div class="paragraph">
+The cell must not hold a unit, and its terrain must be passable for the unit's movement class. A cell holding an object is tested with whatever the object table happens to hold where its terrain record would be. If all 255 tries fail, the routine returns with the unit counter still on the stack, so the RET jumps to a nonsense address; see <a href="../reference/bugs.html#arrival">the bugs page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40547"></span>40547</td>
+<td class="instruction">LD A,200</td>
+<td class="comment-1" rowspan="1">A=200 (first unit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40549"></span>40549</td>
+<td class="instruction">LD (35806),A</td>
+<td class="comment-1" rowspan="1">Set the current unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40552"></span>40552</td>
+<td class="instruction">LD B,55</td>
+<td class="comment-1" rowspan="1">B=55 (units)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40554"></span>40554</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40555"></span>40555</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40558"></span>40558</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40561"></span>40561</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40564"></span>40564</td>
+<td class="instruction">LD HL,35933</td>
+<td class="comment-1" rowspan="1">HL=side whose turn it is</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40567"></span>40567</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the unit on the current side?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40568"></span>40568</td>
+<td class="instruction">JR NZ,<a href="40547.html#40655">40655</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40570"></span>40570</td>
+<td class="instruction">LD A,(IX+29)</td>
+<td class="comment-1" rowspan="1">A=unit's arrival turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40573"></span>40573</td>
+<td class="instruction">LD HL,30645</td>
+<td class="comment-1" rowspan="1">HL=turn number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40576"></span>40576</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it arrive this turn?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40577"></span>40577</td>
+<td class="instruction">JR NZ,<a href="40547.html#40655">40655</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40579"></span>40579</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255 (tries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40581"></span>40581</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40582"></span>40582</td>
+<td class="instruction">LD A,(IX+37)</td>
+<td class="comment-1" rowspan="1">A=height of the arrival area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40585"></span>40585</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40588"></span>40588</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number below the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40591"></span>40591</td>
+<td class="instruction">ADD A,(IX+30)</td>
+<td class="comment-1" rowspan="1">Add the top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40594"></span>40594</td>
+<td class="instruction">LD (33472),A</td>
+<td class="comment-1" rowspan="1">Store the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40597"></span>40597</td>
+<td class="instruction">LD A,(IX+38)</td>
+<td class="comment-1" rowspan="1">A=width of the arrival area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40600"></span>40600</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40603"></span>40603</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number below the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40606"></span>40606</td>
+<td class="instruction">ADD A,(IX+31)</td>
+<td class="comment-1" rowspan="1">Add the left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40609"></span>40609</td>
+<td class="instruction">LD (33473),A</td>
+<td class="comment-1" rowspan="1">Store the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40612"></span>40612</td>
+<td class="instruction">LD DE,(33472)</td>
+<td class="comment-1" rowspan="1">DE=chosen cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40616"></span>40616</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40619"></span>40619</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40620"></span>40620</td>
+<td class="instruction">LD (36630),HL</td>
+<td class="comment-1" rowspan="1">Store the map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40623"></span>40623</td>
+<td class="instruction">LD (IX+20),A</td>
+<td class="comment-1" rowspan="1">Remember the map code as the one under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40626"></span>40626</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is there a unit there?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40628"></span>40628</td>
+<td class="instruction">JR NC,<a href="40547.html#40663">40663</a></td>
+<td class="comment-1" rowspan="1">Jump if so (try again)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40630"></span>40630</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at the terrain's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40633"></span>40633</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=unit's movement class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40635"></span>40635</td>
+<td class="instruction">LD E,(IX+5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40638"></span>40638</td>
+<td class="instruction">ADD IY,DE</td>
+<td class="comment-1" rowspan="1">Point IY at the movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40640"></span>40640</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">A=movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40643"></span>40643</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the terrain impassable?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40645"></span>40645</td>
+<td class="instruction">JR Z,<a href="40547.html#40663">40663</a></td>
+<td class="comment-1" rowspan="1">Jump if so (try again)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40647"></span>40647</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40648"></span>40648</td>
+<td class="instruction">LD HL,(36630)</td>
+<td class="comment-1" rowspan="1">HL=map address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40651"></span>40651</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40654"></span>40654</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put the unit there</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40655"></span>40655</td>
+<td class="instruction">LD HL,35806</td>
+<td class="comment-1" rowspan="1">Move to the next unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40658"></span>40658</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increment code of the current unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40659"></span>40659</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40660"></span>40660</td>
+<td class="instruction">DJNZ <a href="40547.html#40554">40554</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 55 units</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40662"></span>40662</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40663"></span>40663</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the try counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40664"></span>40664</td>
+<td class="instruction">DJNZ <a href="40547.html#40581">40581</a></td>
+<td class="comment-1" rowspan="1">Try again (up to 255 times)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40666"></span>40666</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return with the unit counter still on the stack (a bug)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40370.html">40370</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40547">Map</a></td>
+<td class="next">
+Next: <a href="40667.html">40667</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

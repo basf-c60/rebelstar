@@ -1,0 +1,23 @@
+# Experiment two_new_melee: 2 Players game: the melee of the five new Raiders (220, 221, 222, 224, 225) against the Operative human FRED (231), with Leon Trotsky (201, an original Raider) as the control.
+Each attacker stands next to Fred in an open strip in the Raiders' turn and attacks him once with D, 40 times with different random pools, first with the weapon of its own record and
+then with a light sabre (item 153 as in two_droid_fight). Fred's constitution is set to 250 so that he never dies and the damage is 250 less what he has left. Fred's armour is logged.
+Fred (231): armour byte 13 = 0 , side 1
+unit 201 (own record weapon; record bytes 19/21 = (0, 146)): 8 of 40 blows did damage, largest 12, mean 6.6
+unit 201 (light sabre; record bytes 19/21 = (0, 146)): 12 of 40 blows did damage, largest 37, mean 22.1
+unit 220 (own record weapon; record bytes 19/21 = (0, 146)): 8 of 40 blows did damage, largest 8, mean 5.8
+unit 220 (light sabre; record bytes 19/21 = (0, 146)): 13 of 40 blows did damage, largest 34, mean 19.2
+unit 221 (own record weapon; record bytes 19/21 = (0, 146)): 8 of 40 blows did damage, largest 12, mean 6.2
+unit 221 (light sabre; record bytes 19/21 = (0, 146)): 15 of 40 blows did damage, largest 37, mean 22.2
+unit 222 (own record weapon; record bytes 19/21 = (0, 146)): 6 of 40 blows did damage, largest 8, mean 6.3
+unit 222 (light sabre; record bytes 19/21 = (0, 146)): 5 of 40 blows did damage, largest 28, mean 21.6
+unit 224 (own record weapon; record bytes 19/21 = (0, 146)): 15 of 40 blows did damage, largest 12, mean 5.3
+unit 224 (light sabre; record bytes 19/21 = (0, 146)): 25 of 40 blows did damage, largest 34, mean 19.3
+unit 225 (own record weapon; record bytes 19/21 = (0, 146)): 14 of 40 blows did damage, largest 12, mean 5.1
+unit 225 (light sabre; record bytes 19/21 = (0, 146)): 20 of 40 blows did damage, largest 34, mean 20.4
+--- every melee-capable weapon held in the hand by an original Raider (201) and a new one (220), 60 blows each (a laser gun, pistol and so on are used as clubs in melee)
+weapon 146: unit 201: 32 of 60 did damage, largest 8, mean 5.0; unit 220: 10 of 60 did damage, largest 8, mean 5.1
+weapon 147: unit 201: 10 of 60 did damage, largest 6, mean 3.8; unit 220: 15 of 60 did damage, largest 9, mean 4.3
+weapon 149: unit 201: 9 of 60 did damage, largest 8, mean 4.4; unit 220: 4 of 60 did damage, largest 8, mean 5.0
+weapon 150: unit 201: 23 of 60 did damage, largest 8, mean 5.0; unit 220: 14 of 60 did damage, largest 9, mean 4.6
+weapon 154: unit 201: 8 of 60 did damage, largest 9, mean 4.6; unit 220: 7 of 60 did damage, largest 6, mean 3.4
+weapon 153: unit 201: 15 of 60 did damage, largest 36, mean 23.0; unit 220: 11 of 60 did damage, largest 29, mean 17.7

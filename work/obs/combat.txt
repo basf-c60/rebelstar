@@ -1,0 +1,32 @@
+# Experiment combat: Firing and melee: costs, chance to hit, ammunition, damage, and
+opportunity fire. The firer and target are put on open floor by hand.
+## Aimed shots with a LASER GUN at a Sentry droid 4 cells away (armour set to 0)
+panel in fire mode: LASER / GUN / % Chance / OnTarget / 32 / AMMO: / 6 / ACTION / POINTS: / 19 / 1=AIMED /   SHOT / Cost=19 / 2=SNAP /   SHOT / Cost=9 / U=OPPOR- /   TUNITY /   FIRE / K=CANCEL / I=INFO
+chance 32 aimed cost 19 snap cost 9
+seed 0: AP 19->0, ammo 6->5 (slot 5), target con 200->180
+seed 1: AP 19->0, ammo 6->5 (slot 5), target con 200->187
+seed 2: AP 19->0, ammo 6->5 (slot 5), target con 200->185
+hits 55/60; damage on each hit: [20, 13, 15, 9, 33, 6, 16, 15, 2, 8, 29, 23, 13, 23, 17, 11, 14, 4, 12, 14, 20, 18, 8, 23, 19, 10, 17, 8, 16, 19, 21, 16, 10, 11, 18, 32, 19, 18, 6, 20, 10, 19, 12, 19, 29, 15, 7, 19, 13, 19, 18, 24, 17, 9, 20]
+expected chance to hit 24+4*2=32%; base damage vs class 1 (droid) for row 2 = 17, so damage 0-34
+
+## Snap shots (half the chance)
+AP 19->10, chance now 32
+hits 53/60
+
+## No ammunition
+panel: LASER / GUN / % Chance / OnTarget / 32 / AMMO: / 0 / ACTION / POINTS: / 19 / 1=AIMED /   SHOT / Cost=19 / 2=SNAP /   SHOT / Cost=9 / U=OPPOR- /   TUNITY /   FIRE / K=CANCEL / I=INFO | AP 19
+
+## Range: BLAST TORCH (range 5) at targets 1 to 5 cells away (combat droid 208 fires)
+gap 1: 8/8 shots did damage
+gap 2: 6/8 shots did damage
+gap 3: 0/8 shots did damage
+gap 4: 0/8 shots did damage
+gap 5: 0/8 shots did damage
+
+## Melee: Leon Trotsky (skill 2) with a LIGHT SABRE and unarmed, against a Sentry droid
+LIGHT SABRE: 16/40 hits did damage, cost 3 AP, chance 22%
+unarmed: 11/40 hits did damage, cost 3 AP, chance 24%
+expected: sabre chance 20+2=22%, cost 8*19/40=3; unarmed chance 20+2*2=24%, row 11 vs class 1 = 2
+
+## Opportunity fire: a Sentry droid moves into a cell on Leon Trotsky's line
+firer AP 19->10, ammo 6->5, target con 200->193

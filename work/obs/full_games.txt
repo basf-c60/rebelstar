@@ -1,0 +1,36 @@
+# Experiment full_games: Complete 1 Player games, from the level menu to the win or the loss, with every order given through the game's own keys (tools/commander.py; no byte is changed except the cursor and window
+positions and, before a game starts, the frame counter). Two plans (tools/plans.py):
+ - straight on: every human takes his best gun in hand, walks along the cheapest way from his landing place to the ISAAC computer with his squad, and fires snap shots at any Operative he has a line
+   to; the combat droids open the doors on the way;
+ - bait and rush: everybody first walks round the outside of the base to the bottom middle; combat droid 209 in the inner doorway of the bottom-left airlock draws the Operatives there and steps back
+   outside the AI zones after at most 9 turns; then the party runs for the computer through the security door at (12,48), which droid 219 blasts.
+A game ends when the game itself says so. A hang is reported if the game does not come back to the keyboard within 1 minute of game time (10 minutes for the Operatives' turn).
+bait and rush, level 1: 7 won, 3 lost, 0 hung, of 10 complete games; turns of the wins [26, 26, 28, 28, 28, 30, 33]; turns of the losses [34, 37, 38]
+bait and rush, level 1: mean Operatives destroyed 1.1, Raiders left at the end of the won games [3, 3, 3, 3, 6, 6, 8], keys pressed 9070, shots fired by humans 81
+bait and rush, level 1: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[22, 11, 14, 8], [24, 10, 14, 8], [21, 11, 14, 8], [24, 11, 14, 9], [24, 11, 14, 7], [23, 11, 14, 7], [23, 11, 14, 8], [20, 11, 14, 7], [22, 11, 14, 8], [23, 11, 14, 9]]; security door opened on turn [23, 24, 25, 25, 26, 26, 27, 27, 27]
+bait and rush, level 2: 4 won, 6 lost, 0 hung, of 10 complete games; turns of the wins [28, 29, 30, 30]; turns of the losses [30, 32, 35, 36, 36, 80]
+bait and rush, level 2: mean Operatives destroyed 1.9, Raiders left at the end of the won games [2, 3, 3, 3], keys pressed 9479, shots fired by humans 74
+bait and rush, level 2: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[24, 10, 17, 9], [25, 11, 17, 10], [24, 9, 17, 10], [23, 11, 17, 10], [23, 11, 17, 9], [23, 11, 17, 11], [23, 11, 17, 10], [20, 11, 17, 9], [21, 11, 17, 9], [23, 10, 17, 10]]; security door opened on turn [26, 26, 26, 26, 26, 27]
+bait and rush, level 3: 2 won, 8 lost, 0 hung, of 10 complete games; turns of the wins [26, 29]; turns of the losses [27, 33, 34, 34, 35, 36, 41, 80]
+bait and rush, level 3: mean Operatives destroyed 2.6, Raiders left at the end of the won games [4, 4], keys pressed 9933, shots fired by humans 69
+bait and rush, level 3: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[24, 12, 20, 11], [23, 12, 20, 11], [23, 11, 20, 11], [24, 11, 20, 10], [23, 12, 20, 11], [21, 11, 20, 8], [18, 12, 20, 11], [26, 11, 20, 14], [23, 11, 20, 10], [24, 12, 20, 10]]; security door opened on turn [21, 24, 26, 27, 27, 33]
+bait and rush, level 4: 3 won, 7 lost, 0 hung, of 10 complete games; turns of the wins [26, 30, 30]; turns of the losses [29, 29, 31, 31, 32, 33, 43]
+bait and rush, level 4: mean Operatives destroyed 1.4, Raiders left at the end of the won games [2, 2, 3], keys pressed 10060, shots fired by humans 95
+bait and rush, level 4: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[23, 13, 23, 12], [23, 13, 23, 12], [21, 13, 23, 10], [22, 13, 23, 11], [22, 13, 22, 11], [21, 13, 23, 11], [19, 13, 23, 11], [24, 13, 23, 12], [20, 12, 23, 11], [24, 13, 23, 12]]; security door opened on turn [22, 23, 24, 25, 25, 26, 27, 27]
+bait and rush, level 5: 1 won, 9 lost, 0 hung, of 10 complete games; turns of the wins [29]; turns of the losses [26, 29, 31, 31, 33, 35, 36, 42, 80]
+bait and rush, level 5: mean Operatives destroyed 3.2, Raiders left at the end of the won games [2], keys pressed 10611, shots fired by humans 108
+bait and rush, level 5: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[22, 13, 26, 15], [23, 14, 25, 14], [20, 14, 26, 12], [21, 13, 26, 13], [20, 12, 26, 14], [21, 12, 26, 13], [22, 13, 25, 13], [22, 13, 26, 16], [22, 14, 25, 12], [22, 14, 26, 13]]; security door opened on turn [23, 25, 25, 25, 25, 28, 29]
+bait and rush, level 6: 0 won, 10 lost, 0 hung, of 10 complete games; turns of the wins []; turns of the losses [33, 33, 34, 34, 35, 36, 36, 41, 41, 80]
+bait and rush, level 6: mean Operatives destroyed 3.3, Raiders left at the end of the won games [], keys pressed 12914, shots fired by humans 85
+bait and rush, level 6: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[24, 14, 28, 16], [24, 14, 29, 17], [25, 14, 29, 17], [24, 14, 29, 16], [24, 13, 29, 16], [22, 15, 29, 14], [23, 14, 29, 15], [25, 14, 29, 18], [22, 15, 28, 13], [22, 13, 29, 15]]; security door opened on turn [25, 26, 27, 27, 28, 30, 33]
+bait and rush, level 7: 0 won, 10 lost, 0 hung, of 10 complete games; turns of the wins []; turns of the losses [27, 28, 30, 31, 31, 34, 34, 34, 45, 80]
+bait and rush, level 7: mean Operatives destroyed 2.4, Raiders left at the end of the won games [], keys pressed 13380, shots fired by humans 59
+bait and rush, level 7: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[21, 15, 32, 17], [24, 15, 31, 18], [22, 16, 30, 14], [24, 15, 31, 16], [21, 16, 31, 16], [24, 15, 31, 17], [24, 15, 32, 18], [19, 16, 31, 16], [22, 16, 32, 18], [37, 16, 32, 17]]; security door opened on turn [24, 24, 25, 27, 27, 30, 40]
+bait and rush, level 8: 2 won, 8 lost, 0 hung, of 10 complete games; turns of the wins [30, 47]; turns of the losses [28, 30, 32, 33, 34, 53, 68, 80]
+bait and rush, level 8: mean Operatives destroyed 2.8, Raiders left at the end of the won games [3, 6], keys pressed 14694, shots fired by humans 86
+bait and rush, level 8: when the rush began (turn, Raiders, Operatives, of them in columns 0 to 30): [[20, 17, 35, 18], [24, 16, 35, 20], [41, 16, 35, 23], [24, 16, 35, 21], [27, 15, 35, 22], [22, 16, 35, 20], [23, 16, 33, 20], [25, 16, 35, 21], [42, 16, 35, 22], [41, 16, 35, 22]]; security door opened on turn [25, 27, 27, 28, 30, 44, 44, 45]
+straight on, level 1: 0 won, 7 lost, 1 hung, of 8 complete games; turns of the wins []; turns of the losses [80, 80, 80, 80, 80, 80, 80]
+straight on, level 1: mean Operatives destroyed 5.6, Raiders left at the end of the won games [], keys pressed 7595, shots fired by humans 185
+  hung: straight on, level 1, seed 6, turn 65: hang: waiting for (30646,), PC 34186
+straight on, level 8: 0 won, 8 lost, 0 hung, of 8 complete games; turns of the wins []; turns of the losses [37, 40, 43, 80, 80, 80, 80, 80]
+straight on, level 8: mean Operatives destroyed 3.6, Raiders left at the end of the won games [], keys pressed 15957, shots fired by humans 116

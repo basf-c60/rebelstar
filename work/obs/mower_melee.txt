@@ -1,0 +1,6 @@
+# Experiment mower_melee: Melee with the LAWN MOWER in use, against the LIGHT SABRE and bare hands.
+LAWN MOWER: melee chance 24%, cost 3 AP, 11/40 attacks did damage, damage [1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+LIGHT SABRE: melee chance 22%, cost 3 AP, 12/40 attacks did damage, damage [2, 5, 5, 11, 13, 14, 14, 19, 20, 20, 21, 21]
+bare hands: melee chance 24%, cost 3 AP, 16/40 attacks did damage, damage [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4]
+COFFEE TOKEN: melee chance 24%, cost 3 AP, 20/40 attacks did damage, damage [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4]
+DROID PROBE: melee chance 0%, cost 19 AP, 0/40 attacks did damage, damage []

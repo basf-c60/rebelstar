@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30167</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30165.html">30165</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30167">Map</a></td>
+<td class="next">
+Next: <a href="30211.html">30211</a>
+</td>
+</tr>
+</table>
+<div class="description">30167: Draw an end-of-game picture</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30002.html">30002</a>. The picture is 165 map codes (11 rows of 15), drawn with the map's own tile graphics. The routine writes 15 tiles on each row, but the map window and its border are only 11 tiles wide, so the right-hand part spills into the side panel.
+</div>
+<div class="paragraph">
+On entry, <a href="30165.html">30165</a> holds the address of the picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30167"></span>30167</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Start at the top left of the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30170"></span>30170</td>
+<td class="instruction">LD (33466),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30173"></span>30173</td>
+<td class="instruction">LD B,165</td>
+<td class="comment-1" rowspan="1">B=165 (tiles)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30175"></span>30175</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30176"></span>30176</td>
+<td class="instruction">LD HL,(30165)</td>
+<td class="comment-1" rowspan="1">HL=picture pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30179"></span>30179</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30180"></span>30180</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move the pointer on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30181"></span>30181</td>
+<td class="instruction">LD (30165),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30184"></span>30184</td>
+<td class="instruction">CALL <a href="30620.html">30620</a></td>
+<td class="comment-1" rowspan="1">Draw the tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30187"></span>30187</td>
+<td class="instruction">LD A,(33467)</td>
+<td class="comment-1" rowspan="1">A=tile column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30190"></span>30190</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Move one column right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30191"></span>30191</td>
+<td class="instruction">LD (33467),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30194"></span>30194</td>
+<td class="instruction">CP 15</td>
+<td class="comment-1" rowspan="1">Has the row of 15 tiles been drawn?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30196"></span>30196</td>
+<td class="instruction">JR NZ,<a href="30167.html#30207">30207</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30198"></span>30198</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30200"></span>30200</td>
+<td class="instruction">LD (33467),A</td>
+<td class="comment-1" rowspan="1">Back to the first column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30203"></span>30203</td>
+<td class="instruction">LD HL,33466</td>
+<td class="comment-1" rowspan="1">HL=tile row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30206"></span>30206</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Move down a row</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30207"></span>30207</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30208"></span>30208</td>
+<td class="instruction">DJNZ <a href="30167.html#30175">30175</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 165 tiles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30210"></span>30210</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30165.html">30165</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30167">Map</a></td>
+<td class="next">
+Next: <a href="30211.html">30211</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36059</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36056.html">36056</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36059">Map</a></td>
+<td class="next">
+Next: <a href="36085.html">36085</a>
+</td>
+</tr>
+</table>
+<div class="description">36059: Check whether the unit under the cursor can be played</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25621.html">25621</a> and <a href="30694.html">30694</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R34661</td>
+<td class="register-desc">Map code of a unit</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag reset if the unit is on the current side and has action points left</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36059"></span>36059</td>
+<td class="instruction">LD A,(34661)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36062"></span>36062</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36065"></span>36065</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36068"></span>36068</td>
+<td class="instruction">LD HL,35933</td>
+<td class="comment-1" rowspan="1">HL=side whose turn it is</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36071"></span>36071</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it on the current side?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36072"></span>36072</td>
+<td class="instruction">JR Z,<a href="36059.html#36076">36076</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36074"></span>36074</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag (no)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36075"></span>36075</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36076"></span>36076</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36079"></span>36079</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has it any left?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36080"></span>36080</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return (zero flag set) if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36081"></span>36081</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36083"></span>36083</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Reset the zero flag (yes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36084"></span>36084</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36056.html">36056</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36059">Map</a></td>
+<td class="next">
+Next: <a href="36085.html">36085</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

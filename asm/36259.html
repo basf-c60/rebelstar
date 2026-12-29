@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36259</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36194.html">36194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36259">Map</a></td>
+<td class="next">
+Next: <a href="36279.html">36279</a>
+</td>
+</tr>
+</table>
+<div class="description">36259: Note the current unit's position and action points</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines, whenever the unit is not standing on another unit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36259"></span>36259</td>
+<td class="instruction">CALL <a href="35921.html">35921</a></td>
+<td class="comment-1" rowspan="1">Set the target cell from the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36262"></span>36262</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">HL=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36265"></span>36265</td>
+<td class="instruction">LD (36279),HL</td>
+<td class="comment-1" rowspan="1">Note it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36268"></span>36268</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36272"></span>36272</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36275"></span>36275</td>
+<td class="instruction">LD (36281),A</td>
+<td class="comment-1" rowspan="1">Note them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36278"></span>36278</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36194.html">36194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36259">Map</a></td>
+<td class="next">
+Next: <a href="36279.html">36279</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

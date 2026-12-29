@@ -1,0 +1,15 @@
+# Experiment probe_types: DROID PROBE and MEDI-PROBE used on every kind of unit (friend and enemy): effect on constitution and action points.
+Leon Trotsky (201) steps into a damaged unit standing next to him; each case is run with five random seeds.
+unit types: {202: 0, 208: 5, 220: 1, 230: 2, 240: 4, 250: 3} ; flags bit 1 (droid): {202: 0, 208: 1, 220: 1, 230: 1, 240: 1, 250: 1}
+DROID PROBE on human Raider: constitution change [0, 0, 0, 0, 0], AP spent [2], Leon stayed put False
+DROID PROBE on combat droid (Raider): constitution change [6, 2, 0, 7, 6], AP spent [19], Leon stayed put True
+DROID PROBE on Sentry droid (Operative): constitution change [6, 2, 0, 7, 6], AP spent [19], Leon stayed put True
+DROID PROBE on android: constitution change [6, 2, 0, 7, 6], AP spent [19], Leon stayed put True
+DROID PROBE on patrol droid: constitution change [6, 2, 0, 7, 6], AP spent [19], Leon stayed put True
+DROID PROBE on master droid: constitution change [6, 2, 0, 7, 6], AP spent [19], Leon stayed put True
+MEDI- PROBE on human Raider: constitution change [6, 1, 7, 0, 8], AP spent [19], Leon stayed put True
+MEDI- PROBE on combat droid (Raider): constitution change [0, 0, 0, 0, 0], AP spent [0], Leon stayed put True
+MEDI- PROBE on Sentry droid (Operative): constitution change [0, 0, 0, 0, 0], AP spent [3], Leon stayed put True
+MEDI- PROBE on android: constitution change [0, 0, 0, 0, -3], AP spent [3], Leon stayed put True
+MEDI- PROBE on patrol droid: constitution change [0, 0, 0, 0, -3], AP spent [3], Leon stayed put True
+MEDI- PROBE on master droid: constitution change [0, 0, 0, 0, 0], AP spent [3], Leon stayed put True

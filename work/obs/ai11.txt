@@ -1,0 +1,14 @@
+# Experiment ai11: Security doors: the route table uses closed security doors as waypoints. With the door closed the unit never gets
+through; with the door opened (map code poked to the 'opened' code in byte 9 of the terrain record) it does.
+terrain 66 SECURITY DOOR: costs by class [255, 255, 255], opens with object 171, becomes code 141
+terrain 67 SECURITY DOOR: costs by class [255, 255, 255], opens with object 171, becomes code 140
+terrain 140 OPEN DOOR: costs by class [2, 2, 2], opens with object 171, becomes code 67
+terrain 141 OPEN DOOR: costs by class [2, 2, 2], opens with object 171, becomes code 66
+## zone 3 to zone 20 through door (7,43), door closed: turn-end cells [(26, 24), (22, 27), (16, 27), (11, 27), (7, 31), (6, 36), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48)]
+   zones [3, 5, 5, 6, 6, 22, 22, 22, 22, 22, 22, 22, 22, 22]; target zone 20; reached it: False
+## zone 3 to zone 20 through door (7,43), door opened: turn-end cells [(26, 24), (22, 27), (16, 27), (11, 27), (7, 31), (6, 36), (6, 42), (8, 39), (11, 36), (14, 35), (11, 36), (14, 35), (11, 36), (14, 35)]
+   zones [3, 5, 5, 6, 6, 22, 22, 19, 20, 20, 20, 20, 20, 20]; target zone 20; reached it: True
+## zone 15 to zone 16 through door (21,41), door closed: turn-end cells [(23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44)]
+   zones [15, 15, 15, 15, 15, 15, 15, 15]; target zone 16; reached it: False
+## zone 15 to zone 16 through door (21,41), door opened: turn-end cells [(23, 42), (21, 39), (24, 42), (21, 39), (24, 42), (21, 39), (24, 42), (21, 39)]
+   zones [15, 16, 15, 16, 15, 16, 15, 16]; target zone 16; reached it: True

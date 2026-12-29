@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36098</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36085.html">36085</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36098">Map</a></td>
+<td class="next">
+Next: <a href="36121.html">36121</a>
+</td>
+</tr>
+</table>
+<div class="description">36098: Save the cursor position and window origin</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Also notes the map address of the cell under the cursor (the current unit's cell).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36098"></span>36098</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36101"></span>36101</td>
+<td class="instruction">LD (35934),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36104"></span>36104</td>
+<td class="instruction">LD DE,(33464)</td>
+<td class="comment-1" rowspan="1">DE=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36108"></span>36108</td>
+<td class="instruction">LD (35936),DE</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36112"></span>36112</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36113"></span>36113</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=cell under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36114"></span>36114</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36117"></span>36117</td>
+<td class="instruction">LD (35938),HL</td>
+<td class="comment-1" rowspan="1">Store it as the current unit's map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36120"></span>36120</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36085.html">36085</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36098">Map</a></td>
+<td class="next">
+Next: <a href="36121.html">36121</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

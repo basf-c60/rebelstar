@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 42050</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42000.html">42000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42050">Map</a></td>
+<td class="next">
+Next: <a href="42066.html">42066</a>
+</td>
+</tr>
+</table>
+<div class="description">42050: Show the details of the unit under the fire-mode cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="39196.html">39196</a> when I is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42050"></span>42050</td>
+<td class="instruction">CALL <a href="41095.html">41095</a></td>
+<td class="comment-1" rowspan="1">Find the cell under the fire-mode cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42053"></span>42053</td>
+<td class="instruction">LD HL,(41093)</td>
+<td class="comment-1" rowspan="1">HL=that cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42056"></span>42056</td>
+<td class="instruction">LD (35804),HL</td>
+<td class="comment-1" rowspan="1">Make it the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42059"></span>42059</td>
+<td class="instruction">CALL <a href="42086.html">42086</a></td>
+<td class="comment-1" rowspan="1">Show the details of the unit there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42062"></span>42062</td>
+<td class="instruction">CALL <a href="33087.html">33087</a></td>
+<td class="comment-1" rowspan="1">Show the fire panel again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42065"></span>42065</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42000.html">42000</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42050">Map</a></td>
+<td class="next">
+Next: <a href="42066.html">42066</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

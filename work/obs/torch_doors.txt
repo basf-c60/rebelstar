@@ -1,0 +1,39 @@
+# Experiment torch_doors: How surely does a combat droid's BLAST TORCH open the doors on the way to the ISAAC computer? The Raiders' droid 219 (skill 0, 20 action points) is put on a cell near each closed door
+of the real map and fires one shot at the middle of the door cell, 300 times aimed (14 points) and 300 times snap (10 points), with the random pool, R and FRAMES set at random.
+The last group shows the range: the same upright airlock door from 1 to 4 cells away along the row.
+door (37, 56) from (38, 56), aimed: opened by 264 of 300 shots
+door (37, 56) from (38, 56), snap: opened by 264 of 300 shots
+door (37, 56) from (39, 56), aimed: opened by 263 of 300 shots
+door (37, 56) from (39, 56), snap: opened by 270 of 300 shots
+door (37, 56) from (38, 55), aimed: opened by 270 of 300 shots
+door (37, 56) from (38, 55), snap: opened by 273 of 300 shots
+door (35, 56) from (36, 56), aimed: opened by 274 of 300 shots, 1 hung
+door (35, 56) from (36, 56), snap: opened by 267 of 300 shots
+door (35, 56) from (37, 56), aimed: opened by 261 of 300 shots
+door (35, 56) from (37, 56), snap: opened by 266 of 300 shots
+door (12, 48) from (13, 48), aimed: opened by 266 of 300 shots
+door (12, 48) from (13, 48), snap: opened by 265 of 300 shots
+door (12, 48) from (13, 47), aimed: opened by 261 of 300 shots
+door (12, 48) from (13, 47), snap: opened by 268 of 300 shots
+door (12, 48) from (14, 47), aimed: opened by 15 of 300 shots
+door (12, 48) from (14, 47), snap: opened by 63 of 300 shots
+door (12, 48) from (14, 48), aimed: opened by 253 of 300 shots
+door (12, 48) from (14, 48), snap: opened by 264 of 300 shots
+door (21, 41) from (21, 42), aimed: opened by 267 of 300 shots
+door (21, 41) from (21, 42), snap: opened by 266 of 300 shots
+door (21, 41) from (21, 43), aimed: opened by 263 of 300 shots
+door (21, 41) from (21, 43), snap: opened by 261 of 300 shots
+door (21, 41) from (22, 43), aimed: opened by 21 of 300 shots, 2 hung
+door (21, 41) from (22, 43), snap: opened by 52 of 300 shots
+door (7, 43) from (6, 42), aimed: opened by 271 of 300 shots
+door (7, 43) from (6, 42), snap: opened by 253 of 300 shots
+door (7, 43) from (6, 41), aimed: opened by 262 of 300 shots
+door (7, 43) from (6, 41), snap: opened by 215 of 300 shots
+door (7, 5) from (7, 4), aimed: opened by 286 of 300 shots
+door (7, 5) from (7, 4), snap: opened by 284 of 300 shots
+door (7, 5) from (7, 3), aimed: opened by 279 of 300 shots
+door (7, 5) from (7, 3), snap: opened by 281 of 300 shots
+door (7, 5) from (7, 2), aimed: opened by 0 of 300 shots, 1 hung
+door (7, 5) from (7, 2), snap: opened by 0 of 300 shots
+door (7, 5) from (7, 1), aimed: opened by 0 of 300 shots
+door (7, 5) from (7, 1), snap: opened by 0 of 300 shots

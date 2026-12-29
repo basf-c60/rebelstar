@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34024</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34013.html">34013</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34024">Map</a></td>
+<td class="next">
+Next: <a href="34112.html">34112</a>
+</td>
+</tr>
+</table>
+<div class="description">34024: Read the keyboard once and handle the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="30646.html">30646</a> and <a href="39196.html">39196</a>. Flashes the cursor (drawing it and then the map tile under it in turn, each for a while), scans the keyboard once, moves the cursor if a direction key is pressed (<a href="34193.html">34193</a>) and keeps the cursor cell information up to date (<a href="34112.html">34112</a>). After a cursor move the routine goes round again at once; otherwise it returns, with or without a key.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R34020</td>
+<td class="register-desc">Key code (255 if no key is pressed)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34024"></span>34024</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34025"></span>34025</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34026"></span>34026</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34027"></span>34027</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34028"></span>34028</td>
+<td class="instruction">LD HL,(34021)</td>
+<td class="comment-1" rowspan="1">[CURLOO] HL=cursor flash timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34031"></span>34031</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Count it down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34032"></span>34032</td>
+<td class="instruction">LD (34021),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34035"></span>34035</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Has it reached 0? (H+L is 0 only when both are 0, or when they add up to 256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34036"></span>34036</td>
+<td class="instruction">ADD A,L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34037"></span>34037</td>
+<td class="instruction">JR NZ,<a href="34024.html#34075">34075</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34039"></span>34039</td>
+<td class="instruction">LD A,(34023)</td>
+<td class="comment-1" rowspan="1">A=flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34042"></span>34042</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34043"></span>34043</td>
+<td class="instruction">JR NZ,<a href="34024.html#34061">34061</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34045"></span>34045</td>
+<td class="instruction">CALL <a href="34556.html">34556</a></td>
+<td class="comment-1" rowspan="1">Draw the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34048"></span>34048</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34050"></span>34050</td>
+<td class="instruction">LD (34023),A</td>
+<td class="comment-1" rowspan="1">Next phase: show the map tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34053"></span>34053</td>
+<td class="instruction">LD HL,65000</td>
+<td class="comment-1" rowspan="1">Timer: 65,000 for the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34056"></span>34056</td>
+<td class="instruction">LD (34021),HL</td>
+<td class="comment-1" rowspan="1">Set it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34059"></span>34059</td>
+<td class="instruction">JR <a href="34024.html#34075">34075</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34061"></span>34061</td>
+<td class="instruction">CALL <a href="34584.html">34584</a></td>
+<td class="comment-1" rowspan="1">[UNDO] Draw the map tile under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34064"></span>34064</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34066"></span>34066</td>
+<td class="instruction">LD (34023),A</td>
+<td class="comment-1" rowspan="1">Next phase: show the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34069"></span>34069</td>
+<td class="instruction">LD HL,51000</td>
+<td class="comment-1" rowspan="1">Timer: 51,000 for the tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34072"></span>34072</td>
+<td class="instruction">LD (34021),HL</td>
+<td class="comment-1" rowspan="1">Set it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34075"></span>34075</td>
+<td class="instruction">CALL 654</td>
+<td class="comment-1" rowspan="1">[CONT13] Scan the keyboard (ROM KEY-SCAN)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34078"></span>34078</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34079"></span>34079</td>
+<td class="instruction">LD (34020),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34082"></span>34082</td>
+<td class="instruction">CALL <a href="34193.html">34193</a></td>
+<td class="comment-1" rowspan="1">Move the cursor if a direction key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34085"></span>34085</td>
+<td class="instruction">CALL <a href="34112.html">34112</a></td>
+<td class="comment-1" rowspan="1">Update the cursor cell information</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34088"></span>34088</td>
+<td class="instruction">LD A,(34191)</td>
+<td class="comment-1" rowspan="1">A='cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34091"></span>34091</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the cursor moved?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34092"></span>34092</td>
+<td class="instruction">JR Z,<a href="34024.html#34107">34107</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34094"></span>34094</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="1">Timer 1: draw the cursor straight away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34097"></span>34097</td>
+<td class="instruction">LD (34021),HL</td>
+<td class="comment-1" rowspan="1">Set it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34100"></span>34100</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34102"></span>34102</td>
+<td class="instruction">LD (34023),A</td>
+<td class="comment-1" rowspan="1">Cursor phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34105"></span>34105</td>
+<td class="instruction">JR <a href="34024.html#34028">34028</a></td>
+<td class="comment-1" rowspan="1">Jump back to read the keyboard again</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34107"></span>34107</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">[BAKKY] Restore the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34108"></span>34108</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34109"></span>34109</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34110"></span>34110</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34111"></span>34111</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34013.html">34013</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34024">Map</a></td>
+<td class="next">
+Next: <a href="34112.html">34112</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

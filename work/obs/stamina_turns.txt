@@ -1,0 +1,16 @@
+# Experiment stamina_turns: Stamina over turns: the formula read from the code at 25053-25167, tested against the game.
+Each Raider is given a stamina and an 'action points spent' value (byte 34), the turn is ended, and the new stamina is compared with the formula;
+then a unit that spends all its points (byte 34 set again each turn) and a resting unit are followed for five turns.
+stamina 100, spent 0: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 100, spent 5: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 100, spent 10: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 100, spent 20: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 50, spent 30: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 10, spent 0: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+stamina 10, spent 15: 17 units, formula differs for 0; [] (unit, cost div, recovery div, formula, game)
+total: 119 of 119 agree
+turn 1: resting unit 200 stamina 250 (max 250, AP 22), busy unit 201 stamina 161 (max 180, AP 19 of 19)
+turn 2: resting unit 200 stamina 250 (max 250, AP 22), busy unit 201 stamina 142 (max 180, AP 19 of 19)
+turn 3: resting unit 200 stamina 250 (max 250, AP 22), busy unit 201 stamina 123 (max 180, AP 19 of 19)
+turn 4: resting unit 200 stamina 250 (max 250, AP 22), busy unit 201 stamina 104 (max 180, AP 19 of 19)
+turn 5: resting unit 200 stamina 250 (max 250, AP 22), busy unit 201 stamina 85 (max 180, AP 19 of 19)

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 34013</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33981.html">33981</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34013">Map</a></td>
+<td class="next">
+Next: <a href="34024.html">34024</a>
+</td>
+</tr>
+</table>
+<div class="description">34013: Cursor variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the cursor and keyboard routines.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for the first variable here was K_STAT (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34013"></span>34013</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Information shown flag (1 while the cursor cell's information is on the panel)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34014"></span>34014</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Cursor row in the map window (0-10, or a pixel row in fire mode)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34015"></span>34015</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Cursor column in the map window (0-10, or a pixel column in fire mode)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34016"></span>34016</td>
+<td class="instruction">DEFW <a href="33981.html">33981</a></td>
+<td class="comment-1" rowspan="1">[CURDAT] Address of the cursor graphic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34018"></span>34018</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">[CURTEM] Previous cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34020"></span>34020</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Key code (from the ROM KEY-SCAN routine)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34021"></span>34021</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">[COUNT] Cursor flash timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34023"></span>34023</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">[CURTYP] Cursor flash phase</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33981.html">33981</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34013">Map</a></td>
+<td class="next">
+Next: <a href="34024.html">34024</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

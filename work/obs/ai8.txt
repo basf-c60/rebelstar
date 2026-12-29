@@ -1,0 +1,10 @@
+# Experiment ai8: The closeness table is one entry short in the rows for zones 36, 37 and 38 and has no end mark for zone 39:
+what that does to the choice of zone (group 1 unit, sight switched off).
+weights of group 1 for zones 34-39: [0, 1, 1, 1, 1, 1]
+own zone 39 only: unit in zone 39, Raiders in zones [39]: target zone variable 0, unit moved: False, ended at (29, 75)
+zone 35 only: unit in zone 39, Raiders in zones [35]: target zone variable 35, unit moved: True, ended at (23, 75)
+own zone 38 only: unit in zone 38, Raiders in zones [38]: target zone variable 38, unit moved: True, ended at (44, 69)
+zone 37 (should be near) vs zone 38 (own): unit in zone 38, Raiders in zones [37]: target zone variable 37, unit moved: True, ended at (39, 62)
+unit zone 36, Raider in neighbour 35: unit in zone 36, Raiders in zones [35]: target zone variable 35, unit moved: True, ended at (31, 68)
+unit zone 36, Raiders in 35 and 36: unit in zone 36, Raiders in zones [35, 36]: target zone variable 35, unit moved: True, ended at (31, 68)
+control: unit zone 15, Raiders in 14 and 15: unit in zone 15, Raiders in zones [14, 15]: target zone variable 15, unit moved: True, ended at (23, 47)

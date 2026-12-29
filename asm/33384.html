@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33384</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33345.html">33345</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33384">Map</a></td>
+<td class="next">
+Next: <a href="33426.html">33426</a>
+</td>
+</tr>
+</table>
+<div class="description">33384: Draw the 'hit' animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38962.html">38962</a> when a unit attacks a piece of terrain. Draws four frames (<a href="55535.html#60431">60431</a>) at the cursor, each with a burst of the sound at <a href="42483.html#42537">42537</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33384"></span>33384</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33386"></span>33386</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33389"></span>33389</td>
+<td class="instruction">LD HL,42537</td>
+<td class="comment-1" rowspan="1">HL=sound effect data at <a href="42483.html#42537">42537</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="33392"></span>33392</td>
+<td class="instruction">CALL <a href="42758.html">42758</a></td>
+<td class="comment-1" rowspan="1">Copy it to the sound workspace</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33395"></span>33395</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4 (frames)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33397"></span>33397</td>
+<td class="instruction">LD HL,60431</td>
+<td class="comment-1" rowspan="1">Point at the first frame</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33400"></span>33400</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33401"></span>33401</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the frame address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33402"></span>33402</td>
+<td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Point CHARS at the frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33405"></span>33405</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33408"></span>33408</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33411"></span>33411</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Draw the frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33414"></span>33414</td>
+<td class="instruction">CALL <a href="42767.html#42770">42770</a></td>
+<td class="comment-1" rowspan="1">Play the sound</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33417"></span>33417</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the frame address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33418"></span>33418</td>
+<td class="instruction">LD DE,32</td>
+<td class="comment-1" rowspan="1">Move to the next frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33421"></span>33421</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the next frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33422"></span>33422</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33423"></span>33423</td>
+<td class="instruction">DJNZ <a href="33384.html#33400">33400</a></td>
+<td class="comment-1" rowspan="1">Loop back for all four frames</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33425"></span>33425</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33345.html">33345</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33384">Map</a></td>
+<td class="next">
+Next: <a href="33426.html">33426</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

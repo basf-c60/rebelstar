@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 41374</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41365.html">41365</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41374">Map</a></td>
+<td class="next">
+Next: <a href="41493.html">41493</a>
+</td>
+</tr>
+</table>
+<div class="description">41374: Check for opportunity fire at a moving unit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="26258.html">26258</a> each time an Operative moves. Every entry in the opportunity fire buffers of the other sides is compared with the unit's new cell, and each firer whose line covers the cell gets a chance to shoot (<a href="41493.html">41493</a>).
+</div>
+<div class="paragraph">
+In practice only the Raiders have a buffer (<a href="46100.html">46100</a>). The buffer for side n is at 45600+500*(n+1), so the routine would look for an Operatives' buffer at <a href="46600.html">46600</a>, where the unit records are; it never does, because only the Operatives' moves are checked.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41374"></span>41374</td>
+<td class="instruction">CALL <a href="35921.html">35921</a></td>
+<td class="comment-1" rowspan="1">Set the target cell from the cursor (the unit's new cell)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41377"></span>41377</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=moving unit's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41380"></span>41380</td>
+<td class="instruction">LD (41365),A</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41383"></span>41383</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41386"></span>41386</td>
+<td class="instruction">LD (41366),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41389"></span>41389</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">HL=its position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41392"></span>41392</td>
+<td class="instruction">LD (41368),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41395"></span>41395</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41398"></span>41398</td>
+<td class="instruction">LD (41370),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41401"></span>41401</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41404"></span>41404</td>
+<td class="instruction">LD (41372),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41407"></span>41407</td>
+<td class="instruction">LD A,(35940)</td>
+<td class="comment-1" rowspan="1">A=number of sides</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41410"></span>41410</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=number of sides</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41411"></span>41411</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41413"></span>41413</td>
+<td class="instruction">LD (41741),A</td>
+<td class="comment-1" rowspan="1">Start with side 0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41416"></span>41416</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41417"></span>41417</td>
+<td class="instruction">LD A,(41741)</td>
+<td class="comment-1" rowspan="1">A=side to check</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41420"></span>41420</td>
+<td class="instruction">LD HL,35933</td>
+<td class="comment-1" rowspan="1">HL=side whose turn it is</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41423"></span>41423</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it the moving unit's own side?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41424"></span>41424</td>
+<td class="instruction">JR Z,<a href="41374.html#41482">41482</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41426"></span>41426</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41427"></span>41427</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">B=side+1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41428"></span>41428</td>
+<td class="instruction">LD DE,500</td>
+<td class="comment-1" rowspan="1">DE=500</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41431"></span>41431</td>
+<td class="instruction">LD HL,45600</td>
+<td class="comment-1" rowspan="1">HL=45600</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41434"></span>41434</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=45600+500*(side+1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41435"></span>41435</td>
+<td class="instruction">DJNZ <a href="41374.html#41434">41434</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41437"></span>41437</td>
+<td class="instruction">LD (41742),HL</td>
+<td class="comment-1" rowspan="1">Store the buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41440"></span>41440</td>
+<td class="instruction">LD B,166</td>
+<td class="comment-1" rowspan="1">B=166 (entries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41442"></span>41442</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41443"></span>41443</td>
+<td class="instruction">LD HL,(41742)</td>
+<td class="comment-1" rowspan="1">HL=buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41446"></span>41446</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=row of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41447"></span>41447</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it the end of the entries in use?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41449"></span>41449</td>
+<td class="instruction">JR Z,<a href="41374.html#41490">41490</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41451"></span>41451</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41452"></span>41452</td>
+<td class="instruction">LD A,(35804)</td>
+<td class="comment-1" rowspan="1">A=row of the moving unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41455"></span>41455</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Do they match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41456"></span>41456</td>
+<td class="instruction">JR NZ,<a href="41374.html#41469">41469</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41458"></span>41458</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41459"></span>41459</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41460"></span>41460</td>
+<td class="instruction">LD A,(35805)</td>
+<td class="comment-1" rowspan="1">A=column of the moving unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41463"></span>41463</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Do they match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41464"></span>41464</td>
+<td class="instruction">JR NZ,<a href="41374.html#41469">41469</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41466"></span>41466</td>
+<td class="instruction">CALL <a href="41493.html">41493</a></td>
+<td class="comment-1" rowspan="1">Let the firer shoot</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41469"></span>41469</td>
+<td class="instruction">LD HL,(41742)</td>
+<td class="comment-1" rowspan="1">HL=buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41472"></span>41472</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41475"></span>41475</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41476"></span>41476</td>
+<td class="instruction">LD (41742),HL</td>
+<td class="comment-1" rowspan="1">Store the buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41479"></span>41479</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41480"></span>41480</td>
+<td class="instruction">DJNZ <a href="41374.html#41442">41442</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 166 entries</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41482"></span>41482</td>
+<td class="instruction">LD HL,41741</td>
+<td class="comment-1" rowspan="1">Move to the next side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41485"></span>41485</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increment side being checked</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41486"></span>41486</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41487"></span>41487</td>
+<td class="instruction">DJNZ <a href="41374.html#41416">41416</a></td>
+<td class="comment-1" rowspan="1">Loop back for each side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41489"></span>41489</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41490"></span>41490</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41491"></span>41491</td>
+<td class="instruction">JR <a href="41374.html#41482">41482</a></td>
+<td class="comment-1" rowspan="1">Jump back to the next side</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41365.html">41365</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41374">Map</a></td>
+<td class="next">
+Next: <a href="41493.html">41493</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

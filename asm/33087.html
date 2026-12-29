@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33087</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33080.html">33080</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33087">Map</a></td>
+<td class="next">
+Next: <a href="33257.html">33257</a>
+</td>
+</tr>
+</table>
+<div class="description">33087: Show the fire panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">25811</a>, <a href="39196.html">39196</a>, <a href="39348.html">39348</a>, <a href="41132.html">41132</a>, <a href="41493.html">41493</a> and <a href="42050.html">42050</a>. Prints the fire mode panel on the right of the screen and works out the shot figures:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>Chance to hit (per cent) = weapon's base accuracy + weapon's accuracy bonus per skill point x unit's weapon skill</li>
+<li>Aimed shot cost = 8 x unit's maximum action points / weapon's aimed shot rate</li>
+<li>Snap shot cost = 8 x unit's maximum action points / weapon's snap shot rate</li>
+</ul>
+</div>
+<div class="paragraph">
+The loop that multiplies the accuracy bonus by the weapon skill runs 256 times when the skill is 0. Because 256 times anything is 0 in eight bits, this still gives the right answer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33087"></span>33087</td>
+<td class="instruction">LD A,68</td>
+<td class="comment-1" rowspan="1">Attribute: bright green ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33089"></span>33089</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33092"></span>33092</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33095"></span>33095</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33098"></span>33098</td>
+<td class="instruction">LD A,34</td>
+<td class="comment-1" rowspan="1">Message 34 (the panel labels: "% Chance On Target", "AMMO:", "ACTION POINTS:")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33100"></span>33100</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33103"></span>33103</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Attribute: cyan ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33105"></span>33105</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33108"></span>33108</td>
+<td class="instruction">LD A,35</td>
+<td class="comment-1" rowspan="1">Message 35 (the fire mode keys)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33110"></span>33110</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33113"></span>33113</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">Attribute: white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33115"></span>33115</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33118"></span>33118</td>
+<td class="instruction">LD HL,6159</td>
+<td class="comment-1" rowspan="1">Print position: row 15, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33121"></span>33121</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33124"></span>33124</td>
+<td class="instruction">LD A,36</td>
+<td class="comment-1" rowspan="1">Message 36 ("Cost=" twice)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33126"></span>33126</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33129"></span>33129</td>
+<td class="instruction">LD A,70</td>
+<td class="comment-1" rowspan="1">Attribute: bright yellow ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33131"></span>33131</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33134"></span>33134</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33138"></span>33138</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33141"></span>33141</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33144"></span>33144</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the weapon's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33147"></span>33147</td>
+<td class="instruction">LD B,(IX+16)</td>
+<td class="comment-1" rowspan="1">B=unit's weapon skill</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33150"></span>33150</td>
+<td class="instruction">LD IX,(33032)</td>
+<td class="comment-1" rowspan="1">IX=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33154"></span>33154</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33156"></span>33156</td>
+<td class="instruction">ADD A,(IX+4)</td>
+<td class="comment-1" rowspan="1">Add the weapon's accuracy bonus once for each skill point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33159"></span>33159</td>
+<td class="instruction">DJNZ <a href="33087.html#33156">33156</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33161"></span>33161</td>
+<td class="instruction">ADD A,(IX+3)</td>
+<td class="comment-1" rowspan="1">Add the weapon's base accuracy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33164"></span>33164</td>
+<td class="instruction">LD (33084),A</td>
+<td class="comment-1" rowspan="1">Store the chance to hit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33167"></span>33167</td>
+<td class="instruction">LD HL,6148</td>
+<td class="comment-1" rowspan="1">Print position: row 4, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33170"></span>33170</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33173"></span>33173</td>
+<td class="instruction">CALL <a href="36282.html">36282</a></td>
+<td class="comment-1" rowspan="1">Print the chance to hit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33176"></span>33176</td>
+<td class="instruction">LD B,(IX+6)</td>
+<td class="comment-1" rowspan="1">B=weapon's aimed shot rate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33179"></span>33179</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33183"></span>33183</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33186"></span>33186</td>
+<td class="instruction">CALL <a href="31370.html">31370</a></td>
+<td class="comment-1" rowspan="1">C=8*maximum action points/aimed shot rate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33189"></span>33189</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=aimed shot cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33190"></span>33190</td>
+<td class="instruction">LD (33085),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33193"></span>33193</td>
+<td class="instruction">LD HL,7439</td>
+<td class="comment-1" rowspan="1">Print position: row 15, column 29</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33196"></span>33196</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33199"></span>33199</td>
+<td class="instruction">CALL <a href="36282.html">36282</a></td>
+<td class="comment-1" rowspan="1">Print the aimed shot cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33202"></span>33202</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33205"></span>33205</td>
+<td class="instruction">LD IX,(33032)</td>
+<td class="comment-1" rowspan="1">IX=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33209"></span>33209</td>
+<td class="instruction">LD B,(IX+7)</td>
+<td class="comment-1" rowspan="1">B=weapon's snap shot rate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33212"></span>33212</td>
+<td class="instruction">CALL <a href="31370.html">31370</a></td>
+<td class="comment-1" rowspan="1">C=8*maximum action points/snap shot rate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33215"></span>33215</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=snap shot cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33216"></span>33216</td>
+<td class="instruction">LD (33086),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33219"></span>33219</td>
+<td class="instruction">LD HL,7442</td>
+<td class="comment-1" rowspan="1">Print position: row 18, column 29</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33222"></span>33222</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33225"></span>33225</td>
+<td class="instruction">CALL <a href="36282.html">36282</a></td>
+<td class="comment-1" rowspan="1">Print the snap shot cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33228"></span>33228</td>
+<td class="instruction">LD HL,6150</td>
+<td class="comment-1" rowspan="1">Print position: row 6, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33231"></span>33231</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33235"></span>33235</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33238"></span>33238</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="1">A=ammunition in the weapon</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33241"></span>33241</td>
+<td class="instruction">CALL <a href="36282.html">36282</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33244"></span>33244</td>
+<td class="instruction">LD HL,6153</td>
+<td class="comment-1" rowspan="1">Print position: row 9, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33247"></span>33247</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33250"></span>33250</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33253"></span>33253</td>
+<td class="instruction">CALL <a href="36282.html">36282</a></td>
+<td class="comment-1" rowspan="1">Print them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33256"></span>33256</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33080.html">33080</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33087">Map</a></td>
+<td class="next">
+Next: <a href="33257.html">33257</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

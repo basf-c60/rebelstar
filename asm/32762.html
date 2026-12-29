@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32762</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32695.html">32695</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32762">Map</a></td>
+<td class="next">
+Next: <a href="32817.html">32817</a>
+</td>
+</tr>
+</table>
+<div class="description">32762: Scroll the map window up during a shot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32341.html">32341</a> when the shot goes off the top of the window. Works like <a href="32578.html">32578</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32762"></span>32762</td>
+<td class="instruction">LD A,(33464)</td>
+<td class="comment-1" rowspan="1">A=top row of the window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32765"></span>32765</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it 0 (the top edge of the map is in view)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32766"></span>32766</td>
+<td class="instruction">JR NZ,<a href="32762.html#32774">32774</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32768"></span>32768</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32770"></span>32770</td>
+<td class="instruction">LD (32577),A</td>
+<td class="comment-1" rowspan="1">Set the 'shot left the map' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32773"></span>32773</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32774"></span>32774</td>
+<td class="instruction">SUB 11</td>
+<td class="comment-1" rowspan="1">Take away 11</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32776"></span>32776</td>
+<td class="instruction">JR NC,<a href="32762.html#32784">32784</a></td>
+<td class="comment-1" rowspan="1">Jump if the window can move the full 11 cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32778"></span>32778</td>
+<td class="instruction">LD A,(33464)</td>
+<td class="comment-1" rowspan="1">A=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32781"></span>32781</td>
+<td class="instruction">LD (32576),A</td>
+<td class="comment-1" rowspan="1">Scroll only as far as the edge</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32784"></span>32784</td>
+<td class="instruction">LD A,(33464)</td>
+<td class="comment-1" rowspan="1">A=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32787"></span>32787</td>
+<td class="instruction">LD HL,32576</td>
+<td class="comment-1" rowspan="1">HL=scroll distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32790"></span>32790</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take it away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32791"></span>32791</td>
+<td class="instruction">LD (33464),A</td>
+<td class="comment-1" rowspan="1">Store the new top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32794"></span>32794</td>
+<td class="instruction">LD A,(32576)</td>
+<td class="comment-1" rowspan="1">A=scroll distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32797"></span>32797</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="4">A=16*scroll distance (pixels)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32799"></span>32799</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32801"></span>32801</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32803"></span>32803</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32805"></span>32805</td>
+<td class="instruction">LD HL,32122</td>
+<td class="comment-1" rowspan="1">HL=pixel row of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32808"></span>32808</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Move it down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32809"></span>32809</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32810"></span>32810</td>
+<td class="instruction">CALL <a href="32562.html">32562</a></td>
+<td class="comment-1" rowspan="1">Clear the shot trail buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32813"></span>32813</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32816"></span>32816</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32695.html">32695</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32762">Map</a></td>
+<td class="next">
+Next: <a href="32817.html">32817</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

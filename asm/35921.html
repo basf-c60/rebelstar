@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 35921</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35811.html">35811</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35921">Map</a></td>
+<td class="next">
+Next: <a href="35933.html">35933</a>
+</td>
+</tr>
+</table>
+<div class="description">35921: Set the target cell from the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R35804</td>
+<td class="register-desc">Row and column of the cell under the cursor</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="35921"></span>35921</td>
+<td class="instruction">LD DE,(34014)</td>
+<td class="comment-1" rowspan="1">DE=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35925"></span>35925</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35928"></span>35928</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35929"></span>35929</td>
+<td class="instruction">LD (35804),HL</td>
+<td class="comment-1" rowspan="1">Store the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35932"></span>35932</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35811.html">35811</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35921">Map</a></td>
+<td class="next">
+Next: <a href="35933.html">35933</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

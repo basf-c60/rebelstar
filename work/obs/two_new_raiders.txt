@@ -1,0 +1,7 @@
+# Experiment two_new_raiders: 2 Players game: the five new Raiders (220, 221, 222, 224, 225) fire their laser gun (object in use set to the laser gun in their first slot) in the Raiders' turn at Crimson Pluck (227, armour 0, constitution 250), 4 cells away,
+20 aimed shots each: the chance and costs on the panel against the record (24 + 4 x skill; aimed cost 8 x max AP / 8), hits and damage.
+unit 220 (max AP 17, skill 0): panel chance [24] (record: 24), aimed cost [17] (record: 17); 14 of 20 shots did damage, largest 38
+unit 221 (max AP 18, skill 1): panel chance [28] (record: 28), aimed cost [18] (record: 18); 16 of 20 shots did damage, largest 32
+unit 222 (max AP 19, skill 0): panel chance [24] (record: 24), aimed cost [19] (record: 19); 14 of 20 shots did damage, largest 39
+unit 224 (max AP 17, skill 1): panel chance [28] (record: 28), aimed cost [17] (record: 17); 9 of 20 shots did damage, largest 33
+unit 225 (max AP 18, skill 0): panel chance [24] (record: 24), aimed cost [18] (record: 18); 13 of 20 shots did damage, largest 39

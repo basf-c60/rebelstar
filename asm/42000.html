@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 42000</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41744.html">41744</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42000">Map</a></td>
+<td class="next">
+Next: <a href="42050.html">42050</a>
+</td>
+</tr>
+</table>
+<div class="description">42000: Heal or repair a unit with a probe</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="41744.html">41744</a>. Using a MEDI-PROBE or DROID PROBE takes all the unit's action points, so it can only be done when the unit has its full maximum. The patient gains a random amount of constitution from 0 to 8, up to its maximum.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42000"></span>42000</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42004"></span>42004</td>
+<td class="instruction">LD B,(IX+6)</td>
+<td class="comment-1" rowspan="1">B=unit's maximum action points (the cost)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42007"></span>42007</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42010"></span>42010</td>
+<td class="instruction">JR Z,<a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42012"></span>42012</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42014"></span>42014</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">The unit has no action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42017"></span>42017</td>
+<td class="instruction">LD A,(31388)</td>
+<td class="comment-1" rowspan="1">A=patient's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42020"></span>42020</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42023"></span>42023</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="1">A=9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42025"></span>42025</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42028"></span>42028</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number from 0 to 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42031"></span>42031</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Store it as the amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42034"></span>42034</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Offset 8: constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42036"></span>42036</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42039"></span>42039</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add it to the patient's constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42042"></span>42042</td>
+<td class="instruction">LD HL,42621</td>
+<td class="comment-1" rowspan="1">Make the healing sound (<a href="42483.html#42621">42621</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42045"></span>42045</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42048"></span>42048</td>
+<td class="instruction">JR <a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump back to finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41744.html">41744</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42000">Map</a></td>
+<td class="next">
+Next: <a href="42050.html">42050</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

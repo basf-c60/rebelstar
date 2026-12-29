@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37429</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37378.html">37378</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37429">Map</a></td>
+<td class="next">
+Next: <a href="37514.html">37514</a>
+</td>
+</tr>
+</table>
+<div class="description">37429: Check whether there is room to drop an object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="37174.html">37174</a>. There is room if the cell holds fewer than ten objects and their total bulk (byte 9 of each object's record), including the object being dropped, is less than 21.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R37116</td>
+<td class="register-desc">Object being dropped</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag reset if there is room</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37429"></span>37429</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37432"></span>37432</td>
+<td class="instruction">LD HL,35758</td>
+<td class="comment-1" rowspan="1">Point at the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37435"></span>37435</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Set the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37438"></span>37438</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37440"></span>37440</td>
+<td class="instruction">LD (36630),A</td>
+<td class="comment-1" rowspan="1">Total bulk 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37443"></span>37443</td>
+<td class="instruction">LD (36632),A</td>
+<td class="comment-1" rowspan="1">Number of objects 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37446"></span>37446</td>
+<td class="instruction">LD B,10</td>
+<td class="comment-1" rowspan="1">B=10 (list entries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37448"></span>37448</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37449"></span>37449</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37452"></span>37452</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37453"></span>37453</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the entry empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37454"></span>37454</td>
+<td class="instruction">JR Z,<a href="37429.html#37471">37471</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37456"></span>37456</td>
+<td class="instruction">LD HL,36632</td>
+<td class="comment-1" rowspan="1">HL=number of objects</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37459"></span>37459</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Count this one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37460"></span>37460</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37463"></span>37463</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">A=its bulk</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37466"></span>37466</td>
+<td class="instruction">LD HL,36630</td>
+<td class="comment-1" rowspan="1">HL=total bulk</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37469"></span>37469</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37470"></span>37470</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the total</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37471"></span>37471</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37474"></span>37474</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37475"></span>37475</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37476"></span>37476</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37479"></span>37479</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37480"></span>37480</td>
+<td class="instruction">DJNZ <a href="37429.html#37448">37448</a></td>
+<td class="comment-1" rowspan="1">Loop back for all ten entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37482"></span>37482</td>
+<td class="instruction">LD A,(36632)</td>
+<td class="comment-1" rowspan="1">A=number of objects</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37485"></span>37485</td>
+<td class="instruction">CP 10</td>
+<td class="comment-1" rowspan="1">Are there ten already?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37487"></span>37487</td>
+<td class="instruction">JR NC,<a href="37429.html#37510">37510</a></td>
+<td class="comment-1" rowspan="1">Jump if so (no room)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37489"></span>37489</td>
+<td class="instruction">LD A,(37116)</td>
+<td class="comment-1" rowspan="1">A=object being dropped</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37492"></span>37492</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37495"></span>37495</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">A=its bulk</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37498"></span>37498</td>
+<td class="instruction">LD HL,36630</td>
+<td class="comment-1" rowspan="1">HL=total bulk</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37501"></span>37501</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37502"></span>37502</td>
+<td class="instruction">CP 21</td>
+<td class="comment-1" rowspan="1">Is the total 21 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37504"></span>37504</td>
+<td class="instruction">JR NC,<a href="37429.html#37510">37510</a></td>
+<td class="comment-1" rowspan="1">Jump if so (no room)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37506"></span>37506</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37508"></span>37508</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Reset the zero flag (room)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37509"></span>37509</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37510"></span>37510</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37512"></span>37512</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag (no room)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37513"></span>37513</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37378.html">37378</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37429">Map</a></td>
+<td class="next">
+Next: <a href="37514.html">37514</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Experiment ai10: Multi-turn walks in the game against the model: the route table sends units round in circles for some zone pairs
+(target 35 from zone 15), and through blocked waypoint cells (zone 0 to zones 4 and 5; zone 15 to zone 16).
+Sight switched off, unit 220 (class 1, 12 action points), one Raider standing in the target zone.
+## target zone 35 from zone 15 (the table has no entry for 35 in zone 37); start (29, 40) (zone 15), Raider at (14, 75) (zone 35)
+  game, cell at the end of each turn : [(29, 46), (29, 52), (29, 58), (28, 57), (29, 57), (27, 58), (28, 57), (29, 57), (27, 58), (28, 57), (29, 57), (27, 58)]
+  model, cell at the end of each turn: [(29, 46), (29, 52), (29, 58), (28, 57), (29, 57), (27, 58), (28, 57), (29, 57), (27, 58), (28, 57), (29, 57), (27, 58)]
+  agree: True | game target zone variable 35 | zones at turn ends: [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+## target zone 5 from zone 0 (waypoint (18,34) is a wall); start (14, 12) (zone 0), Raider at (15, 25) (zone 5)
+  game, cell at the end of each turn : [(16, 16), (19, 20), (19, 26), (15, 26), (13, 26), (16, 24)]
+  model, cell at the end of each turn: [(16, 16), (19, 20), (19, 26), (15, 26), (13, 26), (16, 24)]
+  agree: True | game target zone variable 5 | zones at turn ends: [0, 4, 5, 5, 5, 5]
+## target zone 16 from zone 15 (waypoint (21,41) is a closed security door); start (25, 45) (zone 15), Raider at (24, 41) (zone 16)
+  game, cell at the end of each turn : [(23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44)]
+  model, cell at the end of each turn: [(23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44), (23, 42), (21, 44)]
+  agree: True | game target zone variable 16 | zones at turn ends: [15, 15, 15, 15, 15, 15, 15, 15]
+## control: target zone 20 from zone 3; start (30, 20) (zone 3), Raider at (13, 36) (zone 20)
+  game, cell at the end of each turn : [(26, 24), (22, 27), (16, 27), (11, 27), (7, 31), (6, 36), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48)]
+  model, cell at the end of each turn: [(26, 24), (22, 27), (16, 27), (11, 27), (7, 31), (6, 36), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48), (6, 42), (6, 48)]
+  agree: True | game target zone variable 20 | zones at turn ends: [3, 5, 5, 6, 6, 22, 22, 22, 22, 22, 22, 22, 22, 22]

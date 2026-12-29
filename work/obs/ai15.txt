@@ -1,0 +1,12 @@
+# Experiment ai15: Friendly units in a one-cell corridor: two Operatives (sizes add to less than 21) and a third. Can they walk through each other?
+Sight switched off. Corridor: row 28, columns 12-30, walls above and below.
+sizes of the Operatives by type: {1: 15, 2: 5, 4: 3, 3: 5}
+droid 220 (size 15 ) against friendly units: small 240 3 , middle 230 5 , another droid 221 15
+## another Sentry droid (221) ahead: sizes unit 220 = 15, friendly = [15]
+  route of unit 220: [(28, 12), (28, 13), (28, 14)], final (28, 14); friendly units now at [(28, 15)]; under-code of 220: 0
+## a small unit (240, size 3) ahead: sizes unit 220 = 15, friendly = [3]
+  route of unit 220: [(28, 12), (28, 13), (28, 14), (28, 15), (28, 16), (28, 17), (28, 18)], final (28, 18); friendly units now at [(28, 15)]; under-code of 220: 0
+## a middle-sized unit (230, size 5) ahead: sizes unit 220 = 15, friendly = [5]
+  route of unit 220: [(28, 12), (28, 13), (28, 14), (28, 15), (28, 16), (28, 17), (28, 18)], final (28, 18); friendly units now at [(28, 15)]; under-code of 220: 0
+## two small units ahead: sizes unit 220 = 15, friendly = [3, 3]
+  route of unit 220: [(28, 12), (28, 13), (28, 14), (28, 15), (28, 16), (28, 17), (28, 18), (28, 17)], final (28, 17); friendly units now at [(28, 15), (28, 18)]; under-code of 220: 0

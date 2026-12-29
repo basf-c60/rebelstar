@@ -1,0 +1,6 @@
+# Experiment ai25: Which of five and six visible Raiders does the computer aim at? (Continuation of ai23.) The target cell of each shot is read from the saved cursor position (33035-33038)
+after the shot, so a shot that misses is counted by the Raider it was aimed at.  Android 230 at (28,12), one snap shot (7 action points);
+five Raiders, then six, spread to the east of it in map order.
+Expected: the counted odds on the random numbers page.
+five Raiders in sight, 1000 snap shots: aimed at the first, second, ... [197, 197, 221, 195, 190] = [19.7, 19.7, 22.1, 19.5, 19.0] per cent; target not one of the Raiders 0
+six Raiders in sight, 1000 snap shots: aimed at the first, second, ... [156, 175, 154, 171, 158, 186] = [15.6, 17.5, 15.4, 17.1, 15.8, 18.6] per cent; target not one of the Raiders 0

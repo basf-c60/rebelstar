@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34209</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34193.html">34193</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34209">Map</a></td>
+<td class="next">
+Next: <a href="34365.html">34365</a>
+</td>
+</tr>
+</table>
+<div class="description">34209: Move the cursor for a direction key</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="34193.html">34193</a> and <a href="38483.html">38483</a>. The eight keys around S move the cursor: Q, W and E up, A and D sideways, Z, X and C down. When the cursor is at the edge of the window, the window scrolls instead (as long as the map goes on).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Key code (from the ROM KEY-SCAN routine)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34209"></span>34209</td>
+<td class="instruction">LD HL,34190</td>
+<td class="comment-1" rowspan="4">Clear the movement flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34212"></span>34212</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34214"></span>34214</td>
+<td class="instruction">LD HL,34191</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34217"></span>34217</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34219"></span>34219</td>
+<td class="instruction">LD HL,34192</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34222"></span>34222</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Set 'diagonal move' flag to 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34224"></span>34224</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34227"></span>34227</td>
+<td class="instruction">LD (34018),HL</td>
+<td class="comment-1" rowspan="1">Remember it as the previous position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34230"></span>34230</td>
+<td class="instruction">CP 22</td>
+<td class="comment-1" rowspan="1">Is it D (key 22)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34232"></span>34232</td>
+<td class="instruction">JR NZ,<a href="34209.html#34243">34243</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34234"></span>34234</td>
+<td class="instruction">CALL <a href="34368.html">34368</a></td>
+<td class="comment-1" rowspan="1">Move right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34237"></span>34237</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34239"></span>34239</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34242"></span>34242</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34243"></span>34243</td>
+<td class="instruction">CP 38</td>
+<td class="comment-1" rowspan="1">[NOT_R] Is it A (key 38)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34245"></span>34245</td>
+<td class="instruction">JR NZ,<a href="34209.html#34256">34256</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34247"></span>34247</td>
+<td class="instruction">CALL <a href="34404.html">34404</a></td>
+<td class="comment-1" rowspan="1">Move left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34250"></span>34250</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34252"></span>34252</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34255"></span>34255</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34256"></span>34256</td>
+<td class="instruction">CP 29</td>
+<td class="comment-1" rowspan="1">[NOT_L] Is it W (key 29)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34258"></span>34258</td>
+<td class="instruction">JR NZ,<a href="34209.html#34269">34269</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34260"></span>34260</td>
+<td class="instruction">CALL <a href="34440.html">34440</a></td>
+<td class="comment-1" rowspan="1">Move up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34263"></span>34263</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34265"></span>34265</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34268"></span>34268</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34269"></span>34269</td>
+<td class="instruction">CP 23</td>
+<td class="comment-1" rowspan="1">[NOT_U] Is it X (key 23)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34271"></span>34271</td>
+<td class="instruction">JR NZ,<a href="34209.html#34282">34282</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34273"></span>34273</td>
+<td class="instruction">CALL <a href="34471.html">34471</a></td>
+<td class="comment-1" rowspan="1">Move down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34276"></span>34276</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34278"></span>34278</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34281"></span>34281</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34282"></span>34282</td>
+<td class="instruction">CP 21</td>
+<td class="comment-1" rowspan="1">[NOT_D] Is it E (key 21)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34284"></span>34284</td>
+<td class="instruction">JR NZ,<a href="34209.html#34303">34303</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34286"></span>34286</td>
+<td class="instruction">CALL <a href="34440.html">34440</a></td>
+<td class="comment-1" rowspan="1">Move up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34289"></span>34289</td>
+<td class="instruction">CALL <a href="34368.html">34368</a></td>
+<td class="comment-1" rowspan="1">Move right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34292"></span>34292</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34294"></span>34294</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34297"></span>34297</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34299"></span>34299</td>
+<td class="instruction">LD (34192),A</td>
+<td class="comment-1" rowspan="1">Set the 'diagonal move' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34302"></span>34302</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34303"></span>34303</td>
+<td class="instruction">CP 37</td>
+<td class="comment-1" rowspan="1">[NOT_UR] Is it Q (key 37)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34305"></span>34305</td>
+<td class="instruction">JR NZ,<a href="34209.html#34324">34324</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34307"></span>34307</td>
+<td class="instruction">CALL <a href="34440.html">34440</a></td>
+<td class="comment-1" rowspan="1">Move up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34310"></span>34310</td>
+<td class="instruction">CALL <a href="34404.html">34404</a></td>
+<td class="comment-1" rowspan="1">Move left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34313"></span>34313</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34315"></span>34315</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34318"></span>34318</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34320"></span>34320</td>
+<td class="instruction">LD (34192),A</td>
+<td class="comment-1" rowspan="1">Set the 'diagonal move' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34323"></span>34323</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34324"></span>34324</td>
+<td class="instruction">CP 31</td>
+<td class="comment-1" rowspan="1">[NOT_UL] Is it Z (key 31)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34326"></span>34326</td>
+<td class="instruction">JR NZ,<a href="34209.html#34345">34345</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34328"></span>34328</td>
+<td class="instruction">CALL <a href="34471.html">34471</a></td>
+<td class="comment-1" rowspan="1">Move down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34331"></span>34331</td>
+<td class="instruction">CALL <a href="34404.html">34404</a></td>
+<td class="comment-1" rowspan="1">Move left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34334"></span>34334</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34336"></span>34336</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34339"></span>34339</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34341"></span>34341</td>
+<td class="instruction">LD (34192),A</td>
+<td class="comment-1" rowspan="1">Set the 'diagonal move' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34344"></span>34344</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34345"></span>34345</td>
+<td class="instruction">CP 15</td>
+<td class="comment-1" rowspan="1">[NOT_DL] Is it C (key 15)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34347"></span>34347</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34348"></span>34348</td>
+<td class="instruction">CALL <a href="34471.html">34471</a></td>
+<td class="comment-1" rowspan="1">Move down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34351"></span>34351</td>
+<td class="instruction">CALL <a href="34368.html">34368</a></td>
+<td class="comment-1" rowspan="1">Move right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34354"></span>34354</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34356"></span>34356</td>
+<td class="instruction">LD (34191),A</td>
+<td class="comment-1" rowspan="1">Set the 'cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34359"></span>34359</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34361"></span>34361</td>
+<td class="instruction">LD (34192),A</td>
+<td class="comment-1" rowspan="1">Set the 'diagonal move' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34364"></span>34364</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34193.html">34193</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34209">Map</a></td>
+<td class="next">
+Next: <a href="34365.html">34365</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

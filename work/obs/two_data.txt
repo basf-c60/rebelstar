@@ -1,0 +1,54 @@
+
+Data blocks of the 1 Player game against the 2 Players image: address, length, title, best shift, bytes equal
+24785 115 Difficulty level table | shift -785 | 59/115 equal
+25396 54 AI movement work area | shift -1396 | 42/54 equal
+25752 59 AI unit variables and path history | shift -1752 | 59/59 equal
+26250 8 AI step variables | shift -2250 | 8/8 equal
+26527 286 AI zone scoring data | shift -2527 | 114/286 equal
+27024 87 Visible enemy variables | shift -3024 | 85/87 equal
+27638 976 AI route table | shift -3465 | 25/976 equal
+28614 260 AI zone rectangles | shift -3321 | 7/260 equal
+28874 816 AI zone closeness table | shift -3879 | 64/816 equal
+29690 310 Unused | shift -5200 | 310/310 equal
+30211 165 'RAIDERS WIN' picture | shift -4944 | 165/165 equal
+30376 165 'RAIDERS LOSE' picture | shift -4944 | 165/165 equal
+30606 14 Scores | shift -4944 | 14/14 equal
+31223 36 Random pool | shift -137 | 35/36 equal
+31741 65 Explosion graphics | shift -4680 | 65/65 equal
+31961 92 Shot trail buffer | shift -4680 | 92/92 equal
+32112 34 Line variables | shift -4680 | 34/34 equal
+32817 82 Fire-mode cursor box offsets | shift -4680 | 82/82 equal
+33023 16 Fire mode variables | shift -4680 | 16/16 equal
+33464 58 Screen variables | shift -4680 | 58/58 equal
+33584 64 Border graphics | shift -4680 | 64/64 equal
+33981 32 Cursor graphic | shift -4680 | 32/32 equal
+34013 11 Cursor variables | shift -4680 | 9/11 equal
+34930 827 Messages 0 to 30 (table B) | shift -4680 | 827/827 equal
+35757 54 Objects in the target cell | shift -4680 | 52/54 equal
+35933 10 Turn variables | shift -4680 | 10/10 equal
+38183 300 Messages 34 to 41 (table B) | shift -4680 | 300/300 equal
+39975 254 'Shot hits' animation graphics | shift -4690 | 228/254 equal
+40667 188 Message table B | shift -4690 | 100/188 equal
+40855 234 Messages 42 to 46 (table B) | shift -4690 | 234/234 equal
+41365 9 Saved state for opportunity fire | shift -4690 | 9/9 equal
+42467 16 Leftover code | shift -4690 | 6/16 equal
+42483 275 Sound effects | shift -4690 | 275/275 equal
+42923 448 Message table A | shift -4690 | 220/448 equal
+43371 1505 Messages 0 to 111 (table A) | shift -4646 | 1022/1505 equal
+44876 256 Name table | shift -4639 | 223/256 equal
+45132 256 Unit graphics table | shift -4640 | 256/256 equal
+45388 212 Damage table | shift -4640 | 114/212 equal
+45600 500 Unused opportunity fire buffer | shift -5200 | 172/500 equal
+46100 500 Raiders' opportunity fire buffer | shift -346 | 104/500 equal
+46600 2200 Unit records | shift 0 | 1273/2200 equal
+48800 40 Leftover bytes | shift 0 | 40/40 equal
+48840 360 Screen line address table | shift 0 | 360/360 equal
+49200 800 Font | shift 0 | 800/800 equal
+50000 4000 Map | shift 0 | 3926/4000 equal
+54000 768 Tile graphic table | shift 0 | 714/768 equal
+54768 767 Fire-mode tile graphic table | shift 0 | 737/767 equal
+55535 6415 Tile graphics | shift 0 | 6254/6415 equal
+61950 490 Object type records | shift 0 | 480/490 equal
+62440 1460 Terrain records | shift 0 | 1429/1460 equal
+63900 1000 Object table | shift 0 | 875/1000 equal
+64900 636 Unused | shift -797 | 636/636 equal

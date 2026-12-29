@@ -1,0 +1,18 @@
+# Experiment bugs2: More bug tests: the 80th turn, a blocked arrival, scores, and whether a
+switched-off enemy droid still acts.
+## The Raiders' 80th turn
+turn number 80, computer destroyed=True: first reached None (None)
+turn number 80, computer destroyed=False: first reached None (None)
+turn number 79, computer destroyed=True: first reached None (None)
+
+## A reinforcement whose arrival area is blocked
+blocked=False: after placement reached 30646; unit on map at (6, 3); PC now 33815
+blocked=True: after placement reached 40666; unit on map at None; PC now 13294
+  50 frames later PC=34243 SP=24652
+
+## Destroying a defence laser (value 8) in melee: morale and scores
+after 1 attacks: cell 0, unit morale 108 (was 100), scores Raiders 0, Operatives 0
+
+## Does a switched-off enemy Sentry droid still fire?
+switched off=False: sentry flags 00001111, sentry at (14, 5), AP spent 6, raider constitution 36 -> 36, raider at (15, 8)
+switched off=True: sentry flags 00011111, sentry at (14, 5), AP spent 6, raider constitution 36 -> 36, raider at (15, 8)

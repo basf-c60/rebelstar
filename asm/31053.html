@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31053</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30876.html">30876</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31053">Map</a></td>
+<td class="next">
+Next: <a href="31155.html">31155</a>
+</td>
+</tr>
+</table>
+<div class="description">31053: Move the current unit to the target cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38583.html">38583</a> after <a href="30876.html">30876</a> has found that the move is possible. Takes away the cost, moves the unit on the map and plays the footstep sound. A unit left with fewer than 2 action points loses them; if it then stands on another unit it is put back where it was before the move (<a href="36194.html">36194</a>).
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if the unit's control should continue (it has action points and is alive)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31053"></span>31053</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31057"></span>31057</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31060"></span>31060</td>
+<td class="instruction">LD HL,35808</td>
+<td class="comment-1" rowspan="1">HL=movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31063"></span>31063</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take it away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31064"></span>31064</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Store the action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31067"></span>31067</td>
+<td class="instruction">LD A,(IX+34)</td>
+<td class="comment-1" rowspan="1">A=action points spent this turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31070"></span>31070</td>
+<td class="instruction">LD HL,35808</td>
+<td class="comment-1" rowspan="1">HL=movement cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31073"></span>31073</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add the cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31074"></span>31074</td>
+<td class="instruction">LD (IX+34),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31077"></span>31077</td>
+<td class="instruction">LD HL,(35938)</td>
+<td class="comment-1" rowspan="1">HL=map address of the unit's old cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31080"></span>31080</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31083"></span>31083</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put it back in the old cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31084"></span>31084</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the new cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31087"></span>31087</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31088"></span>31088</td>
+<td class="instruction">LD (IX+20),A</td>
+<td class="comment-1" rowspan="1">Remember it as the map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31091"></span>31091</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31094"></span>31094</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Put the unit in the new cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31095"></span>31095</td>
+<td class="instruction">CALL <a href="36121.html">36121</a></td>
+<td class="comment-1" rowspan="1">Centre the map window on the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31098"></span>31098</td>
+<td class="instruction">LD HL,42483</td>
+<td class="comment-1" rowspan="1">Make the footstep sound (<a href="42483.html">42483</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31101"></span>31101</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31104"></span>31104</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31107"></span>31107</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="1">Are there 2 or more left?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31109"></span>31109</td>
+<td class="instruction">JR NC,<a href="31053.html#31131">31131</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31111"></span>31111</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31113"></span>31113</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Take away the last action point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31116"></span>31116</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31119"></span>31119</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31121"></span>31121</td>
+<td class="instruction">JP NC,<a href="36194.html">36194</a></td>
+<td class="comment-1" rowspan="1">If so, put it back where it was before the move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31124"></span>31124</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">Three NOPs: something has been taken out here</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31125"></span>31125</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31126"></span>31126</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31127"></span>31127</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31129"></span>31129</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Reset the zero flag (end the unit's control)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31130"></span>31130</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31131"></span>31131</td>
+<td class="instruction">CALL <a href="36098.html">36098</a></td>
+<td class="comment-1" rowspan="1">Remember the cursor position and the unit's map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31134"></span>31134</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31137"></span>31137</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31139"></span>31139</td>
+<td class="instruction">JR NC,<a href="31053.html#31144">31144</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31141"></span>31141</td>
+<td class="instruction">CALL <a href="36259.html">36259</a></td>
+<td class="comment-1" rowspan="1">Remember the unit's position and action points</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31144"></span>31144</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="3">Three more NOPs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31145"></span>31145</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31146"></span>31146</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31147"></span>31147</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">A=unit's constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31150"></span>31150</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit dead?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31151"></span>31151</td>
+<td class="instruction">JR Z,<a href="31053.html#31127">31127</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31153"></span>31153</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag (carry on controlling the unit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31154"></span>31154</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30876.html">30876</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31053">Map</a></td>
+<td class="next">
+Next: <a href="31155.html">31155</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

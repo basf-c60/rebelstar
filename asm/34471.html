@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34471</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34440.html">34440</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34471">Map</a></td>
+<td class="next">
+Next: <a href="34502.html">34502</a>
+</td>
+</tr>
+</table>
+<div class="description">34471: Move the cursor down</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34209.html">34209</a>.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was DOWN (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34471"></span>34471</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34474"></span>34474</td>
+<td class="instruction">LD A,(34366)</td>
+<td class="comment-1" rowspan="1">A=highest cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34477"></span>34477</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="1">Is the cursor at the bottom of the window?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34478"></span>34478</td>
+<td class="instruction">JR NZ,<a href="34471.html#34497">34497</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34480"></span>34480</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34483"></span>34483</td>
+<td class="instruction">LD A,39</td>
+<td class="comment-1" rowspan="1">A=39</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34485"></span>34485</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="1">Is the bottom edge of the map already in view?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34486"></span>34486</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34487"></span>34487</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Move the window one row down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34488"></span>34488</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Store the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34491"></span>34491</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34493"></span>34493</td>
+<td class="instruction">LD (34365),A</td>
+<td class="comment-1" rowspan="1">Set the 'window scrolled' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34496"></span>34496</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34497"></span>34497</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">[NO_DSC] Move the cursor one row down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34498"></span>34498</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Store the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34501"></span>34501</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34440.html">34440</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34471">Map</a></td>
+<td class="next">
+Next: <a href="34502.html">34502</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

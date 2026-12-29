@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34193</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34190.html">34190</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34193">Map</a></td>
+<td class="next">
+Next: <a href="34209.html">34209</a>
+</td>
+</tr>
+</table>
+<div class="description">34193: Move the cursor if a direction key is pressed</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34024.html">34024</a>. Outside fire mode the screen is updated at once (<a href="34502.html">34502</a>).
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was PRE_K (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Key code</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34193"></span>34193</td>
+<td class="instruction">CALL <a href="34209.html">34209</a></td>
+<td class="comment-1" rowspan="1">Move the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34196"></span>34196</td>
+<td class="instruction">LD A,(33023)</td>
+<td class="comment-1" rowspan="1">A=fire mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34199"></span>34199</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the game in fire mode?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34200"></span>34200</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34201"></span>34201</td>
+<td class="instruction">LD A,(34191)</td>
+<td class="comment-1" rowspan="1">A='cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34204"></span>34204</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the cursor moved?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34205"></span>34205</td>
+<td class="instruction">CALL NZ,<a href="34502.html">34502</a></td>
+<td class="comment-1" rowspan="1">Update the screen if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34208"></span>34208</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34190.html">34190</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34193">Map</a></td>
+<td class="next">
+Next: <a href="34209.html">34209</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

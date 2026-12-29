@@ -1,0 +1,36 @@
+# Experiment two_owngoal: Can the Operatives destroy their own computer? A Raider stands on one of the four cells from which the ISAAC computer (13,38) can be reached, an Operative in front of him or on the other side of the
+computer, and only these two are on the map. The Raider is given 250 points of constitution, so that he survives.
+2 Players game: the Operative Smithy (234) is ordered by hand to fire one snap shot at the Raider Leon Trotsky (201), 100 games for each place and gun; then the turn is ended and the game's own end of
+game check runs. 1 Player game: a Sentry droid (239) has the same places and the computer player's own turn runs. Logged: how often the computer was gone afterwards and what the game then did.
+2 Players, 149 at (11, 36), Raider at (12, 37): of 100 snap shots 100 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 149 at (10, 35), Raider at (12, 37): of 100 snap shots 74 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 149 at (15, 40), Raider at (14, 39): of 100 snap shots 95 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 149 at (15, 36), Raider at (14, 37): of 100 snap shots 93 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 149 at (10, 41), Raider at (12, 39): of 100 snap shots 75 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 149 at (14, 39), Raider at (12, 37): of 100 snap shots 0 hurt the Raider and 19 destroyed the computer; the game then ended with RAIDERS WIN in 19 of 19
+2 Players, 149 at (12, 37), Raider at (14, 39): of 100 snap shots 0 hurt the Raider and 24 destroyed the computer; the game then ended with RAIDERS WIN in 24 of 24
+2 Players, 149 at (12, 39), Raider at (14, 37): of 100 snap shots 0 hurt the Raider and 7 destroyed the computer; the game then ended with RAIDERS WIN in 7 of 7
+2 Players, 150 at (11, 36), Raider at (12, 37): of 100 snap shots 99 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 150 at (10, 35), Raider at (12, 37): of 100 snap shots 88 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 150 at (15, 40), Raider at (14, 39): of 100 snap shots 99 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 150 at (15, 36), Raider at (14, 37): of 100 snap shots 97 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 150 at (10, 41), Raider at (12, 39): of 100 snap shots 87 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 150 at (14, 39), Raider at (12, 37): of 100 snap shots 0 hurt the Raider and 26 destroyed the computer; the game then ended with RAIDERS WIN in 26 of 26
+2 Players, 150 at (12, 37), Raider at (14, 39): of 100 snap shots 0 hurt the Raider and 22 destroyed the computer; the game then ended with RAIDERS WIN in 22 of 22
+2 Players, 150 at (12, 39), Raider at (14, 37): of 100 snap shots 0 hurt the Raider and 4 destroyed the computer; the game then ended with RAIDERS WIN in 4 of 4
+2 Players, 147 at (11, 36), Raider at (12, 37): of 100 snap shots 97 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 147 at (10, 35), Raider at (12, 37): of 100 snap shots 69 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 147 at (15, 40), Raider at (14, 39): of 100 snap shots 93 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 147 at (15, 36), Raider at (14, 37): of 100 snap shots 98 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 147 at (10, 41), Raider at (12, 39): of 100 snap shots 72 hurt the Raider and 0 destroyed the computer; the game then ended with RAIDERS WIN in 0 of 0
+2 Players, 147 at (14, 39), Raider at (12, 37): of 100 snap shots 0 hurt the Raider and 11 destroyed the computer; the game then ended with RAIDERS WIN in 11 of 11
+2 Players, 147 at (12, 37), Raider at (14, 39): of 100 snap shots 0 hurt the Raider and 6 destroyed the computer; the game then ended with RAIDERS WIN in 6 of 6
+2 Players, 147 at (12, 39), Raider at (14, 37): of 100 snap shots 0 hurt the Raider and 4 destroyed the computer; the game then ended with RAIDERS WIN in 4 of 4
+1 Player, Sentry droid at (11, 36), Raider at (12, 37): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0
+1 Player, Sentry droid at (10, 35), Raider at (12, 37): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 5; the game then ended with RAIDERS WIN in 5
+1 Player, Sentry droid at (15, 40), Raider at (14, 39): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0
+1 Player, Sentry droid at (15, 36), Raider at (14, 37): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 1; the game then ended with RAIDERS WIN in 1
+1 Player, Sentry droid at (10, 41), Raider at (12, 39): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0
+1 Player, Sentry droid at (14, 39), Raider at (12, 37): it fired in 100 of 100 turns, hurt the Raider in 100 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0
+1 Player, Sentry droid at (12, 37), Raider at (14, 39): it fired in 100 of 100 turns, hurt the Raider in 96 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0
+1 Player, Sentry droid at (12, 39), Raider at (14, 37): it fired in 100 of 100 turns, hurt the Raider in 97 and destroyed the computer in 0; the game then ended with RAIDERS WIN in 0

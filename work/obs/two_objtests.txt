@@ -1,0 +1,20 @@
+# Experiment two_objtests: Objects in the 1 Player and the 2 Players game, run the same way in both. Leon Trotsky (201, a Raider in both games) in the Raiders' first turn.
+1. Loading: Leon holds an empty weapon in use and carries its clip in an inventory slot, and presses L: LASER GUN + LASER PACK-1, LASER PISTOL + LASER PACK-2, PISTOL + PISTOL CLIP,
+   AUTO-RIFLE + RIFLE CLIP, and a wrong pairing (LASER GUN + RIFLE CLIP) as a control. Logged: the ammunition in the weapon, action points spent, whether the clip is gone.
+2. Probes: Leon steps into a damaged unit (constitution 30 of 100) next to him with the DROID PROBE or the MEDI-PROBE in use, five random seeds each: a friendly human (202),
+   the friendly combat droid (208), an enemy human and an enemy droid (an Operative of each kind in that game). Logged: constitution change and action points spent.
+## 1. Loading (ammunition after L, action points spent, clip used up)
+LASER GUN + LASER PACK-1: 1 Player: (6, 10, True); 2 Players: (6, 10, True)
+LASER PISTOL + LASER PACK-2: 1 Player: (10, 10, True); 2 Players: (10, 10, True)
+PISTOL + PISTOL CLIP: 1 Player: (8, 10, True); 2 Players: (8, 10, True)
+AUTO-RIFLE + RIFLE CLIP: 1 Player: (14, 10, True); 2 Players: (14, 10, True)
+LASER GUN + RIFLE CLIP (wrong clip): 1 Player: (0, 0, False); 2 Players: (0, 0, False)
+## 2. Probes (constitution change in five tries, action points spent)
+DROID PROBE on friendly human: 1 Player (unit 202): [0, 0, 0, 0, 0], AP [2]; 2 Players (unit 202): [0, 0, 0, 0, 0], AP [2]
+DROID PROBE on friendly combat droid: 1 Player (unit 208): [6, 2, 0, 7, 6], AP [19]; 2 Players (unit 208): [3, 1, 2, 1, 0], AP [19]
+DROID PROBE on enemy human: 1 Player: no enemy humans; 2 Players (unit 231): [0, 0, 0, -6, 0], AP [3]
+DROID PROBE on enemy droid: 1 Player (unit 220): [6, 2, 0, 7, 6], AP [19]; 2 Players (unit 238): [3, 1, 2, 1, 0], AP [19]
+MEDI-PROBE on friendly human: 1 Player (unit 202): [6, 1, 7, 0, 8], AP [19]; 2 Players (unit 202): [7, 5, 6, 1, 0], AP [19]
+MEDI-PROBE on friendly combat droid: 1 Player (unit 208): [0, 0, 0, 0, 0], AP [0]; 2 Players (unit 208): [0, 0, 0, 0, 0], AP [0]
+MEDI-PROBE on enemy human: 1 Player: no enemy humans; 2 Players (unit 231): [7, 5, 6, 1, 0], AP [19]
+MEDI-PROBE on enemy droid: 1 Player (unit 220): [0, 0, 0, 0, -3], AP [3]; 2 Players (unit 238): [-2, -3, 0, 0, 0], AP [3]

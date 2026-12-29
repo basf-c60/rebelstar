@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Overview</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Overview">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Overview</h1>
+<div class="intro">Rebelstar is a turn-based tactical game by Julian Gollop, published by Firebird in 1986 for the 48K Spectrum. A squad of Raiders lands on Moonbase Delta to destroy the ISAAC computer, defended by droids called the Operatives. This disassembly is of the one-player version, in which the computer plays the Operatives.</div>
+
+<h2 id="loading">Loading</h2>
+<p>The tape holds a BASIC loader, a loading screen and one block of code, 40,835 bytes loaded at <a href="../asm/24700.html">24700</a>. The loader is:</p>
+<pre>
+1 BORDER 0: PAPER 0: CLS
+2 CLEAR 24699: LOAD ""SCREEN$
+3 PRINT AT 5,0
+4 LOAD ""CODE : RANDOMIZE USR 24700
+5 RANDOMIZE USR 24900: GO TO 5
+</pre>
+<p>The screen block's header says CODE 30000,6912, but LOAD ""SCREEN$ puts it on the screen whatever the header says. The routine at <a href="../asm/24700.html">24700</a> asks for the difficulty level and returns to BASIC; line 5 then calls <a href="../asm/24900.html">24900</a> over and over, and each call plays one whole game turn. So the game's main loop is a line of BASIC. When the game ends, <a href="../asm/30002.html">30002</a> draws the result and jumps to address 0, resetting the Spectrum.</p>
+
+<h2 id="play">How the game plays</h2>
+<p>Each game turn the Raiders move first and then the Operatives. A side's units get their action points back at the start of its turn (<a href="../asm/24956.html">24956</a>). The game lasts at most 80 turns; the Raiders win by destroying the ISAAC computer (map code 114, at row 13, column 38) and lose if the 80th turn ends first or every Raider on the map is dead. Three of the Raiders are reinforcements, who arrive once the three defence lasers in the south have been destroyed (<a href="../asm/30541.html">30541</a>).</p>
+<p>The player moves a cursor over the map window and selects units:</p>
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Keys</th>
+<th colspan="1" rowspan="1">When</th>
+<th colspan="1" rowspan="1">Action</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Q W E A D Z X C</td>
+<td class="" colspan="1" rowspan="1">Always</td>
+<td class="" colspan="1" rowspan="1">Move the cursor (or the selected unit)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">S</td>
+<td class="" colspan="1" rowspan="1">No unit selected</td>
+<td class="" colspan="1" rowspan="1">Select the unit under the cursor (<a href="../asm/30694.html">30694</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">No unit selected</td>
+<td class="" colspan="1" rowspan="1">Select the next unit with action points left</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">I</td>
+<td class="" colspan="1" rowspan="1">Always</td>
+<td class="" colspan="1" rowspan="1">Show the details of the unit under the cursor (works on enemies too)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">J</td>
+<td class="" colspan="1" rowspan="1">No unit selected</td>
+<td class="" colspan="1" rowspan="1">Centre the window on the cursor</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">0</td>
+<td class="" colspan="1" rowspan="1">No unit selected</td>
+<td class="" colspan="1" rowspan="1">End the turn</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">O, M, P, L</td>
+<td class="" colspan="1" rowspan="1">Unit selected</td>
+<td class="" colspan="1" rowspan="1">Change, drop, pick up an object; load the weapon (see <a href="objects.html#actions">the objects page</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">F</td>
+<td class="" colspan="1" rowspan="1">Unit selected</td>
+<td class="" colspan="1" rowspan="1">Fire mode (see <a href="combat.html#fire">the combat page</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">K</td>
+<td class="" colspan="1" rowspan="1">Unit selected</td>
+<td class="" colspan="1" rowspan="1">Finish with the unit</td>
+</tr>
+</table>
+
+<h2 id="organisation">How the program is organised</h2>
+<p>The code is in one piece from <a href="../asm/24700.html">24700</a> to <a href="../asm/42843.html#42922">42922</a>, with its variables and some tables mixed in; everything after that is data.</p>
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Address</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/24700.html">24700</a></td>
+<td class="" colspan="1" rowspan="1">Start, the difficulty level, the turn loop</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/25250.html">25250</a></td>
+<td class="" colspan="1" rowspan="1">The computer player (code and its tables)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/30002.html">30002</a></td>
+<td class="" colspan="1" rowspan="1">The end of the game and its pictures, reinforcements, drawing a tile</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/30646.html">30646</a></td>
+<td class="" colspan="1" rowspan="1">The player's turn and moving a unit</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/31155.html">31155</a></td>
+<td class="" colspan="1" rowspan="1">Waiting for keys, random numbers, arithmetic</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/31394.html">31394</a></td>
+<td class="" colspan="1" rowspan="1">Damage and death, explosions, plotting</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/31961.html">31961</a></td>
+<td class="" colspan="1" rowspan="1">Lines of fire and sight, scrolling during a shot, the fire-mode cursor</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/33023.html">33023</a></td>
+<td class="" colspan="1" rowspan="1">The fire panel and shot deviation</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/33464.html">33464</a></td>
+<td class="" colspan="1" rowspan="1">Printing, the border, tiles and the map window</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/34024.html">34024</a></td>
+<td class="" colspan="1" rowspan="1">The keyboard, the cursor and the side panel; printing messages</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/34930.html">34930</a></td>
+<td class="" colspan="1" rowspan="1">Messages (table B text)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/35811.html">35811</a></td>
+<td class="" colspan="1" rowspan="1">Objects in cells, unit panels, changing, dropping and picking up objects</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38182.html">38182</a></td>
+<td class="" colspan="1" rowspan="1">Messages (fire panel)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/38483.html">38483</a></td>
+<td class="" colspan="1" rowspan="1">Controlling a unit: moving, melee, doors, fire mode, loading, arrival</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/40667.html">40667</a></td>
+<td class="" colspan="1" rowspan="1">Message table B and more messages</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/41095.html">41095</a></td>
+<td class="" colspan="1" rowspan="1">Opportunity fire, special objects, unit details, coffee, sound</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/42923.html">42923</a></td>
+<td class="" colspan="1" rowspan="1">Message table A, its text and the name table</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/45132.html">45132</a></td>
+<td class="" colspan="1" rowspan="1">Unit graphics table, damage table and unused space</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/46100.html">46100</a></td>
+<td class="" colspan="1" rowspan="1">The Raiders' opportunity fire buffer</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/46600.html">46600</a></td>
+<td class="" colspan="1" rowspan="1">Unit records</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/48800.html">48800</a></td>
+<td class="" colspan="1" rowspan="1">Leftover bytes, the screen line table and the font</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/50000.html">50000</a></td>
+<td class="" colspan="1" rowspan="1">The map</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/54000.html">54000</a></td>
+<td class="" colspan="1" rowspan="1">Tile graphic tables (normal and fire mode)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/55535.html">55535</a></td>
+<td class="" colspan="1" rowspan="1">Tile graphics</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/61950.html">61950</a></td>
+<td class="" colspan="1" rowspan="1">Object type records</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/62440.html">62440</a></td>
+<td class="" colspan="1" rowspan="1">Terrain records</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/63900.html">63900</a></td>
+<td class="" colspan="1" rowspan="1">The object table (objects lying on the map)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1"><a href="../asm/64900.html">64900</a></td>
+<td class="" colspan="1" rowspan="1">Unused</td>
+</tr>
+</table>
+
+<h2 id="map">The map, tiles and the window</h2>
+<p>The map at <a href="../asm/50000.html">50000</a> is 80 cells wide and 50 high, one byte per cell. A cell holds a map code: 0 for floor, 1 to 141 for terrain, 146 to 174 for objects and 200 to 254 for units. A unit's record remembers what was in the cell before it arrived (byte 20), and an object's entry in the object table remembers the terrain under it. The screen shows an 11x11 window of the map (<a href="../asm/33852.html">33852</a>), each cell as a 16x16 tile from the tile graphic table at <a href="../asm/54000.html">54000</a>. See <a href="graphics.html">the graphics page</a> and <a href="terrain.html">the terrain page</a>.</p>
+
+<h2 id="systems">The main systems</h2>
+<p><b>Units.</b> 55 records of 40 bytes at <a href="../asm/46600.html">46600</a>; see <a href="units.html">the units page</a>.</p>
+<p><b>Objects.</b> 29 object types with records at <a href="../asm/61950.html">61950</a>, lying on the map in the table at <a href="../asm/63900.html">63900</a> or carried in the units' inventories; see <a href="objects.html">the objects page</a>.</p>
+<p><b>Movement.</b> Moving into a cell costs the terrain's movement cost for the unit's movement class, plus the obstruction of any object there, plus 1 diagonally, doubled for a burdened unit (<a href="../asm/30876.html">30876</a>). A unit may pass through a friendly unit if they are small enough, but not stop on it.</p>
+<p><b>Combat.</b> Shots travel pixel by pixel across the screen and stop at the first pixel already set, so what blocks a shot is decided by the tiles drawn in fire mode. See <a href="combat.html">the combat page</a>.</p>
+<p><b>The computer player.</b> Zone-based movement towards Raiders, snap shots at Raiders in view, and taking cover; see <a href="ai.html">the AI page</a>.</p>
+<p><b>Random numbers.</b> A routine mixing the R register, ROM bytes, a pool stirred by the player's key timing and the frame counter (<a href="../asm/31304.html">31304</a>); see <a href="random.html">the random numbers page</a>.</p>
+<p><b>Text.</b> Two message tables, A (<a href="../asm/42923.html">42923</a>) and B (<a href="../asm/40667.html">40667</a>). Messages have no end marker; each table entry gives the address and length, and '/' in the text starts a new line (<a href="../asm/34852.html">34852</a>). The game uses its own font at <a href="../asm/49200.html">49200</a>.</p>
+<p><b>Sound.</b> Each sound effect is a short list of delays and changes played on the beeper (<a href="../asm/42767.html">42767</a>); the shot's whine is made tick by tick as it travels (<a href="../asm/42843.html">42843</a>).</p>
+
+<h2 id="method">How this disassembly was made</h2>
+<p>The tape was loaded with SkoolKit's tap2sna.py and the game played in SkoolKit's simulator by a script pressing random keys over 160 games, to find which code runs. Code that never ran in those games was found by following every branch from the code that did. Every rule on these pages was then either tested by an experiment in the simulator (the logs are in the release) or read from the code, and each page says which. The pictures are drawn by the game's own routines.</p>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

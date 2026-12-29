@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36121</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36098.html">36098</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36121">Map</a></td>
+<td class="next">
+Next: <a href="36194.html">36194</a>
+</td>
+</tr>
+</table>
+<div class="description">36121: Centre the map window on the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. The window is moved so that the target cell is in its middle (or as near as the edges of the map allow), and the cursor is put on that cell.
+</div>
+<div class="paragraph">
+The entry point at <a href="36121.html#36124">36124</a> centres the window on the cell already in <a href="35757.html#35804">35804</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36121"></span>36121</td>
+<td class="instruction">CALL <a href="35921.html">35921</a></td>
+<td class="comment-1" rowspan="1">Set the target cell from the cursor</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="36124"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="25621.html">25621</a>, <a href="26258.html">26258</a> and <a href="35943.html">35943</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36124"></span>36124</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">HL=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36127"></span>36127</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36128"></span>36128</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is it 5 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36130"></span>36130</td>
+<td class="instruction">JP P,<a href="36121.html#36135">36135</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36133"></span>36133</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Otherwise use 5</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36135"></span>36135</td>
+<td class="instruction">CP 74</td>
+<td class="comment-1" rowspan="1">Is it less than 74?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36137"></span>36137</td>
+<td class="instruction">JP M,<a href="36121.html#36142">36142</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36140"></span>36140</td>
+<td class="instruction">LD A,74</td>
+<td class="comment-1" rowspan="1">Otherwise use 74</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36142"></span>36142</td>
+<td class="instruction">SUB 5</td>
+<td class="comment-1" rowspan="1">Take away 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36144"></span>36144</td>
+<td class="instruction">LD (33465),A</td>
+<td class="comment-1" rowspan="1">That is the window's left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36147"></span>36147</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36148"></span>36148</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=target column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36149"></span>36149</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Take away the left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36150"></span>36150</td>
+<td class="instruction">LD (34015),A</td>
+<td class="comment-1" rowspan="1">That is the cursor column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36153"></span>36153</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36154"></span>36154</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is it 5 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36156"></span>36156</td>
+<td class="instruction">JP P,<a href="36121.html#36161">36161</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36159"></span>36159</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Otherwise use 5</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36161"></span>36161</td>
+<td class="instruction">CP 44</td>
+<td class="comment-1" rowspan="1">Is it less than 44?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36163"></span>36163</td>
+<td class="instruction">JP M,<a href="36121.html#36168">36168</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36166"></span>36166</td>
+<td class="instruction">LD A,44</td>
+<td class="comment-1" rowspan="1">Otherwise use 44</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36168"></span>36168</td>
+<td class="instruction">SUB 5</td>
+<td class="comment-1" rowspan="1">Take away 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36170"></span>36170</td>
+<td class="instruction">LD (33464),A</td>
+<td class="comment-1" rowspan="1">That is the window's top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36173"></span>36173</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36174"></span>36174</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=target row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36175"></span>36175</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Take away the top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36176"></span>36176</td>
+<td class="instruction">LD (34014),A</td>
+<td class="comment-1" rowspan="1">That is the cursor row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36179"></span>36179</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="1">Timer 1: draw the cursor straight away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36182"></span>36182</td>
+<td class="instruction">LD (34021),HL</td>
+<td class="comment-1" rowspan="1">Set it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36185"></span>36185</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36187"></span>36187</td>
+<td class="instruction">LD (34023),A</td>
+<td class="comment-1" rowspan="1">Cursor phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36190"></span>36190</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36193"></span>36193</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36098.html">36098</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36121">Map</a></td>
+<td class="next">
+Next: <a href="36194.html">36194</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

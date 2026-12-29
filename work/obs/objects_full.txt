@@ -1,0 +1,13 @@
+# Experiment objects_full: A cell with more than ten objects, and a full object table (200 entries).
+PISTOL CLIP code(s): [169]
+twelve clips, before: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 169, flags 00000000, pos (31, 0)
+twelve clips, before: objects in cell (31, 0): [('PISTOL CLIP', 0), ('PISTOL CLIP', 1), ('PISTOL CLIP', 2), ('PISTOL CLIP', 3), ('PISTOL CLIP', 4), ('PISTOL CLIP', 5), ('PISTOL CLIP', 6), ('PISTOL CLIP', 7), ('PISTOL CLIP', 8), ('PISTOL CLIP', 9), ('PISTOL CLIP', 10), ('PISTOL CLIP', 11)]
+panel after P: Press1-7 / K=Return / (1):0 / PISTOL / CLIP / (2):1 / PISTOL / CLIP / (3):2 / PISTOL / CLIP / (4):3 / PISTOL / CLIP / (5):4 / PISTOL / CLIP / (6):5 / PISTOL / CLIP / (7):6 / PISTOL / CLIP
+pick-ups, (objects in the cell before, after): [(12, 11), (11, 10), (10, 9), (9, 8), (8, 7), (7, 6), (6, 5), (5, 4), (4, 3), (3, 2), (2, 2), (0, 0)]
+object table: 193 free entries filled with clips at (0,0); now full
+before drop: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+before drop: objects in cell (31, 0): []
+panel after M: LEON / TROTSKY / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 15 / PROTEC: / 0 / K=CANCEL / I=INFO / F=FIRE /   MODE / M=DROP /   OBJECT / O=CHANGE /   OBJECT / P=PICKUP /   OBJECT / L=LOAD
+after drop (full table): LEON TROTSKY (201): AP 15/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+after drop (full table): objects in cell (31, 0): []
+objects in table with code 0 afterwards: 0

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33648</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33584.html">33584</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33648">Map</a></td>
+<td class="next">
+Next: <a href="33782.html">33782</a>
+</td>
+</tr>
+</table>
+<div class="description">33648: Draw the border around the map window</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="24900.html">24900</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33648"></span>33648</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33649"></span>33649</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33650"></span>33650</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33651"></span>33651</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33652"></span>33652</td>
+<td class="instruction">LD HL,(23606)</td>
+<td class="comment-1" rowspan="1">Save CHARS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33655"></span>33655</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Set work pointer to CHARS (character set pointer)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33658"></span>33658</td>
+<td class="instruction">LD HL,33584</td>
+<td class="comment-1" rowspan="2">Point CHARS at the border graphics</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33661"></span>33661</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33664"></span>33664</td>
+<td class="instruction">LD A,(33470)</td>
+<td class="comment-1" rowspan="1">A=border attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33667"></span>33667</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Make it the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33670"></span>33670</td>
+<td class="instruction">LD B,22</td>
+<td class="comment-1" rowspan="1">B=22 (character rows down each side)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33672"></span>33672</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">[BP_L1] Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33673"></span>33673</td>
+<td class="instruction">LD A,23</td>
+<td class="comment-1" rowspan="2">A=row (1-22)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33675"></span>33675</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33676"></span>33676</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">H=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33677"></span>33677</td>
+<td class="instruction">LD L,0</td>
+<td class="comment-1" rowspan="1">L=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33679"></span>33679</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position (column 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33682"></span>33682</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Character 1 (the left edge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33684"></span>33684</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33687"></span>33687</td>
+<td class="instruction">LD L,23</td>
+<td class="comment-1" rowspan="1">Column 23</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33689"></span>33689</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33692"></span>33692</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">Character 3 (the right edge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33694"></span>33694</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33697"></span>33697</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33698"></span>33698</td>
+<td class="instruction">DJNZ <a href="33648.html#33672">33672</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 22 rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33700"></span>33700</td>
+<td class="instruction">LD B,22</td>
+<td class="comment-1" rowspan="1">B=22 (character columns along the top and bottom)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33702"></span>33702</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">[BP_L2] Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33703"></span>33703</td>
+<td class="instruction">LD A,23</td>
+<td class="comment-1" rowspan="1">A=23-B (unused)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33705"></span>33705</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Subtract the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33706"></span>33706</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="1">L=column (22 down to 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33707"></span>33707</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">H=0 (row 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33709"></span>33709</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33712"></span>33712</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Character 0 (the top edge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33714"></span>33714</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33717"></span>33717</td>
+<td class="instruction">LD H,23</td>
+<td class="comment-1" rowspan="1">Row 23</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33719"></span>33719</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33722"></span>33722</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Character 2 (the bottom edge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33724"></span>33724</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33727"></span>33727</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33728"></span>33728</td>
+<td class="instruction">DJNZ <a href="33648.html#33702">33702</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 22 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33730"></span>33730</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">Top left corner</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33733"></span>33733</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33736"></span>33736</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Character 4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33738"></span>33738</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33741"></span>33741</td>
+<td class="instruction">LD H,23</td>
+<td class="comment-1" rowspan="1">Top right corner</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33743"></span>33743</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33746"></span>33746</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Character 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33748"></span>33748</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33751"></span>33751</td>
+<td class="instruction">LD L,23</td>
+<td class="comment-1" rowspan="1">Bottom right corner</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33753"></span>33753</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33756"></span>33756</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">Character 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33758"></span>33758</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33761"></span>33761</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">Bottom left corner</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33763"></span>33763</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33766"></span>33766</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="1">Character 6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33768"></span>33768</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33771"></span>33771</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="2">Restore CHARS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33774"></span>33774</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33777"></span>33777</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33778"></span>33778</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33779"></span>33779</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33780"></span>33780</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33781"></span>33781</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33584.html">33584</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33648">Map</a></td>
+<td class="next">
+Next: <a href="33782.html">33782</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

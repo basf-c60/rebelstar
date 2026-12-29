@@ -1,0 +1,101 @@
+# Experiment two_replay: Complete 2 Players games played again and told turn by turn: who falls, which doors open, who lands, who is on the map after each side's turn. Which games: STORIES. Being the same scripts with the
+same seeds, they must end as they did in the batch (two_games.txt); that is checked.
+## race against stand, seed 9, win on turn 13 (the middle one of 29 by length)
+turn 1, Raiders: 17 Raiders, 24 Operatives; doors opened: [(9, 5), (28, 3), (37, 56), (42, 10)]
+turn 1, Operatives: 17 Raiders, 24 Operatives; nothing
+turn 2, Raiders: 17 Raiders, 24 Operatives; doors opened: [(9, 9), (28, 10), (35, 56), (42, 12)]
+turn 2, Operatives: 17 Raiders, 24 Operatives; nothing
+turn 3, Raiders: 17 Raiders, 24 Operatives; nothing
+turn 3, Operatives: 16 Raiders, 24 Operatives; Raiders fell: Nelson Smith (213)
+turn 4, Raiders: 16 Raiders, 22 Operatives; Operatives fell: Sid Vicious (229), Miner Droid (235)
+turn 4, Operatives: 14 Raiders, 22 Operatives; Raiders fell: Jasper Prune (212), Rita Rumpole (218)
+turn 5, Raiders: 14 Raiders, 22 Operatives; nothing
+turn 5, Operatives: 11 Raiders, 22 Operatives; Raiders fell: Billy Bragg (202), Jim Digriz (204), Don Caloni (217)
+turn 6, Raiders: 11 Raiders, 21 Operatives; Operatives fell: Patrol Droid (244); doors opened: [(12, 48)]
+turn 6, Operatives: 11 Raiders, 21 Operatives; nothing
+turn 7, Raiders: 11 Raiders, 19 Operatives; Operatives fell: Servo Droid (241), Harry (247)
+turn 7, Operatives: 11 Raiders, 19 Operatives; nothing
+turn 8, Raiders: 11 Raiders, 18 Operatives; Operatives fell: Dick Turvey (236)
+turn 8, Operatives: 10 Raiders, 18 Operatives; Raiders fell: Kurt Levine (206)
+turn 9, Raiders: 10 Raiders, 18 Operatives; nothing
+turn 9, Operatives: 10 Raiders, 21 Operatives; landed: Dick (249), John (250), Mike (251)
+turn 10, Raiders: 9 Raiders, 19 Operatives; Raiders fell: Leon Trotsky (201); Operatives fell: Crimson Pluck (227), Patrol Droid (245); doors opened: [(7, 43)]
+turn 10, Operatives: 8 Raiders, 19 Operatives; Raiders fell: Joey (207)
+turn 11, Raiders: 8 Raiders, 15 Operatives; Operatives fell: Burt (232), Smithy (234), Eric (237), Tom (248)
+turn 11, Operatives: 8 Raiders, 15 Operatives; nothing
+turn 12, Raiders: 8 Raiders, 13 Operatives; Operatives fell: Ratface Flanigan (223), Stike Vomit (228)
+turn 12, Operatives: 8 Raiders, 13 Operatives; nothing
+turn 13, Raiders: 8 Raiders, 13 Operatives; the computer is destroyed by Leeder Krenon (200)
+turn 13, Raiders: 8 Raiders, 13 Operatives; nothing
+the same end as in the batch: True (win, turn 13)
+## advance against guard, seed 15, lose on turn 23 (the middle one of 12 by length)
+turn 1, Raiders: 17 Raiders, 24 Operatives; doors opened: [(8, 5), (29, 3), (42, 10)]
+turn 1, Operatives: 17 Raiders, 24 Operatives; nothing
+turn 2, Raiders: 17 Raiders, 23 Operatives; Operatives fell: Sid Vicious (229); doors opened: [(8, 9), (29, 10), (37, 56), (42, 12)]
+turn 2, Operatives: 17 Raiders, 23 Operatives; doors opened: [(19, 40)]
+turn 3, Raiders: 17 Raiders, 18 Operatives; Operatives fell: Miner Droid (235), Eric (237), Servo Droid (241), Patrol Droid (244), Harry (247); doors opened: [(35, 56)]
+turn 3, Operatives: 17 Raiders, 18 Operatives; AUTO-RIFLEs taken: 2
+turn 4, Raiders: 17 Raiders, 16 Operatives; Operatives fell: Dick Turvey (236), Patrol Droid (246)
+turn 4, Operatives: 17 Raiders, 16 Operatives; nothing
+turn 5, Raiders: 17 Raiders, 13 Operatives; Operatives fell: Tim (230), Sentry Droid (238), Servo Droid (242)
+turn 5, Operatives: 17 Raiders, 13 Operatives; nothing
+turn 6, Raiders: 17 Raiders, 12 Operatives; Operatives fell: Fred (231)
+turn 6, Operatives: 16 Raiders, 12 Operatives; Raiders fell: Don Caloni (217)
+turn 7, Raiders: 16 Raiders, 12 Operatives; nothing
+turn 7, Operatives: 15 Raiders, 12 Operatives; Raiders fell: Combat Droid (209); droids switched on: Patrol Droid (226)
+turn 8, Raiders: 15 Raiders, 12 Operatives; nothing
+turn 8, Operatives: 13 Raiders, 12 Operatives; Raiders fell: Combat Droid (208), Jasper Prune (212)
+turn 9, Raiders: 13 Raiders, 12 Operatives; nothing
+turn 9, Operatives: 13 Raiders, 15 Operatives; landed: Dick (249), John (250), Mike (251)
+turn 10, Raiders: 13 Raiders, 14 Operatives; Operatives fell: Servo Droid (243)
+turn 10, Operatives: 11 Raiders, 14 Operatives; Raiders fell: Joey (207), Nelson Smith (213)
+turn 11, Raiders: 11 Raiders, 13 Operatives; Operatives fell: Sentry Droid (240)
+turn 11, Operatives: 10 Raiders, 13 Operatives; Raiders fell: Billy Bragg (202)
+turn 12, Raiders: 10 Raiders, 11 Operatives; Operatives fell: Tom (248), John (250)
+turn 12, Operatives: 10 Raiders, 11 Operatives; droids switched on: Ratface Flanigan (223)
+turn 13, Raiders: 10 Raiders, 11 Operatives; nothing
+turn 13, Operatives: 10 Raiders, 11 Operatives; nothing
+turn 14, Raiders: 10 Raiders, 11 Operatives; nothing
+turn 14, Operatives: 9 Raiders, 11 Operatives; Raiders fell: Jim Digriz (204)
+turn 15, Raiders: 9 Raiders, 11 Operatives; doors opened: [(12, 48)]
+turn 15, Operatives: 9 Raiders, 11 Operatives; nothing
+turn 16, Raiders: 9 Raiders, 10 Operatives; Operatives fell: Patrol Droid (245); doors opened: [(7, 43), (9, 44)]
+turn 16, Operatives: 7 Raiders, 13 Operatives; Raiders fell: Leeder Krenon (200), Slarty Bartfast (216); landed: Sal (252), Jane (253), Eric (254)
+turn 17, Raiders: 7 Raiders, 12 Operatives; Operatives fell: Mike (251)
+turn 17, Operatives: 7 Raiders, 12 Operatives; nothing
+turn 18, Raiders: 7 Raiders, 10 Operatives; Operatives fell: Bill (233), Dick (249)
+turn 18, Operatives: 5 Raiders, 10 Operatives; Raiders fell: Combat Droid (214), Rita Rumpole (218)
+turn 19, Raiders: 5 Raiders, 10 Operatives; nothing
+turn 19, Operatives: 4 Raiders, 10 Operatives; Raiders fell: Kurt Levine (206)
+turn 20, Raiders: 4 Raiders, 10 Operatives; nothing
+turn 20, Operatives: 3 Raiders, 10 Operatives; Raiders fell: Combat Droid (219)
+turn 21, Raiders: 3 Raiders, 10 Operatives; nothing
+turn 21, Operatives: 2 Raiders, 10 Operatives; Raiders fell: Elane Freuyh (203)
+turn 22, Raiders: 2 Raiders, 10 Operatives; nothing
+turn 22, Operatives: 1 Raiders, 10 Operatives; Raiders fell: Leon Trotsky (201)
+turn 23, Raiders: 1 Raiders, 10 Operatives; nothing
+turn 23, Operatives: 0 Raiders, 10 Operatives; Raiders fell: Jill (205)
+turn 23, Operatives: 0 Raiders, 10 Operatives; nothing
+the same end as in the batch: True (lose, turn 23)
+## advance against guard, seed 27, win on turn 10 (the shortest of 7 games ended by a stray shot)
+turn 1, Raiders: 17 Raiders, 24 Operatives; doors opened: [(9, 5), (30, 3)]
+turn 1, Operatives: 17 Raiders, 24 Operatives; nothing
+turn 2, Raiders: 17 Raiders, 24 Operatives; doors opened: [(9, 9), (30, 10), (37, 56)]
+turn 2, Operatives: 16 Raiders, 24 Operatives; Raiders fell: Jasper Prune (212); doors opened: [(19, 40)]
+turn 3, Raiders: 16 Raiders, 21 Operatives; Operatives fell: Sid Vicious (229), Patrol Droid (244), Harry (247); doors opened: [(35, 56)]
+turn 3, Operatives: 16 Raiders, 21 Operatives; AUTO-RIFLEs taken: 2
+turn 4, Raiders: 16 Raiders, 17 Operatives; Operatives fell: Fred (231), Servo Droid (241), Patrol Droid (246), Tom (248); doors opened: [(28, 10), (29, 10)]
+turn 4, Operatives: 12 Raiders, 17 Operatives; Raiders fell: Leon Trotsky (201), Elane Freuyh (203), Jim Digriz (204), Kurt Levine (206)
+turn 5, Raiders: 12 Raiders, 17 Operatives; nothing
+turn 5, Operatives: 9 Raiders, 17 Operatives; Raiders fell: Jill (205), Joey (207), Rita Rumpole (218)
+turn 6, Raiders: 9 Raiders, 17 Operatives; nothing
+turn 6, Operatives: 9 Raiders, 17 Operatives; nothing
+turn 7, Raiders: 9 Raiders, 16 Operatives; Operatives fell: Servo Droid (243)
+turn 7, Operatives: 8 Raiders, 16 Operatives; Raiders fell: Don Caloni (217); droids switched on: Patrol Droid (226)
+turn 8, Raiders: 8 Raiders, 15 Operatives; Operatives fell: Tim (230)
+turn 8, Operatives: 7 Raiders, 15 Operatives; Raiders fell: Combat Droid (219)
+turn 9, Raiders: 7 Raiders, 13 Operatives; Operatives fell: Burt (232), Dick Turvey (236); doors opened: [(7, 43)]
+turn 9, Operatives: 6 Raiders, 16 Operatives; Raiders fell: Slarty Bartfast (216); landed: Dick (249), John (250), Mike (251)
+turn 10, Raiders: 6 Raiders, 16 Operatives; the computer is destroyed by a stray shot of opportunity fire while Combat Droid (209) was being moved
+turn 10, Raiders: 6 Raiders, 16 Operatives; nothing
+the same end as in the batch: True (win, turn 10)

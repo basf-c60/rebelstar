@@ -1,0 +1,9 @@
+# Experiment two_arrivals: 2 Players game: when the reinforcements arrive. A turn is a Raiders' turn then an Operatives' turn, both ended by hand.
+Part 1: with the defence lasers standing. Part 2: the three defence lasers are destroyed (map cells set to floor) at the start.
+lasers standing: when the game shows turn 9, side 1 to play: new on the map: 249 DICK (O, arrival code 9) at (43, 8), 250 JOHN (O, arrival code 9) at (36, 6), 251 MIKE (O, arrival code 9) at (43, 0)
+lasers standing: when the game shows turn 16, side 1 to play: new on the map: 252 SAL (O, arrival code 16) at (42, 0), 253 JANE (O, arrival code 16) at (42, 4), 254 ERIC (O, arrival code 16) at (37, 6)
+lasers destroyed at the start: when the game shows turn 3, side 0 to play: new on the map: 210 TOPPER HENLEY (R, arrival code 102) at (5, 2), 211 OBIWAN KENOBI (R, arrival code 102) at (12, 3)
+lasers destroyed at the start: when the game shows turn 5, side 0 to play: new on the map: 215 ZEERA CAMAY (R, arrival code 104) at (40, 56)
+lasers destroyed at the start: when the game shows turn 6, side 0 to play: new on the map: 220 NED NARKEY (R, arrival code 105) at (39, 57), 221 ZAC DOLITTLE (R, arrival code 105) at (42, 58), 222 LUKE SOLO (R, arrival code 105) at (41, 51)
+lasers destroyed at the start: when the game shows turn 9, side 1 to play: new on the map: 249 DICK (O, arrival code 9) at (48, 8), 250 JOHN (O, arrival code 9) at (34, 4), 251 MIKE (O, arrival code 9) at (39, 7)
+lasers destroyed at the start: when the game shows turn 10, side 0 to play: new on the map: 224 BASIL MCNEE (R, arrival code 109) at (39, 55), 225 SHONA SPARK (R, arrival code 109) at (40, 51)

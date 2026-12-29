@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Two player games</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="TwoGames">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Two player games</h1>
+<div class="intro">The 2 Players game played from start to finish, 270 times, with a script for each side. Every order goes through the game's own keyboard routines, from the first banner to RAIDERS WIN or RAIDERS LOSE.</div>
+
+<h2 id="short">In short</h2>
+<ul>
+<li>The Raiders won 159 of the 270 games and the Operatives 111. None of the 270 games hung.</li>
+<li>Operatives who stand still lose: the Raiders won 81 of 90 games against that defence, against 41 and 37 of 90 when the Operatives moved.</li>
+<li>The combat droids win most of the Raiders' games. In 99 games a droid broke the computer with a BLAST TORCH shot it had saved, in 53 a human did.</li>
+<li>The Operatives can shoot their own computer. Their opportunity fire ended 5 of the games that way, and that counts as a win for the Raiders.</li>
+</ul>
+
+<h2 id="plans">The plans</h2>
+<p>The scripts see the whole map but do not think ahead. They were written to play sensibly and to use what the tape offers, not to be the best.</p>
+<table class="data">
+<tr><th>Side</th><th>Plan</th><th>What it does</th></tr>
+<tr><td>Raiders</td><td><b>Advance</b></td><td>Everybody walks the cheapest way to the computer and shoots at whoever comes into sight. The combat droids go ahead and blast the doors.</td></tr>
+<tr><td>Raiders</td><td><b>Race</b></td><td>The same, but combat droid 219 and the humans who land with it do not stop to shoot.</td></tr>
+<tr><td>Raiders</td><td><b>Lasers first</b></td><td>The two parties in the south destroy the three defence lasers while the others hold their airlocks. Then everybody advances, with the late Raiders who have landed.</td></tr>
+<tr><td>Operatives</td><td><b>Stand</b></td><td>Nobody walks. Everybody shoots at whoever comes into sight and sets opportunity fire.</td></tr>
+<tr><td>Operatives</td><td><b>Guard</b></td><td>Burt opens the armoury with his KEY and three humans fetch AUTO-RIFLEs. Stike Vomit fetches the DROID KEY and switches the sleeping droids on. Whoever can reach the computer stands round it; the others hunt.</td></tr>
+<tr><td>Operatives</td><td><b>Hunt</b></td><td>Everybody goes for the nearest Raider. Those without a weapon fight hand to hand.</td></tr>
+</table>
+<p>Humans fire snap shots, reload when they can and set opportunity fire with what is left of their turn. A human Raider who finds a KEY picks it up and opens security doors with it. A droid whose way is blocked uses its torch on whoever blocks it.</p>
+
+<h2 id="results">The results</h2>
+<p>Games won by the Raiders, 30 for each pairing (log two_games.txt). The units land in different cells of their arrival areas in every game of a pairing, as they do after a real load. The first game of every pairing starts from the same cells, and so on.</p>
+<table class="data">
+<tr><th>Raiders</th><th>against Stand</th><th>against Guard</th><th>against Hunt</th><th>All</th></tr>
+<tr><td><b>Advance</b></td><td>28 of 30</td><td>18 of 30</td><td>12 of 30</td><td>58 of 90</td></tr>
+<tr><td><b>Race</b></td><td>29 of 30</td><td>18 of 30</td><td>19 of 30</td><td>66 of 90</td></tr>
+<tr><td><b>Lasers first</b></td><td>24 of 30</td><td>5 of 30</td><td>6 of 30</td><td>35 of 90</td></tr>
+<tr><td>All</td><td>81 of 90</td><td>41 of 90</td><td>37 of 90</td><td>159 of 270</td></tr>
+</table>
+<p>With 30 games a pairing, a difference of up to about six games between two cells may be luck. The gap between Stand and the other two defences is not.</p>
+<p>The Operatives win either when no Raider is left on the map or when turn 80 comes (<a href="../asm/30002.html">30002</a>):</p>
+<table class="data">
+<tr><th>Raiders</th><th>Operatives</th><th>Raiders won</th><th>on turn (middle)</th><th>No Raider left</th><th>on turn (middle)</th><th>Lost at turn 80</th><th>Raiders left (mean)</th><th>Operatives left (mean)</th></tr>
+<tr><td>Advance</td><td>Stand</td><td>28</td><td>11</td><td>1</td><td>21</td><td>1</td><td>11.9</td><td>18.1</td></tr>
+<tr><td>Advance</td><td>Guard</td><td>18</td><td>11</td><td>10</td><td>22.5</td><td>2</td><td>4.7</td><td>12.4</td></tr>
+<tr><td>Advance</td><td>Hunt</td><td>12</td><td>18.5</td><td>17</td><td>18</td><td>1</td><td>2.6</td><td>10.6</td></tr>
+<tr><td>Race</td><td>Stand</td><td>29</td><td>13</td><td>0</td><td>-</td><td>1</td><td>10.4</td><td>18.3</td></tr>
+<tr><td>Race</td><td>Guard</td><td>18</td><td>11.5</td><td>11</td><td>24</td><td>1</td><td>4.2</td><td>13.7</td></tr>
+<tr><td>Race</td><td>Hunt</td><td>19</td><td>18</td><td>11</td><td>19</td><td>0</td><td>2.9</td><td>11.1</td></tr>
+<tr><td>Lasers first</td><td>Stand</td><td>24</td><td>29.5</td><td>0</td><td>-</td><td>6</td><td>8.7</td><td>15.5</td></tr>
+<tr><td>Lasers first</td><td>Guard</td><td>5</td><td>29</td><td>21</td><td>25</td><td>4</td><td>0.7</td><td>13.9</td></tr>
+<tr><td>Lasers first</td><td>Hunt</td><td>6</td><td>32</td><td>20</td><td>25</td><td>4</td><td>1.5</td><td>12.8</td></tr>
+</table>
+<p>The quickest win came on turn 8 and the quickest loss on turn 10. In all, the scripts pressed 818,781 keys, fired 37,796 gun shots in their own turns and set opportunity fire 55,698 times.</p>
+
+<h2 id="lessons">What the games show</h2>
+<ul>
+<li><b>Opportunity fire alone does not hold the base.</b> It is most of what the Stand defence has, and the Raiders usually reach the computer by turn 13 or so.</li>
+<li><b>Going for the defence lasers first did not pay.</b> The eight late Raiders land only when all three are gone. That worked in 14 of 30 games against Stand, which loses anyway, but only in 2 of 30 against Guard and 4 of 30 against Hunt: the parties sent south were usually shot first. Against those two defences the plan won 11 of 60 games, and simply advancing won 30.</li>
+<li><b>The doors do not stop the Raiders.</b> They blasted 6 to 10 doors a game with their 16 torch shots and cut 1 to 2 with sabres. Operatives who carry a KEY drop it when they die, and it opens a security door without a shot.</li>
+<li><b>A KEY left in use is a trap.</b> Walking into an open security door with the KEY still in use shuts it again (<a href="objects.html#keys">the objects page</a>).</li>
+<li><b>Some games stick.</b> 20 games ran to turn 80, 9 of them with a single Raider left. A combat droid whose torch is empty cannot hurt the computer with its hands (log computer_break.txt), so it can stand beside it and still lose.</li>
+</ul>
+
+<h2 id="own">Shooting their own computer</h2>
+<p>A shot hits what stands in its way, and that includes the ISAAC computer. Tested (log two_owngoal.txt): the Operative Smithy fired snap shots at Leon Trotsky, who stood on one of the four cells from which the computer can be reached. With the computer between them, 123 of 900 shots destroyed it, and none reached Leon. With Leon in front of it, none of 1,500 did. Every time the computer was gone, the game ended with RAIDERS WIN as soon as the Operatives ended their turn.</p>
+<p>In the complete games it happened 5 times, always through opportunity fire at a Raider who stepped close to the computer. In 2 more games Leeder Krenon destroyed it with a PHOTON shot meant for an Operative. Each of these games was played again to see which shot did it (log two_stray.txt).</p>
+<table class="data">
+<tr><th>Gun</th><th>Operative at</th><th>Raider at</th><th>The computer is</th><th>Shots of 100 that hurt the Raider</th><th>Shots of 100 that destroyed the computer</th></tr>
+<tr><td>PISTOL</td><td>(11, 36)</td><td>(12, 37)</td><td>behind the Raider</td><td>100</td><td>0</td></tr>
+<tr><td>PISTOL</td><td>(10, 35)</td><td>(12, 37)</td><td>behind the Raider</td><td>74</td><td>0</td></tr>
+<tr><td>PISTOL</td><td>(15, 40)</td><td>(14, 39)</td><td>behind the Raider</td><td>95</td><td>0</td></tr>
+<tr><td>PISTOL</td><td>(15, 36)</td><td>(14, 37)</td><td>behind the Raider</td><td>93</td><td>0</td></tr>
+<tr><td>PISTOL</td><td>(10, 41)</td><td>(12, 39)</td><td>behind the Raider</td><td>75</td><td>0</td></tr>
+<tr><td>PISTOL</td><td>(14, 39)</td><td>(12, 37)</td><td>between them</td><td>0</td><td>19</td></tr>
+<tr><td>PISTOL</td><td>(12, 37)</td><td>(14, 39)</td><td>between them</td><td>0</td><td>24</td></tr>
+<tr><td>PISTOL</td><td>(12, 39)</td><td>(14, 37)</td><td>between them</td><td>0</td><td>7</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(11, 36)</td><td>(12, 37)</td><td>behind the Raider</td><td>99</td><td>0</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(10, 35)</td><td>(12, 37)</td><td>behind the Raider</td><td>88</td><td>0</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(15, 40)</td><td>(14, 39)</td><td>behind the Raider</td><td>99</td><td>0</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(15, 36)</td><td>(14, 37)</td><td>behind the Raider</td><td>97</td><td>0</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(10, 41)</td><td>(12, 39)</td><td>behind the Raider</td><td>87</td><td>0</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(14, 39)</td><td>(12, 37)</td><td>between them</td><td>0</td><td>26</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(12, 37)</td><td>(14, 39)</td><td>between them</td><td>0</td><td>22</td></tr>
+<tr><td>AUTO-RIFLE</td><td>(12, 39)</td><td>(14, 37)</td><td>between them</td><td>0</td><td>4</td></tr>
+<tr><td>LASER PISTOL</td><td>(11, 36)</td><td>(12, 37)</td><td>behind the Raider</td><td>97</td><td>0</td></tr>
+<tr><td>LASER PISTOL</td><td>(10, 35)</td><td>(12, 37)</td><td>behind the Raider</td><td>69</td><td>0</td></tr>
+<tr><td>LASER PISTOL</td><td>(15, 40)</td><td>(14, 39)</td><td>behind the Raider</td><td>93</td><td>0</td></tr>
+<tr><td>LASER PISTOL</td><td>(15, 36)</td><td>(14, 37)</td><td>behind the Raider</td><td>98</td><td>0</td></tr>
+<tr><td>LASER PISTOL</td><td>(10, 41)</td><td>(12, 39)</td><td>behind the Raider</td><td>72</td><td>0</td></tr>
+<tr><td>LASER PISTOL</td><td>(14, 39)</td><td>(12, 37)</td><td>between them</td><td>0</td><td>11</td></tr>
+<tr><td>LASER PISTOL</td><td>(12, 37)</td><td>(14, 39)</td><td>between them</td><td>0</td><td>6</td></tr>
+<tr><td>LASER PISTOL</td><td>(12, 39)</td><td>(14, 37)</td><td>between them</td><td>0</td><td>4</td></tr>
+</table>
+<p>It can happen in the 1 Player game too. A Sentry droid moved by the computer player destroyed the computer in 6 of 800 turns, and the Raiders won:</p>
+<table class="data">
+<tr><th>Sentry droid at</th><th>Raider at</th><th>Turns of 100 in which it fired</th><th>Turns in which it hurt the Raider</th><th>Turns in which it destroyed the computer</th></tr>
+<tr><td>(11, 36)</td><td>(12, 37)</td><td>100</td><td>100</td><td>0</td></tr>
+<tr><td>(10, 35)</td><td>(12, 37)</td><td>100</td><td>100</td><td>5</td></tr>
+<tr><td>(15, 40)</td><td>(14, 39)</td><td>100</td><td>100</td><td>0</td></tr>
+<tr><td>(15, 36)</td><td>(14, 37)</td><td>100</td><td>100</td><td>1</td></tr>
+<tr><td>(10, 41)</td><td>(12, 39)</td><td>100</td><td>100</td><td>0</td></tr>
+<tr><td>(14, 39)</td><td>(12, 37)</td><td>100</td><td>100</td><td>0</td></tr>
+<tr><td>(12, 37)</td><td>(14, 39)</td><td>100</td><td>96</td><td>0</td></tr>
+<tr><td>(12, 39)</td><td>(14, 37)</td><td>100</td><td>97</td><td>0</td></tr>
+</table>
+
+<h2 id="games">Games told turn by turn</h2>
+<p>These games were played again and logged after each side's turn (log two_replay.txt). They ended exactly as they had the first time. The first two are the ones of middle length for their pairing and result; the third is the shortest that a stray shot ended.</p>
+<h3>Race against Stand: the Raiders win on turn 13</h3>
+<p>Turns in which nobody fell, landed or opened anything are left out.</p>
+<table class="data">
+<tr><th>Turn</th><th>Side</th><th>Raiders</th><th>Operatives</th><th>What happened</th></tr>
+<tr><td>1</td><td>Raiders</td><td>17</td><td>24</td><td>Doors opened: (9, 5), (28, 3), (37, 56), (42, 10)</td></tr>
+<tr><td>2</td><td>Raiders</td><td>17</td><td>24</td><td>Doors opened: (9, 9), (28, 10), (35, 56), (42, 12)</td></tr>
+<tr><td>3</td><td>Operatives</td><td>16</td><td>24</td><td>Raiders fell: Nelson Smith (213)</td></tr>
+<tr><td>4</td><td>Raiders</td><td>16</td><td>22</td><td>Operatives fell: Sid Vicious (229), Miner Droid (235)</td></tr>
+<tr><td>4</td><td>Operatives</td><td>14</td><td>22</td><td>Raiders fell: Jasper Prune (212), Rita Rumpole (218)</td></tr>
+<tr><td>5</td><td>Operatives</td><td>11</td><td>22</td><td>Raiders fell: Billy Bragg (202), Jim Digriz (204), Don Caloni (217)</td></tr>
+<tr><td>6</td><td>Raiders</td><td>11</td><td>21</td><td>Operatives fell: Patrol Droid (244)<br>Doors opened: (12, 48)</td></tr>
+<tr><td>7</td><td>Raiders</td><td>11</td><td>19</td><td>Operatives fell: Servo Droid (241), Harry (247)</td></tr>
+<tr><td>8</td><td>Raiders</td><td>11</td><td>18</td><td>Operatives fell: Dick Turvey (236)</td></tr>
+<tr><td>8</td><td>Operatives</td><td>10</td><td>18</td><td>Raiders fell: Kurt Levine (206)</td></tr>
+<tr><td>9</td><td>Operatives</td><td>10</td><td>21</td><td>Landed: Dick (249), John (250), Mike (251)</td></tr>
+<tr><td>10</td><td>Raiders</td><td>9</td><td>19</td><td>Raiders fell: Leon Trotsky (201)<br>Operatives fell: Crimson Pluck (227), Patrol Droid (245)<br>Doors opened: (7, 43)</td></tr>
+<tr><td>10</td><td>Operatives</td><td>8</td><td>19</td><td>Raiders fell: Joey (207)</td></tr>
+<tr><td>11</td><td>Raiders</td><td>8</td><td>15</td><td>Operatives fell: Burt (232), Smithy (234), Eric (237), Tom (248)</td></tr>
+<tr><td>12</td><td>Raiders</td><td>8</td><td>13</td><td>Operatives fell: Ratface Flanigan (223), Stike Vomit (228)</td></tr>
+<tr><td>13</td><td>Raiders</td><td>8</td><td>13</td><td>The computer is destroyed by Leeder Krenon (200)</td></tr>
+</table><h3>Advance against Guard: the Operatives win on turn 23</h3>
+<p>Turns in which nobody fell, landed or opened anything are left out.</p>
+<table class="data">
+<tr><th>Turn</th><th>Side</th><th>Raiders</th><th>Operatives</th><th>What happened</th></tr>
+<tr><td>1</td><td>Raiders</td><td>17</td><td>24</td><td>Doors opened: (8, 5), (29, 3), (42, 10)</td></tr>
+<tr><td>2</td><td>Raiders</td><td>17</td><td>23</td><td>Operatives fell: Sid Vicious (229)<br>Doors opened: (8, 9), (29, 10), (37, 56), (42, 12)</td></tr>
+<tr><td>2</td><td>Operatives</td><td>17</td><td>23</td><td>Doors opened: (19, 40)</td></tr>
+<tr><td>3</td><td>Raiders</td><td>17</td><td>18</td><td>Operatives fell: Miner Droid (235), Eric (237), Servo Droid (241), Patrol Droid (244), Harry (247)<br>Doors opened: (35, 56)</td></tr>
+<tr><td>3</td><td>Operatives</td><td>17</td><td>18</td><td>AUTO-RIFLEs taken: 2</td></tr>
+<tr><td>4</td><td>Raiders</td><td>17</td><td>16</td><td>Operatives fell: Dick Turvey (236), Patrol Droid (246)</td></tr>
+<tr><td>5</td><td>Raiders</td><td>17</td><td>13</td><td>Operatives fell: Tim (230), Sentry Droid (238), Servo Droid (242)</td></tr>
+<tr><td>6</td><td>Raiders</td><td>17</td><td>12</td><td>Operatives fell: Fred (231)</td></tr>
+<tr><td>6</td><td>Operatives</td><td>16</td><td>12</td><td>Raiders fell: Don Caloni (217)</td></tr>
+<tr><td>7</td><td>Operatives</td><td>15</td><td>12</td><td>Raiders fell: Combat Droid (209)<br>Droids switched on: Patrol Droid (226)</td></tr>
+<tr><td>8</td><td>Operatives</td><td>13</td><td>12</td><td>Raiders fell: Combat Droid (208), Jasper Prune (212)</td></tr>
+<tr><td>9</td><td>Operatives</td><td>13</td><td>15</td><td>Landed: Dick (249), John (250), Mike (251)</td></tr>
+<tr><td>10</td><td>Raiders</td><td>13</td><td>14</td><td>Operatives fell: Servo Droid (243)</td></tr>
+<tr><td>10</td><td>Operatives</td><td>11</td><td>14</td><td>Raiders fell: Joey (207), Nelson Smith (213)</td></tr>
+<tr><td>11</td><td>Raiders</td><td>11</td><td>13</td><td>Operatives fell: Sentry Droid (240)</td></tr>
+<tr><td>11</td><td>Operatives</td><td>10</td><td>13</td><td>Raiders fell: Billy Bragg (202)</td></tr>
+<tr><td>12</td><td>Raiders</td><td>10</td><td>11</td><td>Operatives fell: Tom (248), John (250)</td></tr>
+<tr><td>12</td><td>Operatives</td><td>10</td><td>11</td><td>Droids switched on: Ratface Flanigan (223)</td></tr>
+<tr><td>14</td><td>Operatives</td><td>9</td><td>11</td><td>Raiders fell: Jim Digriz (204)</td></tr>
+<tr><td>15</td><td>Raiders</td><td>9</td><td>11</td><td>Doors opened: (12, 48)</td></tr>
+<tr><td>16</td><td>Raiders</td><td>9</td><td>10</td><td>Operatives fell: Patrol Droid (245)<br>Doors opened: (7, 43), (9, 44)</td></tr>
+<tr><td>16</td><td>Operatives</td><td>7</td><td>13</td><td>Raiders fell: Leeder Krenon (200), Slarty Bartfast (216)<br>Landed: Sal (252), Jane (253), Eric (254)</td></tr>
+<tr><td>17</td><td>Raiders</td><td>7</td><td>12</td><td>Operatives fell: Mike (251)</td></tr>
+<tr><td>18</td><td>Raiders</td><td>7</td><td>10</td><td>Operatives fell: Bill (233), Dick (249)</td></tr>
+<tr><td>18</td><td>Operatives</td><td>5</td><td>10</td><td>Raiders fell: Combat Droid (214), Rita Rumpole (218)</td></tr>
+<tr><td>19</td><td>Operatives</td><td>4</td><td>10</td><td>Raiders fell: Kurt Levine (206)</td></tr>
+<tr><td>20</td><td>Operatives</td><td>3</td><td>10</td><td>Raiders fell: Combat Droid (219)</td></tr>
+<tr><td>21</td><td>Operatives</td><td>2</td><td>10</td><td>Raiders fell: Elane Freuyh (203)</td></tr>
+<tr><td>22</td><td>Operatives</td><td>1</td><td>10</td><td>Raiders fell: Leon Trotsky (201)</td></tr>
+<tr><td>23</td><td>Operatives</td><td>0</td><td>10</td><td>Raiders fell: Jill (205)</td></tr>
+</table><h3>Advance against Guard: the Raiders win on turn 10</h3>
+<p>Turns in which nobody fell, landed or opened anything are left out.</p>
+<table class="data">
+<tr><th>Turn</th><th>Side</th><th>Raiders</th><th>Operatives</th><th>What happened</th></tr>
+<tr><td>1</td><td>Raiders</td><td>17</td><td>24</td><td>Doors opened: (9, 5), (30, 3)</td></tr>
+<tr><td>2</td><td>Raiders</td><td>17</td><td>24</td><td>Doors opened: (9, 9), (30, 10), (37, 56)</td></tr>
+<tr><td>2</td><td>Operatives</td><td>16</td><td>24</td><td>Raiders fell: Jasper Prune (212)<br>Doors opened: (19, 40)</td></tr>
+<tr><td>3</td><td>Raiders</td><td>16</td><td>21</td><td>Operatives fell: Sid Vicious (229), Patrol Droid (244), Harry (247)<br>Doors opened: (35, 56)</td></tr>
+<tr><td>3</td><td>Operatives</td><td>16</td><td>21</td><td>AUTO-RIFLEs taken: 2</td></tr>
+<tr><td>4</td><td>Raiders</td><td>16</td><td>17</td><td>Operatives fell: Fred (231), Servo Droid (241), Patrol Droid (246), Tom (248)<br>Doors opened: (28, 10), (29, 10)</td></tr>
+<tr><td>4</td><td>Operatives</td><td>12</td><td>17</td><td>Raiders fell: Leon Trotsky (201), Elane Freuyh (203), Jim Digriz (204), Kurt Levine (206)</td></tr>
+<tr><td>5</td><td>Operatives</td><td>9</td><td>17</td><td>Raiders fell: Jill (205), Joey (207), Rita Rumpole (218)</td></tr>
+<tr><td>7</td><td>Raiders</td><td>9</td><td>16</td><td>Operatives fell: Servo Droid (243)</td></tr>
+<tr><td>7</td><td>Operatives</td><td>8</td><td>16</td><td>Raiders fell: Don Caloni (217)<br>Droids switched on: Patrol Droid (226)</td></tr>
+<tr><td>8</td><td>Raiders</td><td>8</td><td>15</td><td>Operatives fell: Tim (230)</td></tr>
+<tr><td>8</td><td>Operatives</td><td>7</td><td>15</td><td>Raiders fell: Combat Droid (219)</td></tr>
+<tr><td>9</td><td>Raiders</td><td>7</td><td>13</td><td>Operatives fell: Burt (232), Dick Turvey (236)<br>Doors opened: (7, 43)</td></tr>
+<tr><td>9</td><td>Operatives</td><td>6</td><td>16</td><td>Raiders fell: Slarty Bartfast (216)<br>Landed: Dick (249), John (250), Mike (251)</td></tr>
+<tr><td>10</td><td>Raiders</td><td>6</td><td>16</td><td>The computer is destroyed by a stray shot of opportunity fire while Combat Droid (209) was being moved</td></tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 38962</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38961.html">38961</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38962">Map</a></td>
+<td class="next">
+Next: <a href="39100.html">39100</a>
+</td>
+</tr>
+</table>
+<div class="description">38962: Attack a piece of terrain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38583.html">38583</a> when the terrain in the target cell is impassable. Terrain with a toughness (byte 4 of its record) of 255 cannot be damaged, and a unit standing on another unit cannot attack; both give 'YOU CANT MOVE THERE!'.
+</div>
+<div class="paragraph">
+The attack costs the same as a melee attack (<a href="38746.html">38746</a>). The terrain is destroyed (replaced by floor, map code 0) if the sum of two random numbers from 0 to the base damage (the damage table entry for the melee damage row and the terrain's damage class) is at least its toughness. The attacker then gains the terrain's value (byte 5) in morale, and the side is meant to score it too; see <a href="../reference/bugs.html#score">the bugs page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38962"></span>38962</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38965"></span>38965</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38967"></span>38967</td>
+<td class="instruction">JR NC,<a href="38962.html#38981">38981</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38969"></span>38969</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38973"></span>38973</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38976"></span>38976</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38977"></span>38977</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it terrain?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38979"></span>38979</td>
+<td class="instruction">JR C,<a href="38962.html#38986">38986</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38981"></span>38981</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1 (message 0: "YOU CANT MOVE THERE!")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38983"></span>38983</td>
+<td class="instruction">JP <a href="38583.html#38663">38663</a></td>
+<td class="comment-1" rowspan="1">Show it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38986"></span>38986</td>
+<td class="instruction">LD (31391),HL</td>
+<td class="comment-1" rowspan="1">Store the map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38989"></span>38989</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at the terrain's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38992"></span>38992</td>
+<td class="instruction">LD A,(IY+4)</td>
+<td class="comment-1" rowspan="1">A=terrain's toughness</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38995"></span>38995</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Can it be damaged?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38997"></span>38997</td>
+<td class="instruction">JR Z,<a href="38962.html#38981">38981</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38999"></span>38999</td>
+<td class="instruction">CALL <a href="38746.html">38746</a></td>
+<td class="comment-1" rowspan="1">Get the melee figures</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39002"></span>39002</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39003"></span>39003</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39006"></span>39006</td>
+<td class="instruction">CALL <a href="31370.html">31370</a></td>
+<td class="comment-1" rowspan="1">C=attack cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39009"></span>39009</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39012"></span>39012</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Has it enough?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39013"></span>39013</td>
+<td class="instruction">JR NC,<a href="38962.html#39021">39021</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39015"></span>39015</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Discard the damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39016"></span>39016</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2 (message 1: "NOT ENOUGH ACTION POINTS")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39018"></span>39018</td>
+<td class="instruction">JP <a href="38583.html#38663">38663</a></td>
+<td class="comment-1" rowspan="1">Show it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39021"></span>39021</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1">Pay the cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39022"></span>39022</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Store the action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39025"></span>39025</td>
+<td class="instruction">LD A,(IX+34)</td>
+<td class="comment-1" rowspan="1">A=action points spent this turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39028"></span>39028</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39029"></span>39029</td>
+<td class="instruction">LD (IX+34),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39032"></span>39032</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39033"></span>39033</td>
+<td class="instruction">LD B,(IY+3)</td>
+<td class="comment-1" rowspan="1">B=terrain's damage class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39036"></span>39036</td>
+<td class="instruction">CALL <a href="31354.html">31354</a></td>
+<td class="comment-1" rowspan="1">A=base damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39039"></span>39039</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Add 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39040"></span>39040</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range (0 to the base damage)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39043"></span>39043</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">First random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39046"></span>39046</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=first number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39047"></span>39047</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">Second random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39050"></span>39050</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39051"></span>39051</td>
+<td class="instruction">CP (IY+4)</td>
+<td class="comment-1" rowspan="1">Is the total below the terrain's toughness?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39054"></span>39054</td>
+<td class="instruction">JP C,<a href="38962.html#39091">39091</a></td>
+<td class="comment-1" rowspan="1">Jump if so (the terrain survives)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39057"></span>39057</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="1">A=terrain's value (but this is overwritten at once)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39060"></span>39060</td>
+<td class="instruction">LD A,(35933)</td>
+<td class="comment-1" rowspan="1">A=side whose turn it is</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39063"></span>39063</td>
+<td class="instruction">LD (40293),A</td>
+<td class="comment-1" rowspan="1">Score for this side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39066"></span>39066</td>
+<td class="instruction">CALL <a href="40294.html">40294</a></td>
+<td class="comment-1" rowspan="1">Add A (the side number, not the value) to the side's score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39069"></span>39069</td>
+<td class="instruction">LD A,(IX+12)</td>
+<td class="comment-1" rowspan="1">A=unit's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39072"></span>39072</td>
+<td class="instruction">ADD A,(IY+5)</td>
+<td class="comment-1" rowspan="1">Add the terrain's value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39075"></span>39075</td>
+<td class="instruction">CP (IX+11)</td>
+<td class="comment-1" rowspan="1">Is it more than the unit's maximum morale?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39078"></span>39078</td>
+<td class="instruction">JR C,<a href="38962.html#39083">39083</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39080"></span>39080</td>
+<td class="instruction">LD A,(IX+11)</td>
+<td class="comment-1" rowspan="1">Otherwise use the maximum</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39083"></span>39083</td>
+<td class="instruction">LD (IX+12),A</td>
+<td class="comment-1" rowspan="1">Store the morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39086"></span>39086</td>
+<td class="instruction">LD HL,(31391)</td>
+<td class="comment-1" rowspan="1">HL=map address of the terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39089"></span>39089</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Replace it with floor</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39091"></span>39091</td>
+<td class="instruction">CALL <a href="33384.html">33384</a></td>
+<td class="comment-1" rowspan="1">Draw the 'hit' animation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39094"></span>39094</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39097"></span>39097</td>
+<td class="instruction">JP <a href="38583.html#38709">38709</a></td>
+<td class="comment-1" rowspan="1">Jump back to finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38961.html">38961</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38962">Map</a></td>
+<td class="next">
+Next: <a href="39100.html">39100</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+## 1 Player
+  side Raiders, human: 16 units (200-218)
+  side Raiders, combat droid: 4 units (208-219)
+  side Operatives, sentry droid: 10 units (220-229)
+  side Operatives, android: 10 units (230-239)
+  side Operatives, master droid: 5 units (250-254)
+  side Operatives, patrol droid: 10 units (240-249)
+  arrival: Raiders turn code 0: 17 units
+  arrival: Raiders turn code 102: 2 units
+  arrival: Raiders turn code 104: 1 units
+  arrival: Operatives turn code 0: 35 units
+## 2 Players
+  side Raiders, human: 21 units (200-225)
+  side Raiders, combat droid: 4 units (208-219)
+  side Operatives, human: 18 units (227-254)
+  side Operatives, sentry droid: 4 units (223-240)
+  side Operatives, android: 3 units (241-243)
+  side Operatives, master droid: 1 units (235-235)
+  side Operatives, patrol droid: 4 units (226-246)
+  arrival: Raiders turn code 0: 17 units
+  arrival: Raiders turn code 102: 2 units
+  arrival: Raiders turn code 104: 1 units
+  arrival: Raiders turn code 105: 3 units
+  arrival: Raiders turn code 109: 2 units
+  arrival: Operatives turn code 0: 24 units
+  arrival: Operatives turn code 9: 3 units
+  arrival: Operatives turn code 16: 3 units
+
+## Unit by unit (code: 1 Player name, side, type, AP, con | 2 Players name, side, type, AP, con)
+  200: LEEDER KRENON, R, human, AP 22, con 36, armour 0, arrive 0 | LEEDER KRENON, R, human, AP 22, con 36, armour 0, arrive 0
+  201: LEON TROTSKY, R, human, AP 19, con 32, armour 0, arrive 0 | LEON TROTSKY, R, human, AP 19, con 32, armour 0, arrive 0
+  202: BILLY BRAGG, R, human, AP 17, con 29, armour 0, arrive 0 | BILLY BRAGG, R, human, AP 17, con 29, armour 0, arrive 0
+  203: ELANE FREUYH, R, human, AP 18, con 26, armour 0, arrive 0 | ELANE FREUYH, R, human, AP 18, con 26, armour 0, arrive 0
+  204: JIM DIGRIZ, R, human, AP 20, con 27, armour 0, arrive 0 | JIM DIGRIZ, R, human, AP 20, con 27, armour 0, arrive 0
+  205: JILL, R, human, AP 21, con 26, armour 0, arrive 0 | JILL, R, human, AP 21, con 26, armour 0, arrive 0
+  206: KURT LEVINE, R, human, AP 18, con 33, armour 0, arrive 0 | KURT LEVINE, R, human, AP 18, con 33, armour 0, arrive 0
+  207: JOEY, R, human, AP 17, con 25, armour 0, arrive 0 | JOEY, R, human, AP 17, con 25, armour 0, arrive 0
+  208: COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0 | COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0
+  209: COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0 | COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0
+  210: TOPPER HENLEY, R, human, AP 20, con 30, armour 0, arrive 102 | TOPPER HENLEY, R, human, AP 20, con 30, armour 0, arrive 102
+  211: OBIWAN KENOBI, R, human, AP 16, con 34, armour 0, arrive 102 | OBIWAN KENOBI, R, human, AP 16, con 34, armour 0, arrive 102
+  212: JASPER PRUNE, R, human, AP 19, con 27, armour 0, arrive 0 | JASPER PRUNE, R, human, AP 19, con 27, armour 0, arrive 0
+  213: NELSON SMITH, R, human, AP 21, con 24, armour 0, arrive 0 | NELSON SMITH, R, human, AP 21, con 24, armour 0, arrive 0
+  214: COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0 | COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0
+  215: ZEERA CAMAY, R, human, AP 19, con 28, armour 0, arrive 104 | ZEERA CAMAY, R, human, AP 19, con 28, armour 0, arrive 104
+  216: SLARTY BARTFAST, R, human, AP 17, con 29, armour 0, arrive 0 | SLARTY BARTFAST, R, human, AP 17, con 29, armour 0, arrive 0
+  217: DON CALONI, R, human, AP 23, con 27, armour 0, arrive 0 | DON CALONI, R, human, AP 23, con 27, armour 0, arrive 0
+  218: RITA RUMPOLE, R, human, AP 24, con 26, armour 0, arrive 0 | RITA RUMPOLE, R, human, AP 24, con 26, armour 0, arrive 0
+  219: COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0 | COMBAT DROID, R, combat droid, AP 20, con 50, armour 12, arrive 0
+  220: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | NED NARKEY, R, human, AP 17, con 26, armour 0, arrive 105
+  221: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | ZAC DOLITTLE, R, human, AP 18, con 32, armour 0, arrive 105
+  222: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | LUKE SOLO, R, human, AP 19, con 30, armour 0, arrive 105
+  223: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | RATFACE FLANIGAN, O, sentry droid, AP 12, con 50, armour 4, arrive 0
+  224: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | BASIL MCNEE, R, human, AP 17, con 28, armour 0, arrive 109
+  225: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | SHONA SPARK, R, human, AP 18, con 26, armour 0, arrive 109
+  226: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0
+  227: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | CRIMSON PLUCK, O, human, AP 21, con 32, armour 0, arrive 0
+  228: SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | STIKE VOMIT, O, human, AP 18, con 27, armour 0, arrive 0
+  229: ANDROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0 | SID VICIOUS, O, human, AP 19, con 25, armour 0, arrive 0
+  230: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | TIM, O, human, AP 16, con 29, armour 0, arrive 0
+  231: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | FRED, O, human, AP 17, con 30, armour 0, arrive 0
+  232: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | BURT, O, human, AP 21, con 36, armour 0, arrive 0
+  233: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | BILL, O, human, AP 19, con 28, armour 0, arrive 0
+  234: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | SMITHY, O, human, AP 20, con 25, armour 0, arrive 0
+  235: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | MINER DROID, O, master droid, AP 12, con 170, armour 5, arrive 0
+  236: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | DICK TURVEY, O, human, AP 22, con 32, armour 0, arrive 0
+  237: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | ERIC, O, human, AP 20, con 33, armour 0, arrive 0
+  238: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0
+  239: ANDROID, O, android, AP 18, con 36, armour 0, arrive 0 | SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0
+  240: ANDROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | SENTRY DROID, O, sentry droid, AP 12, con 50, armour 4, arrive 0
+  241: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | SERVO DROID, O, android, AP 18, con 40, armour 0, arrive 0
+  242: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | SERVO DROID, O, android, AP 18, con 40, armour 0, arrive 0
+  243: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | SERVO DROID, O, android, AP 18, con 40, armour 0, arrive 0
+  244: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0
+  245: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0
+  246: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0
+  247: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | HARRY, O, human, AP 22, con 27, armour 0, arrive 0
+  248: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | TOM, O, human, AP 19, con 26, armour 0, arrive 0
+  249: PATROL DROID, O, patrol droid, AP 24, con 8, armour 0, arrive 0 | DICK, O, human, AP 18, con 31, armour 0, arrive 9
+  250: MASTER DROID, O, master droid, AP 10, con 120, armour 8, arrive 0 | JOHN, O, human, AP 18, con 29, armour 0, arrive 9
+  251: MASTER DROID, O, master droid, AP 10, con 120, armour 8, arrive 0 | MIKE, O, human, AP 19, con 30, armour 0, arrive 9
+  252: MASTER DROID, O, master droid, AP 10, con 120, armour 8, arrive 0 | SAL, O, human, AP 20, con 30, armour 0, arrive 16
+  253: MASTER DROID, O, master droid, AP 10, con 120, armour 8, arrive 0 | JANE, O, human, AP 16, con 27, armour 0, arrive 16
+  254: MASTER DROID, O, master droid, AP 10, con 120, armour 8, arrive 0 | ERIC, O, human, AP 17, con 32, armour 0, arrive 16
+
+## Names that do not fit the unit type (table name, record type) in each game
+  1 Player: []
+  2 Players: [(223, 'RATFACE FLANIGAN', 'sentry droid')]

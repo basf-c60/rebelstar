@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31394</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31388.html">31388</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31394">Map</a></td>
+<td class="next">
+Next: <a href="31741.html">31741</a>
+</td>
+</tr>
+</table>
+<div class="description">31394: Deal damage to a unit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38807.html">38807</a> and <a href="39348.html">39348</a> (which also fires opportunity shots for <a href="41493.html">41493</a>). The damage done is the sum of two random numbers from 0 to the base damage, less the target's armour (byte 13 of its record) and less the protection of the terrain it stands on (byte 7 of the terrain record). If either subtraction leaves nothing, no damage is done. The damage is never more than the target's constitution.
+</div>
+<div class="paragraph">
+The explosion is drawn (<a href="31806.html">31806</a>) and the damage is taken off the target's constitution. If the target survives, it also loses morale: 16 times (8*damage/maximum constitution), rounded down, but never more morale than it has.
+</div>
+<div class="paragraph">
+If the constitution reaches 0 the target dies (<a href="31394.html#31518">31518</a>): its body or wreck and everything it carried are left in its cell (droids keep their carried objects, which vanish with them), its value (byte 2 of its record) is added to the score of the killer's side, the killer gains morale equal to the dead unit's value, every unit on the dead unit's side loses a quarter of the value in morale, and every unit on the other side (the killer too) gains the same. All 55 units are changed, even those that are dead or have not arrived. Nothing in the game uses morale except to show it: see <a href="../pages/units.html#morale">the units page</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Base damage (from the damage table)</td>
+</tr>
+<tr>
+<td class="register">#R31388</td>
+<td class="register-desc">Code of the target unit</td>
+</tr>
+<tr>
+<td class="register">#R35804</td>
+<td class="register-desc">Row and column of the target</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31394"></span>31394</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the base damage 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31395"></span>31395</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31396"></span>31396</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">A=base damage+1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31397"></span>31397</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range (0 to the base damage)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31400"></span>31400</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">First random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31403"></span>31403</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=first number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31404"></span>31404</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">Second random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31407"></span>31407</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31408"></span>31408</td>
+<td class="instruction">LD (31393),A</td>
+<td class="comment-1" rowspan="1">Store the damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31411"></span>31411</td>
+<td class="instruction">LD A,(31388)</td>
+<td class="comment-1" rowspan="1">A=target unit's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31414"></span>31414</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31417"></span>31417</td>
+<td class="instruction">LD (31389),IX</td>
+<td class="comment-1" rowspan="1">Store the address of its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31421"></span>31421</td>
+<td class="instruction">LD A,(31393)</td>
+<td class="comment-1" rowspan="1">A=damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31424"></span>31424</td>
+<td class="instruction">SUB (IX+13)</td>
+<td class="comment-1" rowspan="1">Take away the target's armour</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31427"></span>31427</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if the armour stops it all</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31428"></span>31428</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if nothing is left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31429"></span>31429</td>
+<td class="instruction">LD (31393),A</td>
+<td class="comment-1" rowspan="1">Store the damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31432"></span>31432</td>
+<td class="instruction">CALL <a href="37004.html">37004</a></td>
+<td class="comment-1" rowspan="1">Find the terrain under the target</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31435"></span>31435</td>
+<td class="instruction">LD A,(35807)</td>
+<td class="comment-1" rowspan="1">A=map code of that terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31438"></span>31438</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at its terrain record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31441"></span>31441</td>
+<td class="instruction">LD A,(31393)</td>
+<td class="comment-1" rowspan="1">A=damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31444"></span>31444</td>
+<td class="instruction">SUB (IY+7)</td>
+<td class="comment-1" rowspan="1">Take away the terrain's protection</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31447"></span>31447</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if the protection stops it all</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31448"></span>31448</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if nothing is left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31449"></span>31449</td>
+<td class="instruction">LD (31393),A</td>
+<td class="comment-1" rowspan="1">Store the damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31452"></span>31452</td>
+<td class="instruction">LD IX,(31389)</td>
+<td class="comment-1" rowspan="1">IX=address of the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31456"></span>31456</td>
+<td class="instruction">CP (IX+9)</td>
+<td class="comment-1" rowspan="1">Is the damage less than the target's constitution?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31459"></span>31459</td>
+<td class="instruction">JR C,<a href="31394.html#31464">31464</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31461"></span>31461</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">Otherwise the damage is the whole constitution</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31464"></span>31464</td>
+<td class="instruction">LD (31393),A</td>
+<td class="comment-1" rowspan="1">Store the damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31467"></span>31467</td>
+<td class="instruction">CALL <a href="31806.html">31806</a></td>
+<td class="comment-1" rowspan="1">Draw the explosion</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31470"></span>31470</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">A=target's constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31473"></span>31473</td>
+<td class="instruction">LD HL,31393</td>
+<td class="comment-1" rowspan="1">HL=damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31476"></span>31476</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take it away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31477"></span>31477</td>
+<td class="instruction">LD (IX+9),A</td>
+<td class="comment-1" rowspan="1">Store the constitution left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31480"></span>31480</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the target dead?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31481"></span>31481</td>
+<td class="instruction">JR Z,<a href="31394.html#31518">31518</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31483"></span>31483</td>
+<td class="instruction">LD A,(31393)</td>
+<td class="comment-1" rowspan="1">A=damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31486"></span>31486</td>
+<td class="instruction">LD B,(IX+8)</td>
+<td class="comment-1" rowspan="1">B=target's maximum constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31489"></span>31489</td>
+<td class="instruction">CALL <a href="31370.html">31370</a></td>
+<td class="comment-1" rowspan="1">C=8*damage/maximum constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31492"></span>31492</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=8*damage/maximum constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31493"></span>31493</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="4">A=16*C (morale lost)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31495"></span>31495</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31497"></span>31497</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31499"></span>31499</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31501"></span>31501</td>
+<td class="instruction">CP (IX+12)</td>
+<td class="comment-1" rowspan="1">Is that less than the target's morale?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31504"></span>31504</td>
+<td class="instruction">JR C,<a href="31394.html#31509">31509</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31506"></span>31506</td>
+<td class="instruction">LD A,(IX+12)</td>
+<td class="comment-1" rowspan="1">Otherwise take away all its morale</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31509"></span>31509</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=morale lost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31510"></span>31510</td>
+<td class="instruction">LD A,(IX+12)</td>
+<td class="comment-1" rowspan="1">A=target's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31513"></span>31513</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Take away the morale lost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31514"></span>31514</td>
+<td class="instruction">LD (IX+12),A</td>
+<td class="comment-1" rowspan="1">Store the morale left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31517"></span>31517</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="31518"></span>
+<div class="comments">
+<div class="paragraph">
+The target unit dies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31518"></span>31518</td>
+<td class="instruction">CALL <a href="37004.html">37004</a></td>
+<td class="comment-1" rowspan="1">Find the terrain under the target</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31521"></span>31521</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31525"></span>31525</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31528"></span>31528</td>
+<td class="instruction">LD (31391),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31531"></span>31531</td>
+<td class="instruction">LD A,(35807)</td>
+<td class="comment-1" rowspan="1">A=terrain under the target</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31534"></span>31534</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Take the unit off the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31535"></span>31535</td>
+<td class="instruction">LD IX,(31389)</td>
+<td class="comment-1" rowspan="1">IX=address of the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31539"></span>31539</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="1">A=object left when the unit dies (body or wreck)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31542"></span>31542</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31543"></span>31543</td>
+<td class="instruction">JR Z,<a href="31394.html#31562">31562</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31545"></span>31545</td>
+<td class="instruction">LD (37116),A</td>
+<td class="comment-1" rowspan="1">It is the object to put down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31548"></span>31548</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31550"></span>31550</td>
+<td class="instruction">LD (37117),A</td>
+<td class="comment-1" rowspan="1">With no ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31553"></span>31553</td>
+<td class="instruction">CALL <a href="37118.html">37118</a></td>
+<td class="comment-1" rowspan="1">Add it to the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31556"></span>31556</td>
+<td class="instruction">BIT 3,(IX+39)</td>
+<td class="comment-1" rowspan="1">Does the unit keep its carried objects when it dies (bit 3 of its flags)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31560"></span>31560</td>
+<td class="instruction">JR NZ,<a href="31394.html#31604">31604</a></td>
+<td class="comment-1" rowspan="1">Jump if so (they vanish with it)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31562"></span>31562</td>
+<td class="instruction">LD HL,(31389)</td>
+<td class="comment-1" rowspan="1">HL=address of the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31565"></span>31565</td>
+<td class="instruction">LD DE,21</td>
+<td class="comment-1" rowspan="2">Point at its first carried object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31568"></span>31568</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31569"></span>31569</td>
+<td class="instruction">LD (36632),HL</td>
+<td class="comment-1" rowspan="1">Store the inventory pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31572"></span>31572</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4 (carried objects)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31574"></span>31574</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31575"></span>31575</td>
+<td class="instruction">LD HL,(36632)</td>
+<td class="comment-1" rowspan="1">HL=inventory pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31578"></span>31578</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=carried object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31579"></span>31579</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the slot empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31580"></span>31580</td>
+<td class="instruction">JR Z,<a href="31394.html#31593">31593</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31582"></span>31582</td>
+<td class="instruction">LD (37116),A</td>
+<td class="comment-1" rowspan="1">It is the object to put down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31585"></span>31585</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to its ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31586"></span>31586</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31587"></span>31587</td>
+<td class="instruction">LD (37117),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31590"></span>31590</td>
+<td class="instruction">CALL <a href="37118.html">37118</a></td>
+<td class="comment-1" rowspan="1">Add the object to the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31593"></span>31593</td>
+<td class="instruction">LD HL,(36632)</td>
+<td class="comment-1" rowspan="1">HL=inventory pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31596"></span>31596</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31597"></span>31597</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31598"></span>31598</td>
+<td class="instruction">LD (36632),HL</td>
+<td class="comment-1" rowspan="1">Store the inventory pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31601"></span>31601</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31602"></span>31602</td>
+<td class="instruction">DJNZ <a href="31394.html#31574">31574</a></td>
+<td class="comment-1" rowspan="1">Loop back for all four slots</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31604"></span>31604</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31607"></span>31607</td>
+<td class="instruction">LD A,(35758)</td>
+<td class="comment-1" rowspan="1">A=first object found</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31610"></span>31610</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Are there any?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31611"></span>31611</td>
+<td class="instruction">JR Z,<a href="31394.html#31623">31623</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31613"></span>31613</td>
+<td class="instruction">CALL <a href="37049.html">37049</a></td>
+<td class="comment-1" rowspan="1">Find the object to show in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31616"></span>31616</td>
+<td class="instruction">LD A,(37048)</td>
+<td class="comment-1" rowspan="1">A=that object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31619"></span>31619</td>
+<td class="instruction">LD HL,(31391)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31622"></span>31622</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Show it on the map</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31623"></span>31623</td>
+<td class="instruction">LD IX,(31389)</td>
+<td class="comment-1" rowspan="1">IX=address of the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31627"></span>31627</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="1">A=dead unit's value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31630"></span>31630</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Store it as the amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31633"></span>31633</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the current unit's record (the killer)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31637"></span>31637</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31638"></span>31638</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=killer's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31641"></span>31641</td>
+<td class="instruction">LD (40293),A</td>
+<td class="comment-1" rowspan="1">Score for the killer's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31644"></span>31644</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31645"></span>31645</td>
+<td class="instruction">CALL <a href="40294.html">40294</a></td>
+<td class="comment-1" rowspan="1">Add the value to the killer's side's score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31648"></span>31648</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">Offset 11: morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31650"></span>31650</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31653"></span>31653</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add the value to the killer's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31656"></span>31656</td>
+<td class="instruction">LD A,(40319)</td>
+<td class="comment-1" rowspan="1">A=value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31659"></span>31659</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="2">A=value/4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31661"></span>31661</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31663"></span>31663</td>
+<td class="instruction">LD (41089),A</td>
+<td class="comment-1" rowspan="1">Store the morale change</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31666"></span>31666</td>
+<td class="instruction">LD B,55</td>
+<td class="comment-1" rowspan="1">B=55 (units)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31668"></span>31668</td>
+<td class="instruction">LD A,200</td>
+<td class="comment-1" rowspan="2">Start with unit 200 (36632 is the unit counter here)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31670"></span>31670</td>
+<td class="instruction">LD (36632),A</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31673"></span>31673</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31674"></span>31674</td>
+<td class="instruction">LD A,(36632)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31677"></span>31677</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31680"></span>31680</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31683"></span>31683</td>
+<td class="instruction">LD IY,(31389)</td>
+<td class="comment-1" rowspan="1">IY=address of the dead unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31687"></span>31687</td>
+<td class="instruction">CP (IY+18)</td>
+<td class="comment-1" rowspan="1">Is the unit on the dead unit's side?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31690"></span>31690</td>
+<td class="instruction">JR Z,<a href="31394.html#31708">31708</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31692"></span>31692</td>
+<td class="instruction">LD A,(41089)</td>
+<td class="comment-1" rowspan="2">Morale change: +value/4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31695"></span>31695</td>
+<td class="instruction">LD (40319),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31698"></span>31698</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">Offset 11: morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31700"></span>31700</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31703"></span>31703</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add it to the unit's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31706"></span>31706</td>
+<td class="instruction">JR <a href="31394.html#31724">31724</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31708"></span>31708</td>
+<td class="instruction">LD A,(41089)</td>
+<td class="comment-1" rowspan="2">Morale change: -value/4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31711"></span>31711</td>
+<td class="instruction">NEG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31713"></span>31713</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Set amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31716"></span>31716</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">Offset 11: morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31718"></span>31718</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31721"></span>31721</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Take it from the unit's morale</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31724"></span>31724</td>
+<td class="instruction">LD HL,36632</td>
+<td class="comment-1" rowspan="1">Move to the next unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31727"></span>31727</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increment work variable</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31728"></span>31728</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31729"></span>31729</td>
+<td class="instruction">DJNZ <a href="31394.html#31673">31673</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 55 units</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31731"></span>31731</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31734"></span>31734</td>
+<td class="instruction">LD HL,42583</td>
+<td class="comment-1" rowspan="1">Make the 'unit dies' sound (<a href="42483.html#42583">42583</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31737"></span>31737</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31740"></span>31740</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31388.html">31388</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31394">Map</a></td>
+<td class="next">
+Next: <a href="31741.html">31741</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Experiment ai21: More multi-turn walks in the game against the model: 10 random pairs of zones for unit 220 (class 1, 12 action points) and 4 for unit 245 (class 2, 24 action points).
+Start cell: a random free cell of a random zone; the Raider stands on a random free cell of another random zone; sight switched off, 10 Operative turns each.
+unit 220 (class 1, 12 AP): zone 6 (6, 31) -> zone 31 (10, 70): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 39 (32, 75) -> zone 3 (31, 27): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 31 (10, 69) -> zone 21 (9, 44): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 32 (8, 75) -> zone 22 (6, 41): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 33 (13, 70) -> zone 30 (6, 70): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 6 (4, 11) -> zone 38 (44, 72): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 29 (10, 67) -> zone 28 (3, 55): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 7 (45, 28) -> zone 23 (8, 49): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 14 (27, 29) -> zone 19 (8, 41): game and model agree on all 10 turn ends: True
+unit 220 (class 1, 12 AP): zone 5 (16, 22) -> zone 11 (44, 42): game and model agree on all 10 turn ends: True
+unit 245 (class 2, 24 AP): zone 20 (14, 37) -> zone 2 (36, 16): game and model agree on all 10 turn ends: True
+unit 245 (class 2, 24 AP): zone 7 (46, 28) -> zone 22 (6, 50): game and model agree on all 10 turn ends: True
+unit 245 (class 2, 24 AP): zone 25 (17, 47) -> zone 16 (23, 39): game and model agree on all 10 turn ends: True
+unit 245 (class 2, 24 AP): zone 21 (11, 43) -> zone 28 (3, 75): game and model agree on all 10 turn ends: True
+14 of 14 walks agree

@@ -1,0 +1,5 @@
+# Experiment airlock_sabre: LIGHT SABRE blows against the two airlock doors: the upright one (map code 61, toughness 30) and the horizontal one (code 62, toughness 40). As melee_terrain: Leon Trotsky
+(201) with a LIGHT SABRE in use (base damage 20 against damage class 2) moves into the door in the next cell east, 300 blows for each door, each from a fresh start with a
+different random pool and timer. The prediction is two rolls from 0 to 20 adding up to the toughness, with the real odds of the random number routine (log random_21.txt).
+map code 61, toughness 30: 37 of 300 blows destroyed it; predicted 41.2; action points per blow 3
+map code 62, toughness 40: 2 of 300 blows destroyed it; predicted 0.6; action points per blow 3

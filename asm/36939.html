@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36939</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36635.html">36635</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36939">Map</a></td>
+<td class="next">
+Next: <a href="37004.html">37004</a>
+</td>
+</tr>
+</table>
+<div class="description">36939: Change a unit's tile to show its object in use</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Each unit code has its own entry in the tile graphic table at <a href="54000.html">54000</a>, and this routine points it at the right picture for the unit's type and the object in use, taken from the table at <a href="45132.html">45132</a> (32 two-byte entries for each unit type: the first for no object, then one for each object code from 146 up).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36939"></span>36939</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36942"></span>36942</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36944"></span>36944</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36945"></span>36945</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">HL=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36948"></span>36948</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="3">HL=3*unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36949"></span>36949</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36950"></span>36950</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36951"></span>36951</td>
+<td class="instruction">LD DE,54000</td>
+<td class="comment-1" rowspan="1">DE=54000 (the tile graphic table)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36954"></span>36954</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the unit code's entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36955"></span>36955</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36958"></span>36958</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36962"></span>36962</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36965"></span>36965</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36966"></span>36966</td>
+<td class="instruction">JR Z,<a href="36939.html#36970">36970</a></td>
+<td class="comment-1" rowspan="1">Jump if not (use entry 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36968"></span>36968</td>
+<td class="instruction">SUB 145</td>
+<td class="comment-1" rowspan="1">A=object code-145 (entries 1 up)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36970"></span>36970</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=entry number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36972"></span>36972</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36973"></span>36973</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="1">A=unit's type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36976"></span>36976</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="8">HL=64*type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36978"></span>36978</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36979"></span>36979</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36980"></span>36980</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36981"></span>36981</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36982"></span>36982</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36983"></span>36983</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36984"></span>36984</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36985"></span>36985</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Add 2*entry number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36986"></span>36986</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36987"></span>36987</td>
+<td class="instruction">LD DE,45132</td>
+<td class="comment-1" rowspan="1">DE=45132 (the unit graphics table)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36990"></span>36990</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36991"></span>36991</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the graphic address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36992"></span>36992</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36993"></span>36993</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36994"></span>36994</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit code's tile entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36997"></span>36997</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1">Store the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36998"></span>36998</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36999"></span>36999</td>
+<td class="instruction">LD (HL),D</td>
+<td class="comment-1" rowspan="1">Store the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37000"></span>37000</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37003"></span>37003</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36635.html">36635</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36939">Map</a></td>
+<td class="next">
+Next: <a href="37004.html">37004</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

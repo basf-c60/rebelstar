@@ -1,0 +1,13 @@
+# Experiment deviation: Deviation of a missed shot: the game's routine at 33257 is called directly with a chosen chance to hit (33084),
+maximum deviation (33340) and coordinate (33342), 300 times for each set-up with the timer varied.
+Model (read from the code): R is the game's random number with range 85 + 1.5 x chance; divisor = (R + 65) in 8 bits;
+deviation = (D / 8) / divisor, rounded UP when the remainder is LESS than half the divisor (the branch at 33309 skips the increment when the remainder is at least half);
+the sign is random. The routine is run for at most 2000 frames; a call that does not return counts as a hang.
+chance 10, max deviation 400: random range 0 to 100; |deviation| seen [0, 1]; model allows [0, 1]; outside the model: []; calls that never returned: 0 of 300; moved up 87 of 300; mean |dev| 0.63
+chance 10, max deviation 1500: random range 0 to 100; |deviation| seen [1, 2, 3]; model allows [1, 2, 3]; outside the model: []; calls that never returned: 0 of 300; moved up 135 of 300; mean |dev| 1.85
+chance 40, max deviation 400: random range 0 to 145; |deviation| seen [0, 1]; model allows [0, 1]; outside the model: []; calls that never returned: 0 of 300; moved up 103 of 300; mean |dev| 0.68
+chance 40, max deviation 1500: random range 0 to 145; |deviation| seen [0, 1, 2, 3]; model allows [0, 1, 2, 3]; outside the model: []; calls that never returned: 0 of 300; moved up 136 of 300; mean |dev| 1.69
+chance 72, max deviation 400: random range 0 to 193; |deviation| seen [0, 1, 50]; model allows [0, 1, 26, 50]; outside the model: []; calls that never returned: 3 of 300; moved up 106 of 297; mean |dev| 1.14
+chance 72, max deviation 1500: random range 0 to 193; |deviation| seen [0, 1, 2, 3]; model allows [0, 1, 2, 3, 93, 187]; outside the model: []; calls that never returned: 2 of 300; moved up 96 of 298; mean |dev| 1.26
+chance 95, max deviation 400: random range 0 to 227; |deviation| seen [0, 1, 2, 3, 4, 5, 7, 11, 16, 26]; model allows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 16, 26, 50]; outside the model: []; calls that never returned: 2 of 300; moved up 130 of 298; mean |dev| 1.22
+chance 95, max deviation 1500: random range 0 to 227; |deviation| seen [0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 14, 15, 18, 26, 32, 37, 46, 62, 93, 187]; model allows [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 18, 20, 24, 26, 32, 37, 46, 62, 93, 187]; outside the model: []; calls that never returned: 0 of 300; moved up 96 of 300; mean |dev| 6.09

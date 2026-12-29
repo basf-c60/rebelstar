@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 45388</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45132.html">45132</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45388">Map</a></td>
+<td class="next">
+Next: <a href="45600.html">45600</a>
+</td>
+</tr>
+</table>
+<div class="description">45388: Damage table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="31354.html">31354</a>. One row of eight bytes for each damage row (from a weapon's melee or fire damage, or a unit's unarmed damage), giving the base damage against each damage class. Units have damage class 0 (humans) or 1 (droids); terrain uses classes 0 to 7. Only the first three columns hold anything, so terrain of damage class 3 or more cannot be harmed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45388"></span>45388</td>
+<td class="instruction">DEFB 5,4,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 0: class 0 5, class 1 4, class 2 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45396"></span>45396</td>
+<td class="instruction">DEFB 20,14,20,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 1: class 0 20, class 1 14, class 2 20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45404"></span>45404</td>
+<td class="instruction">DEFB 22,17,12,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 2: class 0 22, class 1 17, class 2 12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45412"></span>45412</td>
+<td class="instruction">DEFB 16,14,10,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 3: class 0 16, class 1 14, class 2 10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45420"></span>45420</td>
+<td class="instruction">DEFB 26,20,14,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 4: class 0 26, class 1 20, class 2 14</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45428"></span>45428</td>
+<td class="instruction">DEFB 18,18,12,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 5: class 0 18, class 1 18, class 2 12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45436"></span>45436</td>
+<td class="instruction">DEFB 24,24,14,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 6: class 0 24, class 1 24, class 2 14</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45444"></span>45444</td>
+<td class="instruction">DEFB 8,7,6,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 7: class 0 8, class 1 7, class 2 6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45452"></span>45452</td>
+<td class="instruction">DEFB 60,70,90,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 8: class 0 60, class 1 70, class 2 90</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45460"></span>45460</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 9: class 0 0, class 1 0, class 2 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45468"></span>45468</td>
+<td class="instruction">DEFB 26,22,16,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 10: class 0 26, class 1 22, class 2 16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45476"></span>45476</td>
+<td class="instruction">DEFB 6,2,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 11: class 0 6, class 1 2, class 2 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45484"></span>45484</td>
+<td class="instruction">DEFB 30,18,16,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 12: class 0 30, class 1 18, class 2 16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45492"></span>45492</td>
+<td class="instruction">DEFB 10,7,5,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 13: class 0 10, class 1 7, class 2 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45500"></span>45500</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 14: class 0 0, class 1 0, class 2 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45508"></span>45508</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Row 15: class 0 0, class 1 0, class 2 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="45516"></span>45516</td>
+<td class="instruction">DEFS 84</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="45132.html">45132</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#45388">Map</a></td>
+<td class="next">
+Next: <a href="45600.html">45600</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

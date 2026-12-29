@@ -1,0 +1,8 @@
+# Experiment ai7: Eight-bit overflow in the zone score: a crowd of Raiders in one zone can score LESS than a single Raider
+in another zone. Found with the model, then run in the game (sight switched off).
+cases where the crowd scores less than a single Raider (model): 4750
+  of which the crowd is in another zone than the unit: 3951
+group 1 unit in zone 16: 3 Raiders (value 12) in zone 16 and 1 in zone 3; scores without overflow 270 against 18; with 8-bit wrap 14 against 18; the game chose zone 3 (the crowd is in zone 16)
+group 1 unit in zone 15: 5 Raiders (value 12) in zone 16 and 1 in zone 23; scores without overflow 300 against 45; with 8-bit wrap 44 against 45; the game chose zone 23 (the crowd is in zone 16)
+group 1 unit in zone 16: 5 Raiders (value 12) in zone 17 and 1 in zone 16; scores without overflow 300 against 90; with 8-bit wrap 44 against 90; the game chose zone 16 (the crowd is in zone 17)
+group 1 unit in zone 16: 5 Raiders (value 12) in zone 17 and 1 in zone 18; scores without overflow 300 against 60; with 8-bit wrap 44 against 60; the game chose zone 18 (the crowd is in zone 17)

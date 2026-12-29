@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 35811</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35757.html">35757</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35811">Map</a></td>
+<td class="next">
+Next: <a href="35921.html">35921</a>
+</td>
+</tr>
+</table>
+<div class="description">35811: Collect the objects in a cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Objects lying on the map are kept in the object table at <a href="63900.html">63900</a>: 200 entries of five bytes (object code, row, column, terrain under the object, ammunition). The map itself shows only one of them (<a href="37049.html">37049</a>); this routine looks through the whole table for the objects in the target cell.
+</div>
+<div class="paragraph">
+Up to 20 objects are copied as (object code, ammunition) pairs into the list at <a href="35757.html#35758">35758</a>, which has room for 20, and the terrain under them is put in <a href="35757.html">35757</a>. Only the first ten pairs of the list are cleared beforehand, and the routines that use the list look at no more than ten entries.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R34014</td>
+<td class="register-desc">Cursor position (the target cell is worked out from it)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R35757</td>
+<td class="register-desc">Terrain under the objects</td>
+</tr>
+<tr>
+<td class="register">#R35758</td>
+<td class="register-desc">List of (object, ammunition) pairs, ending with 0</td>
+</tr>
+<tr>
+<td class="register">#R35810</td>
+<td class="register-desc">Number of objects</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="35811"></span>35811</td>
+<td class="instruction">LD HL,35758</td>
+<td class="comment-1" rowspan="5">Clear the list at <a href="35757.html#35758">35758</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="35814"></span>35814</td>
+<td class="instruction">LD DE,35759</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35817"></span>35817</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35819"></span>35819</td>
+<td class="instruction">LD BC,19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35822"></span>35822</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35824"></span>35824</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35826"></span>35826</td>
+<td class="instruction">LD (35810),A</td>
+<td class="comment-1" rowspan="1">No objects found yet</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35829"></span>35829</td>
+<td class="instruction">CALL <a href="35921.html">35921</a></td>
+<td class="comment-1" rowspan="1">Set the target cell from the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35832"></span>35832</td>
+<td class="instruction">LD HL,35758</td>
+<td class="comment-1" rowspan="1">Point at the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35835"></span>35835</td>
+<td class="instruction">LD (35800),HL</td>
+<td class="comment-1" rowspan="1">Set the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35838"></span>35838</td>
+<td class="instruction">LD HL,63900</td>
+<td class="comment-1" rowspan="1">Point at the object table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35841"></span>35841</td>
+<td class="instruction">LD (35802),HL</td>
+<td class="comment-1" rowspan="1">Set the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35844"></span>35844</td>
+<td class="instruction">LD B,200</td>
+<td class="comment-1" rowspan="1">B=200 (entries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="35846"></span>35846</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35847"></span>35847</td>
+<td class="instruction">LD IX,(35802)</td>
+<td class="comment-1" rowspan="1">IX=table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35851"></span>35851</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35854"></span>35854</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the entry in use?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35855"></span>35855</td>
+<td class="instruction">JR Z,<a href="35811.html#35906">35906</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35857"></span>35857</td>
+<td class="instruction">LD A,(35804)</td>
+<td class="comment-1" rowspan="1">A=target row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35860"></span>35860</td>
+<td class="instruction">CP (IX+1)</td>
+<td class="comment-1" rowspan="1">Is the object in that row?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35863"></span>35863</td>
+<td class="instruction">JR NZ,<a href="35811.html#35906">35906</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35865"></span>35865</td>
+<td class="instruction">LD A,(35805)</td>
+<td class="comment-1" rowspan="1">A=target column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35868"></span>35868</td>
+<td class="instruction">CP (IX+2)</td>
+<td class="comment-1" rowspan="1">Is the object in that column?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35871"></span>35871</td>
+<td class="instruction">JR NZ,<a href="35811.html#35906">35906</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35873"></span>35873</td>
+<td class="instruction">LD A,(IX+3)</td>
+<td class="comment-1" rowspan="1">A=terrain under the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35876"></span>35876</td>
+<td class="instruction">LD (35757),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35879"></span>35879</td>
+<td class="instruction">LD HL,(35800)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35882"></span>35882</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35885"></span>35885</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Add it to the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35886"></span>35886</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35887"></span>35887</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="1">A=object's ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35890"></span>35890</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Add it to the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35891"></span>35891</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35892"></span>35892</td>
+<td class="instruction">LD (35800),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35895"></span>35895</td>
+<td class="instruction">LD A,(35810)</td>
+<td class="comment-1" rowspan="1">A=number of objects found</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35898"></span>35898</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Count this one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35899"></span>35899</td>
+<td class="instruction">LD (35810),A</td>
+<td class="comment-1" rowspan="1">Store the count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35902"></span>35902</td>
+<td class="instruction">CP 20</td>
+<td class="comment-1" rowspan="1">Has it reached 20?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35904"></span>35904</td>
+<td class="instruction">JR Z,<a href="35811.html#35919">35919</a></td>
+<td class="comment-1" rowspan="1">Jump if so (stop looking)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="35906"></span>35906</td>
+<td class="instruction">LD DE,5</td>
+<td class="comment-1" rowspan="1">Move to the next table entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35909"></span>35909</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">IX=IX+DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35911"></span>35911</td>
+<td class="instruction">LD (35802),IX</td>
+<td class="comment-1" rowspan="1">Store the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35915"></span>35915</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35916"></span>35916</td>
+<td class="instruction">DJNZ <a href="35811.html#35846">35846</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 200 entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35918"></span>35918</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="35919"></span>35919</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="35920"></span>35920</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="35757.html">35757</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#35811">Map</a></td>
+<td class="next">
+Next: <a href="35921.html">35921</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

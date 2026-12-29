@@ -1,0 +1,8 @@
+# Experiment two_endgame: 2 Players game: how the game ends. The routine at 25058 (30002 in the 1 Player game) is run after each side's turn.
+Reaching 25103 means the Raiders lose, reaching 25134 means the Raiders win (read from the code, then observed here).
+turn 80, computer standing, end of the Raiders' turn: first reached 25103 (RAIDERS LOSE)
+turn 80, computer destroyed: first reached 25103 (RAIDERS LOSE)
+turn 1, computer destroyed: first reached 25134 (RAIDERS WIN)
+turn 1, nothing changed: first reached 25715 (the next side plays)
+turn 1, no Raider on the map: first reached 25103 (RAIDERS LOSE)
+turn 1, no Operative on the map (the game goes on?): first reached 25715 (the next side plays)

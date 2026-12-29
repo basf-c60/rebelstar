@@ -1,0 +1,5 @@
+# Experiment ai28: Four Raiders, 2000 further snap shots with new random pools (seed offset 20000), to settle the borderline result of ai27. Based on ai25: Which of five and six visible Raiders does the computer aim at? (Continuation of ai23.) The target cell of each shot is read from the saved cursor position (33035-33038)
+after the shot, so a shot that misses is counted by the Raider it was aimed at.  Android 230 at (28,12), one snap shot (7 action points);
+five Raiders, then six, spread to the east of it in map order.
+Expected: the counted odds on the random numbers page.
+four Raiders in sight, 2000 snap shots: aimed at the first, second, ... [483, 487, 518, 512] = [24.1, 24.4, 25.9, 25.6] per cent; target not one of the Raiders 0

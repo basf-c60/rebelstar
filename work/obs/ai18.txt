@@ -1,0 +1,38 @@
+# Experiment ai18: Does the computer fire at a Raider that it can see but cannot reach with its weapon? Sentry droid 220 (laser head), android 230
+(laser pistol), patrol droid 240 (ZEEKER) and master droid 250 (pistol) shoot at a Raider on open floor, distance varied.
+## unit 220: LASER HEAD record [3, 255, 255, 35, 0, 167, 8, 16, 24, 5, 3, 0, 4, 16, 0, 0]
+  distance  4: ammo spent 6 in 3 turns, damage to the Raider 156
+  distance  8: ammo spent 6 in 3 turns, damage to the Raider 12
+  distance 12: ammo spent 6 in 3 turns, damage to the Raider 243
+  distance 16: ammo spent 6 in 3 turns, damage to the Raider 15
+  distance 20: ammo spent 6 in 3 turns, damage to the Raider 0
+  distance 30: ammo spent 6 in 3 turns, damage to the Raider 0
+  distance 45: ammo spent 6 in 3 turns, damage to the Raider 0
+  distance 60: ammo spent 6 in 3 turns, damage to the Raider 0
+## unit 230: LASER PISTOL record [3, 255, 255, 16, 2, 168, 16, 32, 2, 1, 1, 0, 3, 40, 0, 0]
+  distance  4: ammo spent 12 in 3 turns, damage to the Raider 66
+  distance  8: ammo spent 12 in 3 turns, damage to the Raider 84
+  distance 12: ammo spent 12 in 3 turns, damage to the Raider 48
+  distance 16: ammo spent 12 in 3 turns, damage to the Raider 132
+  distance 20: ammo spent 12 in 3 turns, damage to the Raider 0
+  distance 30: ammo spent 12 in 3 turns, damage to the Raider 102
+  distance 45: ammo spent 12 in 3 turns, damage to the Raider 30
+  distance 60: ammo spent 12 in 3 turns, damage to the Raider 48
+## unit 240: ZEEKER record [3, 255, 255, 40, 0, 168, 16, 32, 6, 1, 0, 0, 7, 20, 0, 0]
+  distance  4: ammo spent 12 in 3 turns, damage to the Raider 72
+  distance  8: ammo spent 12 in 3 turns, damage to the Raider 27
+  distance 12: ammo spent 12 in 3 turns, damage to the Raider 36
+  distance 16: ammo spent 12 in 3 turns, damage to the Raider 126
+  distance 20: ammo spent 12 in 3 turns, damage to the Raider 45
+  distance 30: ammo spent 12 in 3 turns, damage to the Raider 0
+  distance 45: ammo spent 12 in 3 turns, damage to the Raider 0
+  distance 60: ammo spent 12 in 3 turns, damage to the Raider 12
+## unit 250: PISTOL record [3, 255, 255, 55, 0, 169, 20, 40, 30, 2, 1, 0, 3, 40, 0, 0]
+  distance  4: ammo spent 15 in 3 turns, damage to the Raider 195
+  distance  8: ammo spent 15 in 3 turns, damage to the Raider 207
+  distance 12: ammo spent 15 in 3 turns, damage to the Raider 90
+  distance 16: ammo spent 15 in 3 turns, damage to the Raider 210
+  distance 20: ammo spent 15 in 3 turns, damage to the Raider 135
+  distance 30: ammo spent 15 in 3 turns, damage to the Raider 96
+  distance 45: ammo spent 15 in 3 turns, damage to the Raider 186
+  distance 60: ammo spent 15 in 3 turns, damage to the Raider 105

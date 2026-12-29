@@ -1,0 +1,11 @@
+# Experiment mower: LAWN MOWER details: carried but not in use, a move that fails, and each kind of flower.
+in use, step right onto grass: cell (16, 64) now 0 (floor); unit at (16, 65), under it 124, AP 18->16
+carried but not in use: cell (16, 64) now 124 (GRASS); unit at (16, 65), under it 124, AP 18->16
+in use, step into a wall (move fails): cell (16, 64) now 203 (ELANE FREUYH); unit at (16, 64), under it 0, AP 18->18
+standing on 121 (FLOWER) and stepping right: old cell now 0 (floor)
+standing on 122 (FLOWER) and stepping right: old cell now 0 (floor)
+standing on 123 (FLOWER) and stepping right: old cell now 0 (floor)
+standing on 124 (GRASS) and stepping right: old cell now 0 (floor)
+standing on 0 (floor) and stepping right: old cell now 0 (floor)
+standing on 115 (BUSH) and stepping right: old cell now 115 (BUSH)
+standing on grass with a PISTOL CLIP lying there and stepping right: cell now 169 (PISTOL CLIP); object table says the terrain under the clip is [124]

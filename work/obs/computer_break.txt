@@ -1,0 +1,9 @@
+# Experiment computer_break: How easily does the ISAAC computer break? 300 real blows or snap shots at it (13,38) for each weapon from the next cell, (12,37): LIGHT SABRE, bare hands, LASER GUN, LASER PISTOL and PHOTON in the
+hands of Leon Trotsky (201, weapon skill 2, 20 action points), and the BLAST TORCH of combat droid 208. Its neighbours are left as they are. For each the random pool, the R register and the frame
+counter are set at random. Logged: how many destroyed it, the cost of one try, and the chance that a full turn of tries is enough.
+LIGHT SABRE: 247 of 300 broke it (82%), cost 4, tries a turn 5, chance in a full turn 100.0%
+bare hands: 0 of 300 broke it (0%), cost 4, tries a turn 5, chance in a full turn 0.0%
+LASER GUN: 74 of 300 broke it (25%), cost 10, tries a turn 2, chance in a full turn 43.2%
+LASER PISTOL: 33 of 300 broke it (11%), cost 5, tries a turn 4, chance in a full turn 37.3%
+PHOTON: 89 of 300 broke it (30%), cost 2, tries a turn 10, chance in a full turn 97.0%
+BLAST TORCH: 222 of 300 broke it (74%), cost 10, tries a turn 2, chance in a full turn 93.2%

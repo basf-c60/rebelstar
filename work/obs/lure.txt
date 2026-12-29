@@ -1,0 +1,207 @@
+# Experiment lure: Does the bait work? One of the Raiders' combat droids opens both doors of its western airlock with its BLAST TORCH and stands in the inner doorway, the first cell of the way in that lies in an AI
+zone; every other Raider stays where he landed, outside every zone. Level 8, eight games for each of the three airlocks, everything through the game's own keys. Logged: how many Operatives stand
+within 15 cells of the doorway and how many are left in the eastern half (column 42 on) after each turn, by AI group; then the droid steps back into the airlock (when it has less than 22
+constitution left, or after 9 turns), and for five more turns any Operative that still moves is counted.
+At the end: the game's own sight routine (27111), asked whether an Operative at (24,15), where the two that moved had stood, sees a droid that has stepped back to (30,8) in the left airlock.
+## bait droid 214 in the inner doorway of the top left, zone 6 airlock
+seed 0: stepped back; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 41; within 15 cells by group {1: 5, 4: 3} (all 8); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 31; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 17; within 15 cells by group {1: 8, 4: 5} (all 13); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 1: the droid died; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 3, 4: 3} (all 6); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 1: droid constitution 50; within 15 cells by group {1: 4, 4: 4} (all 8); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 2: droid constitution 26; within 15 cells by group {1: 7, 4: 4} (all 11); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 3: droid constitution 0; within 15 cells by group {1: 7, 4: 4} (all 11); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 2: stepped back; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 4, 4: 4} (all 8); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 35; within 15 cells by group {1: 4, 4: 4} (all 8); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 2: droid constitution 35; within 15 cells by group {1: 6, 4: 5} (all 11); in the east by group {2: 6, 4: 3, 5: 1} (all 10)
+  turn 3: droid constitution 34; within 15 cells by group {1: 8, 4: 5} (all 13); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 4: droid constitution 17; within 15 cells by group {1: 9, 4: 8} (all 17); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 3: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 43; within 15 cells by group {1: 5, 4: 3} (all 8); in the east by group {2: 6, 4: 7} (all 13)
+  turn 1: droid constitution 28; within 15 cells by group {1: 5, 4: 5} (all 10); in the east by group {2: 6, 4: 5} (all 11)
+  turn 2: droid constitution 17; within 15 cells by group {1: 5, 4: 5} (all 10); in the east by group {2: 6, 4: 4} (all 10)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 4: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 2}
+  turn 0: droid constitution 50; within 15 cells by group {1: 5, 4: 4} (all 9); in the east by group {2: 6, 4: 7, 5: 2} (all 15)
+  turn 1: droid constitution 48; within 15 cells by group {1: 5, 4: 3} (all 8); in the east by group {2: 6, 4: 7, 5: 2} (all 15)
+  turn 2: droid constitution 40; within 15 cells by group {1: 7, 4: 5} (all 12); in the east by group {2: 6, 4: 4, 5: 2} (all 12)
+  turn 3: droid constitution 26; within 15 cells by group {1: 8, 4: 6} (all 14); in the east by group {2: 6, 4: 3, 5: 2} (all 11)
+  turn 4: droid constitution 18; within 15 cells by group {1: 9, 3: 1, 4: 8} (all 18); in the east by group {2: 6, 4: 1, 5: 2} (all 9)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 5: stepped back; in the east at the start by group {2: 6, 3: 2, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 4, 4: 2} (all 6); in the east by group {2: 6, 4: 7} (all 13)
+  turn 1: droid constitution 50; within 15 cells by group {1: 3, 4: 2} (all 5); in the east by group {2: 6, 4: 6} (all 12)
+  turn 2: droid constitution 50; within 15 cells by group {1: 5, 4: 5} (all 10); in the east by group {2: 6, 4: 3} (all 9)
+  turn 3: droid constitution 2; within 15 cells by group {1: 8, 3: 1, 4: 5} (all 14); in the east by group {2: 6, 4: 3} (all 9)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 6: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 3, 4: 3} (all 6); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  turn 1: droid constitution 43; within 15 cells by group {1: 5, 4: 4} (all 9); in the east by group {2: 6, 4: 6} (all 12)
+  turn 2: droid constitution 38; within 15 cells by group {1: 6, 4: 4} (all 10); in the east by group {2: 6, 4: 5} (all 11)
+  turn 3: droid constitution 9; within 15 cells by group {1: 7, 4: 5} (all 12); in the east by group {2: 6, 4: 3} (all 9)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 7: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  after it stepped back, Operatives that moved in each of the next turns: []
+214 mean after turn 0: 7 games, within 15 cells 7.3, in the east 13.7, of group 2 6.0, of group 5 0.7
+214 mean after turn 1: 7 games, within 15 cells 7.9, in the east 12.9, of group 2 6.0, of group 5 0.7
+214 mean after turn 2: 7 games, within 15 cells 11.0, in the east 10.0, of group 2 6.0, of group 5 0.7
+214 mean after turn 3: 5 games, within 15 cells 12.8, in the east 9.2, of group 2 6.0, of group 5 0.8
+214 mean after turn 4: 2 games, within 15 cells 17.5, in the east 8.5, of group 2 6.0, of group 5 1.5
+214: outcomes {'stepped back': 7, 'the droid died': 1}; Operatives that moved after the droid had stepped back: 0 in 30 turns
+## bait droid 208 in the inner doorway of the left, zone 3 airlock
+seed 0: the droid died; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 8, 4: 4} (all 12); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 37; within 15 cells by group {1: 8, 3: 3, 4: 4} (all 15); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 0; within 15 cells by group {1: 8, 3: 3, 4: 4} (all 15); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 1: the droid died; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  turn 0: droid constitution 49; within 15 cells by group {1: 8, 4: 5} (all 13); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 39; within 15 cells by group {1: 8, 3: 1, 4: 5} (all 14); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 33; within 15 cells by group {1: 8, 3: 2, 4: 5} (all 15); in the east by group {2: 6, 4: 3, 5: 1} (all 10)
+  turn 3: droid constitution 2; within 15 cells by group {1: 9, 3: 3, 4: 6} (all 18); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[]]
+seed 2: the droid died; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 45; within 15 cells by group {1: 7, 3: 1, 4: 4} (all 12); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 0; within 15 cells by group {1: 7, 3: 1, 4: 4} (all 12); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 3: the droid died; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  turn 1: droid constitution 28; within 15 cells by group {1: 7, 3: 1, 4: 5} (all 13); in the east by group {2: 6, 4: 7} (all 13)
+  turn 2: droid constitution 0; within 15 cells by group {1: 7, 3: 1, 4: 5} (all 13); in the east by group {2: 6, 4: 7} (all 13)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 4: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 2}
+  turn 0: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 1: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 2: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 3: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 4: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 5: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 6: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 7: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  turn 8: droid constitution 50; within 15 cells by group {1: 4, 4: 3} (all 7); in the east by group {2: 6, 3: 1, 4: 7, 5: 2} (all 16)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 5: the droid died; in the east at the start by group {2: 6, 3: 2, 4: 7}
+  turn 0: droid constitution 43; within 15 cells by group {1: 7, 3: 1, 4: 3} (all 11); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  turn 1: droid constitution 0; within 15 cells by group {1: 7, 3: 1, 4: 3} (all 11); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 6: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 39; within 15 cells by group {1: 6, 3: 1, 4: 4} (all 11); in the east by group {2: 6, 4: 7} (all 13)
+  turn 1: droid constitution 9; within 15 cells by group {1: 8, 3: 1, 4: 5} (all 14); in the east by group {2: 6, 4: 6} (all 12)
+  after it stepped back, Operatives that moved in each of the next turns: [[237], [], [], [], []]
+seed 7: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 5, 4: 3} (all 8); in the east by group {2: 6, 3: 1, 4: 7, 5: 1} (all 15)
+  turn 1: droid constitution 45; within 15 cells by group {1: 8, 4: 2} (all 10); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 8; within 15 cells by group {1: 8, 3: 1, 4: 4} (all 13); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  after it stepped back, Operatives that moved in each of the next turns: [[246], [], [], [], []]
+208 mean after turn 0: 8 games, within 15 cells 10.1, in the east 14.2, of group 2 6.0, of group 5 0.8
+208 mean after turn 1: 8 games, within 15 cells 12.0, in the east 13.9, of group 2 6.0, of group 5 0.8
+208 mean after turn 2: 5 games, within 15 cells 12.6, in the east 13.2, of group 2 6.0, of group 5 1.0
+208 mean after turn 3: 2 games, within 15 cells 12.5, in the east 12.0, of group 2 6.0, of group 5 1.5
+208 mean after turn 4: 1 games, within 15 cells 7.0, in the east 16.0, of group 2 6.0, of group 5 2.0
+208 mean after turn 5: 1 games, within 15 cells 7.0, in the east 16.0, of group 2 6.0, of group 5 2.0
+208 mean after turn 6: 1 games, within 15 cells 7.0, in the east 16.0, of group 2 6.0, of group 5 2.0
+208 mean after turn 7: 1 games, within 15 cells 7.0, in the east 16.0, of group 2 6.0, of group 5 2.0
+208 mean after turn 8: 1 games, within 15 cells 7.0, in the east 16.0, of group 2 6.0, of group 5 2.0
+208: outcomes {'the droid died': 5, 'stepped back': 3}; Operatives that moved after the droid had stepped back: 2 in 16 turns
+## bait droid 209 in the inner doorway of the bottom left, zone 1 airlock
+seed 0: the droid died; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 3, 4: 1} (all 4); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 50; within 15 cells by group {1: 3, 3: 3, 4: 4} (all 10); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 50; within 15 cells by group {1: 3, 3: 3, 4: 5} (all 11); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 3: droid constitution 50; within 15 cells by group {1: 3, 3: 3, 4: 5} (all 11); in the east by group {2: 6, 4: 4, 5: 1} (all 11)
+  turn 4: droid constitution 34; within 15 cells by group {1: 3, 3: 3, 4: 5} (all 11); in the east by group {2: 6, 4: 3, 5: 1} (all 10)
+  turn 5: droid constitution 22; within 15 cells by group {1: 3, 3: 3, 4: 7} (all 13); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 6: droid constitution 3; within 15 cells by group {1: 3, 3: 3, 4: 9} (all 15); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[]]
+seed 1: the droid died; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 3, 4: 2} (all 5); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 50; within 15 cells by group {1: 3, 3: 1, 4: 4} (all 8); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 2: droid constitution 50; within 15 cells by group {1: 3, 3: 2, 4: 6} (all 11); in the east by group {2: 6, 4: 4, 5: 1} (all 11)
+  turn 3: droid constitution 50; within 15 cells by group {1: 3, 3: 3, 4: 6} (all 12); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 4: droid constitution 48; within 15 cells by group {1: 3, 3: 3, 4: 6} (all 12); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 5: droid constitution 43; within 15 cells by group {1: 3, 3: 3, 4: 7} (all 13); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 6: droid constitution 27; within 15 cells by group {1: 3, 3: 3, 4: 10} (all 16); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 7: droid constitution 18; within 15 cells by group {1: 3, 3: 3, 4: 10} (all 16); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[], []]
+seed 2: the droid died; in the east at the start by group {2: 6, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 2, 3: 2, 4: 2} (all 6); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 1: droid constitution 50; within 15 cells by group {1: 2, 3: 3, 4: 3} (all 8); in the east by group {2: 6, 4: 7, 5: 1} (all 14)
+  turn 2: droid constitution 50; within 15 cells by group {1: 2, 3: 3, 4: 5} (all 10); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 3: droid constitution 41; within 15 cells by group {1: 2, 3: 3, 4: 5} (all 10); in the east by group {2: 6, 4: 4, 5: 1} (all 11)
+  turn 4: droid constitution 28; within 15 cells by group {1: 2, 3: 3, 4: 5} (all 10); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 5: droid constitution 22; within 15 cells by group {1: 2, 3: 3, 4: 7} (all 12); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 6: droid constitution 0; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: []
+seed 3: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 2, 3: 1, 4: 2} (all 5); in the east by group {2: 6, 4: 7} (all 13)
+  turn 1: droid constitution 50; within 15 cells by group {1: 2, 3: 2, 4: 3} (all 7); in the east by group {2: 6, 4: 6} (all 12)
+  turn 2: droid constitution 48; within 15 cells by group {1: 2, 3: 2, 4: 4} (all 8); in the east by group {2: 6, 4: 5} (all 11)
+  turn 3: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 6} (all 11); in the east by group {2: 6, 4: 3} (all 9)
+  turn 4: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 6} (all 11); in the east by group {2: 6, 4: 3} (all 9)
+  turn 5: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 8} (all 13); in the east by group {2: 6, 4: 2} (all 8)
+  turn 6: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 8} (all 13); in the east by group {2: 6, 4: 2} (all 8)
+  turn 7: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 8} (all 13); in the east by group {2: 6, 4: 2} (all 8)
+  turn 8: droid constitution 44; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 2} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 4: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 2}
+  turn 0: droid constitution 50; within 15 cells by group {1: 2, 3: 1, 4: 1} (all 4); in the east by group {2: 6, 4: 7, 5: 2} (all 15)
+  turn 1: droid constitution 50; within 15 cells by group {1: 2, 3: 2, 4: 3} (all 7); in the east by group {2: 6, 4: 7, 5: 2} (all 15)
+  turn 2: droid constitution 50; within 15 cells by group {1: 2, 3: 3, 4: 5} (all 10); in the east by group {2: 6, 4: 4, 5: 2} (all 12)
+  turn 3: droid constitution 50; within 15 cells by group {1: 2, 3: 3, 4: 5} (all 10); in the east by group {2: 6, 4: 3, 5: 2} (all 11)
+  turn 4: droid constitution 42; within 15 cells by group {1: 2, 3: 3, 4: 6} (all 11); in the east by group {2: 6, 4: 2, 5: 2} (all 10)
+  turn 5: droid constitution 42; within 15 cells by group {1: 2, 3: 3, 4: 8} (all 13); in the east by group {2: 6, 4: 1, 5: 2} (all 9)
+  turn 6: droid constitution 42; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1, 5: 2} (all 9)
+  turn 7: droid constitution 42; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1, 5: 2} (all 9)
+  turn 8: droid constitution 42; within 15 cells by group {1: 2, 3: 3, 4: 10} (all 15); in the east by group {2: 6, 4: 1, 5: 2} (all 9)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 5: stepped back; in the east at the start by group {2: 6, 3: 2, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 2, 3: 1, 4: 2} (all 5); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  turn 1: droid constitution 50; within 15 cells by group {1: 2, 3: 1, 4: 3} (all 6); in the east by group {2: 6, 4: 6} (all 12)
+  turn 2: droid constitution 47; within 15 cells by group {1: 2, 3: 1, 4: 4} (all 7); in the east by group {2: 6, 4: 5} (all 11)
+  turn 3: droid constitution 47; within 15 cells by group {1: 2, 3: 2, 4: 5} (all 9); in the east by group {2: 6, 4: 4} (all 10)
+  turn 4: droid constitution 47; within 15 cells by group {1: 2, 3: 2, 4: 7} (all 11); in the east by group {2: 6, 4: 1} (all 7)
+  turn 5: droid constitution 47; within 15 cells by group {1: 2, 3: 3, 4: 7} (all 12); in the east by group {2: 6, 4: 1} (all 7)
+  turn 6: droid constitution 47; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1} (all 7)
+  turn 7: droid constitution 47; within 15 cells by group {1: 2, 3: 3, 4: 10} (all 15); in the east by group {2: 6, 4: 1} (all 7)
+  turn 8: droid constitution 47; within 15 cells by group {1: 2, 3: 3, 4: 10} (all 15); in the east by group {2: 6, 4: 1} (all 7)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 6: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7}
+  turn 0: droid constitution 50; within 15 cells by group {1: 2, 4: 1} (all 3); in the east by group {2: 6, 3: 1, 4: 7} (all 14)
+  turn 1: droid constitution 50; within 15 cells by group {1: 2, 3: 1, 4: 1} (all 4); in the east by group {2: 6, 4: 6} (all 12)
+  turn 2: droid constitution 48; within 15 cells by group {1: 2, 3: 1, 4: 4} (all 7); in the east by group {2: 6, 4: 6} (all 12)
+  turn 3: droid constitution 35; within 15 cells by group {1: 2, 3: 2, 4: 6} (all 10); in the east by group {2: 6, 4: 3} (all 9)
+  turn 4: droid constitution 35; within 15 cells by group {1: 2, 3: 3, 4: 6} (all 11); in the east by group {2: 6, 4: 3} (all 9)
+  turn 5: droid constitution 35; within 15 cells by group {1: 2, 3: 3, 4: 8} (all 13); in the east by group {2: 6, 4: 3} (all 9)
+  turn 6: droid constitution 35; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 2} (all 8)
+  turn 7: droid constitution 35; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1} (all 7)
+  turn 8: droid constitution 35; within 15 cells by group {1: 2, 3: 3, 4: 9} (all 14); in the east by group {2: 6, 4: 1} (all 7)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+seed 7: stepped back; in the east at the start by group {2: 6, 3: 1, 4: 7, 5: 1}
+  turn 0: droid constitution 50; within 15 cells by group {1: 3, 4: 2} (all 5); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 1: droid constitution 50; within 15 cells by group {1: 3, 3: 2, 4: 4} (all 9); in the east by group {2: 6, 4: 6, 5: 1} (all 13)
+  turn 2: droid constitution 50; within 15 cells by group {1: 3, 3: 3, 4: 6} (all 12); in the east by group {2: 6, 4: 5, 5: 1} (all 12)
+  turn 3: droid constitution 44; within 15 cells by group {1: 3, 3: 3, 4: 6} (all 12); in the east by group {2: 6, 4: 3, 5: 1} (all 10)
+  turn 4: droid constitution 44; within 15 cells by group {1: 3, 3: 3, 4: 6} (all 12); in the east by group {2: 6, 4: 3, 5: 1} (all 10)
+  turn 5: droid constitution 42; within 15 cells by group {1: 3, 3: 3, 4: 7} (all 13); in the east by group {2: 6, 4: 2, 5: 1} (all 9)
+  turn 6: droid constitution 42; within 15 cells by group {1: 3, 3: 3, 4: 8} (all 14); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 7: droid constitution 42; within 15 cells by group {1: 3, 3: 3, 4: 9} (all 15); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  turn 8: droid constitution 42; within 15 cells by group {1: 3, 3: 3, 4: 10} (all 16); in the east by group {2: 6, 4: 1, 5: 1} (all 8)
+  after it stepped back, Operatives that moved in each of the next turns: [[], [], [], [], []]
+209 mean after turn 0: 8 games, within 15 cells 4.6, in the east 13.9, of group 2 6.0, of group 5 0.8
+209 mean after turn 1: 8 games, within 15 cells 7.4, in the east 13.1, of group 2 6.0, of group 5 0.8
+209 mean after turn 2: 8 games, within 15 cells 9.5, in the east 11.9, of group 2 6.0, of group 5 0.8
+209 mean after turn 3: 8 games, within 15 cells 10.6, in the east 10.0, of group 2 6.0, of group 5 0.8
+209 mean after turn 4: 8 games, within 15 cells 11.1, in the east 9.0, of group 2 6.0, of group 5 0.8
+209 mean after turn 5: 8 games, within 15 cells 12.8, in the east 8.4, of group 2 6.0, of group 5 0.8
+209 mean after turn 6: 8 games, within 15 cells 14.2, in the east 8.0, of group 2 6.0, of group 5 0.8
+209 mean after turn 7: 6 games, within 15 cells 14.5, in the east 7.8, of group 2 6.0, of group 5 0.7
+209 mean after turn 8: 5 games, within 15 cells 14.8, in the east 7.8, of group 2 6.0, of group 5 0.6
+209: outcomes {'the droid died': 3, 'stepped back': 5}; Operatives that moved after the droid had stepped back: 0 in 28 turns
+sight: an Operative at (24, 15) sees the droid at (30, 8) through the open doorway (28, 10): True
+sight: an Operative at (25, 15) sees the droid at (30, 8) through the open doorway (28, 10): False

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 27111</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27024.html">27024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27111">Map</a></td>
+<td class="next">
+Next: <a href="27309.html">27309</a>
+</td>
+</tr>
+</table>
+<div class="description">27111: Find the enemies the unit can see</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">25811</a> and <a href="27475.html">27475</a>. For every Raider on the map, the routine traces a line from the AI unit to the Raider, one cell at a time (<a href="32169.html">32169</a> and <a href="32434.html">32434</a>). The Raider is seen if the line reaches it without passing through another unit or a cell whose terrain blocks the view (a terrain whose line-of-sight flag, byte 6 of its record, is 0). Objects do not block the view.
+</div>
+<div class="paragraph">
+The positions of the Raiders that can be seen go into the list at <a href="27024.html#27030">27030</a>, and their number goes into <a href="31303.html">31303</a> (ready for picking one at random).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27111"></span>27111</td>
+<td class="instruction">LD HL,50000</td>
+<td class="comment-1" rowspan="1">Start at the top left of the map</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27114"></span>27114</td>
+<td class="instruction">LD (27026),HL</td>
+<td class="comment-1" rowspan="1">Set the scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27117"></span>27117</td>
+<td class="instruction">LD HL,27030</td>
+<td class="comment-1" rowspan="1">Point at the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27120"></span>27120</td>
+<td class="instruction">LD (27028),HL</td>
+<td class="comment-1" rowspan="1">Set the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27123"></span>27123</td>
+<td class="instruction">LD (HL),255</td>
+<td class="comment-1" rowspan="4">Clear the list (fill it with 255)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27125"></span>27125</td>
+<td class="instruction">LD DE,27031</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27128"></span>27128</td>
+<td class="instruction">LD BC,49</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27131"></span>27131</td>
+<td class="instruction">LDIR</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27133"></span>27133</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">HL=AI unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27136"></span>27136</td>
+<td class="instruction">LD (26811),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27139"></span>27139</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27141"></span>27141</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">No enemies seen yet</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27144"></span>27144</td>
+<td class="instruction">LD HL,(27026)</td>
+<td class="comment-1" rowspan="1">HL=scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27147"></span>27147</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27148"></span>27148</td>
+<td class="instruction">LD (27110),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27151"></span>27151</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27153"></span>27153</td>
+<td class="instruction">JR C,<a href="27111.html#27279">27279</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27155"></span>27155</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27158"></span>27158</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=unit's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27161"></span>27161</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it a Raider?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27162"></span>27162</td>
+<td class="instruction">JR NZ,<a href="27111.html#27279">27279</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27164"></span>27164</td>
+<td class="instruction">LD HL,(27026)</td>
+<td class="comment-1" rowspan="1">HL=scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27167"></span>27167</td>
+<td class="instruction">CALL <a href="36028.html">36028</a></td>
+<td class="comment-1" rowspan="1">Get the Raider's row and column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27170"></span>27170</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="5">Clear the line variables</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27173"></span>27173</td>
+<td class="instruction">LD (32112),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27176"></span>27176</td>
+<td class="instruction">LD (32114),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27179"></span>27179</td>
+<td class="instruction">LD (32116),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27182"></span>27182</td>
+<td class="instruction">LD (32118),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27185"></span>27185</td>
+<td class="instruction">LD A,(26811)</td>
+<td class="comment-1" rowspan="1">A=AI unit's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27188"></span>27188</td>
+<td class="instruction">LD (32114),A</td>
+<td class="comment-1" rowspan="1">Line starts at the AI unit's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27191"></span>27191</td>
+<td class="instruction">LD (32122),A</td>
+<td class="comment-1" rowspan="1">Also the current row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27194"></span>27194</td>
+<td class="instruction">LD A,(26812)</td>
+<td class="comment-1" rowspan="1">A=AI unit's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27197"></span>27197</td>
+<td class="instruction">LD (32112),A</td>
+<td class="comment-1" rowspan="1">Line starts at the AI unit's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27200"></span>27200</td>
+<td class="instruction">LD (32120),A</td>
+<td class="comment-1" rowspan="1">Also the current column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27203"></span>27203</td>
+<td class="instruction">LD A,(35804)</td>
+<td class="comment-1" rowspan="1">A=Raider's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27206"></span>27206</td>
+<td class="instruction">LD (32118),A</td>
+<td class="comment-1" rowspan="1">Line ends at the Raider's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27209"></span>27209</td>
+<td class="instruction">LD A,(35805)</td>
+<td class="comment-1" rowspan="1">A=Raider's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27212"></span>27212</td>
+<td class="instruction">LD (32116),A</td>
+<td class="comment-1" rowspan="1">Line ends at the Raider's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27215"></span>27215</td>
+<td class="instruction">CALL <a href="32169.html">32169</a></td>
+<td class="comment-1" rowspan="1">Set up the line</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27218"></span>27218</td>
+<td class="instruction">CALL <a href="32434.html">32434</a></td>
+<td class="comment-1" rowspan="1">Take one step along the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27221"></span>27221</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=row of the current point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27224"></span>27224</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27225"></span>27225</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=column of the current point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27228"></span>27228</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27229"></span>27229</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=map address of the point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27232"></span>27232</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27233"></span>27233</td>
+<td class="instruction">LD A,(27110)</td>
+<td class="comment-1" rowspan="1">A=code of the Raider</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27236"></span>27236</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Has the line reached the Raider?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27237"></span>27237</td>
+<td class="instruction">JR Z,<a href="27111.html#27259">27259</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27239"></span>27239</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27240"></span>27240</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit (in the way)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27242"></span>27242</td>
+<td class="instruction">JR NC,<a href="27111.html#27279">27279</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27244"></span>27244</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27246"></span>27246</td>
+<td class="instruction">JR NC,<a href="27111.html#27218">27218</a></td>
+<td class="comment-1" rowspan="1">Jump back to take another step if so (objects do not block the view)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27248"></span>27248</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at the terrain's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27251"></span>27251</td>
+<td class="instruction">LD A,(IY+6)</td>
+<td class="comment-1" rowspan="1">A=terrain's line-of-sight flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27254"></span>27254</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Can the unit see through it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27255"></span>27255</td>
+<td class="instruction">JR NZ,<a href="27111.html#27218">27218</a></td>
+<td class="comment-1" rowspan="1">Jump back to take another step if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27257"></span>27257</td>
+<td class="instruction">JR <a href="27111.html#27279">27279</a></td>
+<td class="comment-1" rowspan="1">Jump forward (the view is blocked)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27259"></span>27259</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=row of the Raider</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27262"></span>27262</td>
+<td class="instruction">LD HL,(27028)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27265"></span>27265</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27266"></span>27266</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27267"></span>27267</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=column of the Raider</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27270"></span>27270</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27271"></span>27271</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27272"></span>27272</td>
+<td class="instruction">LD (27028),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27275"></span>27275</td>
+<td class="instruction">LD HL,31303</td>
+<td class="comment-1" rowspan="2">Count the enemy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27278"></span>27278</td>
+<td class="instruction">INC (HL)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="27279"></span>27279</td>
+<td class="instruction">LD HL,(27026)</td>
+<td class="comment-1" rowspan="1">HL=scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27282"></span>27282</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27283"></span>27283</td>
+<td class="instruction">LD (27026),HL</td>
+<td class="comment-1" rowspan="1">Store the scan pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27286"></span>27286</td>
+<td class="instruction">LD DE,54000</td>
+<td class="comment-1" rowspan="5">Has the scan reached the end of the map (54000)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27289"></span>27289</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27290"></span>27290</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27292"></span>27292</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27293"></span>27293</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27294"></span>27294</td>
+<td class="instruction">JP NZ,<a href="27111.html#27144">27144</a></td>
+<td class="comment-1" rowspan="4">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27297"></span>27297</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27298"></span>27298</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27299"></span>27299</td>
+<td class="instruction">JP NZ,<a href="27111.html#27144">27144</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="27302"></span>27302</td>
+<td class="instruction">LD HL,(26811)</td>
+<td class="comment-1" rowspan="1">HL=saved position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27305"></span>27305</td>
+<td class="instruction">LD (35804),HL</td>
+<td class="comment-1" rowspan="1">Restore the AI unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="27308"></span>27308</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="27024.html">27024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#27111">Map</a></td>
+<td class="next">
+Next: <a href="27309.html">27309</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

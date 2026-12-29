@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 32112</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32053.html">32053</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32112">Map</a></td>
+<td class="next">
+Next: <a href="32146.html">32146</a>
+</td>
+</tr>
+</table>
+<div class="description">32112: Line variables</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27111.html">27111</a>, <a href="32146.html">32146</a>, <a href="32169.html">32169</a>, <a href="32341.html">32341</a>, <a href="32434.html">32434</a>, <a href="32498.html">32498</a>, <a href="39348.html">39348</a> and <a href="41132.html">41132</a>. A line is traced with Bresenham's method. The positions are map pixels when a shot is fired (16 to a cell) and map cells when the AI looks for enemies.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32112"></span>32112</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Column where the line starts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32114"></span>32114</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Row where the line starts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32116"></span>32116</td>
+<td class="instruction">DEFW 1</td>
+<td class="comment-1" rowspan="1">Column where the line ends</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32118"></span>32118</td>
+<td class="instruction">DEFW 160</td>
+<td class="comment-1" rowspan="1">Row where the line ends</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32120"></span>32120</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Current column (for a shot, a pixel column in the map window)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32121"></span>32121</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32122"></span>32122</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Current row (for a shot, a pixel row in the map window)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32123"></span>32123</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Unused</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32124"></span>32124</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32126"></span>32126</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32128"></span>32128</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Row step for a diagonal step (1 or -1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32130"></span>32130</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Column step for a diagonal step (1 or -1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32132"></span>32132</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Row step for a straight step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32134"></span>32134</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Column step for a straight step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32136"></span>32136</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Error term</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32138"></span>32138</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Length along the long axis</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32140"></span>32140</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Length along the short axis</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32142"></span>32142</td>
+<td class="instruction">DEFW 65535</td>
+<td class="comment-1" rowspan="1">Range: the distance at which the line stops</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32144"></span>32144</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Distance travelled: 2 for each straight step, 3 for each diagonal step</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32053.html">32053</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32112">Map</a></td>
+<td class="next">
+Next: <a href="32146.html">32146</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

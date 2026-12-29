@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 39196</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39100.html">39100</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39196">Map</a></td>
+<td class="next">
+Next: <a href="39330.html">39330</a>
+</td>
+</tr>
+</table>
+<div class="description">39196: Fire mode</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="38483.html">38483</a> when F is pressed. The unit's object in use must be a weapon that can fire (bits 0 and 1 of its use flags). The player moves the box cursor with the direction keys and presses:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Action</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">1</td>
+<td class="" colspan="1" rowspan="1">Aimed shot (<a href="39330.html">39330</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">2</td>
+<td class="" colspan="1" rowspan="1">Snap shot (<a href="39348.html">39348</a>): half the chance to hit</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">U</td>
+<td class="" colspan="1" rowspan="1">Opportunity fire (<a href="39196.html#39320">39320</a>): fire at any enemy that moves along the line to the cursor</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">I</td>
+<td class="" colspan="1" rowspan="1">Show the details of the unit under the cursor (<a href="42050.html">42050</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">K</td>
+<td class="" colspan="1" rowspan="1">Leave fire mode</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39196"></span>39196</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39200"></span>39200</td>
+<td class="instruction">LD A,(IX+16)</td>
+<td class="comment-1" rowspan="1">A=unit's weapon skill</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39203"></span>39203</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it 255 (cannot fire)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39205"></span>39205</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39206"></span>39206</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39209"></span>39209</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39210"></span>39210</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39211"></span>39211</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39214"></span>39214</td>
+<td class="instruction">LD (33032),IX</td>
+<td class="comment-1" rowspan="1">Store the address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39218"></span>39218</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is it a weapon (bit 0)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39222"></span>39222</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39223"></span>39223</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Can it fire (bit 1)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39227"></span>39227</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39228"></span>39228</td>
+<td class="instruction">CALL <a href="39100.html">39100</a></td>
+<td class="comment-1" rowspan="1">Enter fire mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39231"></span>39231</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39234"></span>39234</td>
+<td class="instruction">CALL <a href="33087.html">33087</a></td>
+<td class="comment-1" rowspan="1">Show the fire panel</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39237"></span>39237</td>
+<td class="instruction">CALL <a href="34024.html">34024</a></td>
+<td class="comment-1" rowspan="1">Read the keyboard once and handle the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39240"></span>39240</td>
+<td class="instruction">CALL 654</td>
+<td class="comment-1" rowspan="1">Scan the keyboard (ROM KEY-SCAN)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39243"></span>39243</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39244"></span>39244</td>
+<td class="instruction">CP 28</td>
+<td class="comment-1" rowspan="1">Is it '2' (key 28)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39246"></span>39246</td>
+<td class="instruction">JR Z,<a href="39196.html#39272">39272</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39248"></span>39248</td>
+<td class="instruction">CP 36</td>
+<td class="comment-1" rowspan="1">Is it '1' (key 36)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39250"></span>39250</td>
+<td class="instruction">JR Z,<a href="39196.html#39267">39267</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39252"></span>39252</td>
+<td class="instruction">CP 10</td>
+<td class="comment-1" rowspan="1">Is it 'U' (key 10)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39254"></span>39254</td>
+<td class="instruction">JR Z,<a href="39196.html#39320">39320</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39256"></span>39256</td>
+<td class="instruction">CP 18</td>
+<td class="comment-1" rowspan="1">Is it 'I' (key 18)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39258"></span>39258</td>
+<td class="instruction">CALL Z,<a href="42050.html">42050</a></td>
+<td class="comment-1" rowspan="1">Show the details of the unit under the cursor if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39261"></span>39261</td>
+<td class="instruction">CP 17</td>
+<td class="comment-1" rowspan="1">Is it 'K' (key 17)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39263"></span>39263</td>
+<td class="instruction">JR Z,<a href="39196.html#39277">39277</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39265"></span>39265</td>
+<td class="instruction">JR <a href="39196.html#39237">39237</a></td>
+<td class="comment-1" rowspan="1">Jump back for the next key</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39267"></span>39267</td>
+<td class="instruction">CALL <a href="39330.html">39330</a></td>
+<td class="comment-1" rowspan="1">Fire an aimed shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39270"></span>39270</td>
+<td class="instruction">JR <a href="39196.html#39234">39234</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39272"></span>39272</td>
+<td class="instruction">CALL <a href="39348.html">39348</a></td>
+<td class="comment-1" rowspan="1">Fire a snap shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39275"></span>39275</td>
+<td class="instruction">JR <a href="39196.html#39234">39234</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39277"></span>39277</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39279"></span>39279</td>
+<td class="instruction">LD (33023),A</td>
+<td class="comment-1" rowspan="1">Leave fire mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39282"></span>39282</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="4">Restore the normal cursor limits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39284"></span>39284</td>
+<td class="instruction">LD (34366),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39287"></span>39287</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39289"></span>39289</td>
+<td class="instruction">LD (34367),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39292"></span>39292</td>
+<td class="instruction">LD HL,(33026)</td>
+<td class="comment-1" rowspan="1">HL=saved window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39295"></span>39295</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39298"></span>39298</td>
+<td class="instruction">LD HL,(33030)</td>
+<td class="comment-1" rowspan="1">HL=saved cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39301"></span>39301</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39304"></span>39304</td>
+<td class="instruction">LD HL,54000</td>
+<td class="comment-1" rowspan="1">Use the normal tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39307"></span>39307</td>
+<td class="instruction">LD (30618),HL</td>
+<td class="comment-1" rowspan="1">Set the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39310"></span>39310</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39313"></span>39313</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39316"></span>39316</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39319"></span>39319</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39320"></span>39320</td>
+<td class="instruction">CALL <a href="33426.html">33426</a></td>
+<td class="comment-1" rowspan="1">Is the cursor on the firer?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39323"></span>39323</td>
+<td class="instruction">JR Z,<a href="39196.html#39237">39237</a></td>
+<td class="comment-1" rowspan="1">Jump back if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39325"></span>39325</td>
+<td class="instruction">CALL <a href="41132.html">41132</a></td>
+<td class="comment-1" rowspan="1">Set opportunity fire along the line to the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39328"></span>39328</td>
+<td class="instruction">JR <a href="39196.html#39277">39277</a></td>
+<td class="comment-1" rowspan="1">Leave fire mode</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39100.html">39100</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39196">Map</a></td>
+<td class="next">
+Next: <a href="39330.html">39330</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

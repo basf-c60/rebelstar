@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33852</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33828.html">33828</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33852">Map</a></td>
+<td class="next">
+Next: <a href="33914.html">33914</a>
+</td>
+</tr>
+</table>
+<div class="description">33852: Draw the map window</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Draws the 11x11 cells of the map whose top left corner is at the window origin (<a href="33464.html">33464</a>), a row at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33852"></span>33852</td>
+<td class="instruction">LD DE,(33464)</td>
+<td class="comment-1" rowspan="1">DE=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33856"></span>33856</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33859"></span>33859</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33862"></span>33862</td>
+<td class="instruction">LD B,11</td>
+<td class="comment-1" rowspan="1">B=11 (rows)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33864"></span>33864</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">[OUTL] Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33865"></span>33865</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="2">A=tile row (0-10)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33867"></span>33867</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33868"></span>33868</td>
+<td class="instruction">LD (33466),A</td>
+<td class="comment-1" rowspan="1">Set the tile row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33871"></span>33871</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33873"></span>33873</td>
+<td class="instruction">LD (33467),A</td>
+<td class="comment-1" rowspan="1">Start at tile column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33876"></span>33876</td>
+<td class="instruction">LD B,11</td>
+<td class="comment-1" rowspan="1">B=11 (columns)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33878"></span>33878</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">[INL] Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33879"></span>33879</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33882"></span>33882</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33883"></span>33883</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33884"></span>33884</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the map pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33887"></span>33887</td>
+<td class="instruction">CALL <a href="30620.html">30620</a></td>
+<td class="comment-1" rowspan="1">Draw the tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33890"></span>33890</td>
+<td class="instruction">LD HL,(33466)</td>
+<td class="comment-1" rowspan="1">HL=tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33893"></span>33893</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Move one column right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33894"></span>33894</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33897"></span>33897</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33898"></span>33898</td>
+<td class="instruction">DJNZ <a href="33852.html#33878">33878</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 11 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33900"></span>33900</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33903"></span>33903</td>
+<td class="instruction">LD DE,69</td>
+<td class="comment-1" rowspan="1">Move to the start of the next row (80-11=69 cells on)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33906"></span>33906</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the start of the next row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33907"></span>33907</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the map pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33910"></span>33910</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33911"></span>33911</td>
+<td class="instruction">DJNZ <a href="33852.html#33864">33864</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 11 rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33913"></span>33913</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33828.html">33828</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33852">Map</a></td>
+<td class="next">
+Next: <a href="33914.html">33914</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

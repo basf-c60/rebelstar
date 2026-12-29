@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 42843</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42840.html">42840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42843">Map</a></td>
+<td class="next">
+Next: <a href="42923.html">42923</a>
+</td>
+</tr>
+</table>
+<div class="description">42843: Make a tick of the shot sound</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32341.html">32341</a> and <a href="32509.html">32509</a>. Each tick plays cycles of the shot's whine, each one slightly lower than the last, until their delays add up to 130. The pitch carries on from one tick to the next, so the whine falls as the shot travels; once the delay reaches 131 it stays there, and each tick then ends with a short pause.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42843"></span>42843</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">HL=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42846"></span>42846</td>
+<td class="instruction">LD (42841),HL</td>
+<td class="comment-1" rowspan="1">Reset the timer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42849"></span>42849</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="1">A=16 (speaker bit on)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42851"></span>42851</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send it to the speaker</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42853"></span>42853</td>
+<td class="instruction">LD A,(42840)</td>
+<td class="comment-1" rowspan="1">A=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42856"></span>42856</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=delay</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42857"></span>42857</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Wait</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42858"></span>42858</td>
+<td class="instruction">DJNZ <a href="42843.html#42857">42857</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42860"></span>42860</td>
+<td class="instruction">LD A,(42840)</td>
+<td class="comment-1" rowspan="1">A=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42863"></span>42863</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42865"></span>42865</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42866"></span>42866</td>
+<td class="instruction">LD HL,(42841)</td>
+<td class="comment-1" rowspan="1">HL=timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42869"></span>42869</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42870"></span>42870</td>
+<td class="instruction">LD (42841),HL</td>
+<td class="comment-1" rowspan="1">Store the timer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42873"></span>42873</td>
+<td class="instruction">LD DE,130</td>
+<td class="comment-1" rowspan="1">DE=130</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42876"></span>42876</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42877"></span>42877</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Has the timer reached 130?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42879"></span>42879</td>
+<td class="instruction">JR NC,<a href="42843.html#42908">42908</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42881"></span>42881</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0 (speaker bit off)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42883"></span>42883</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send it to the speaker</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42885"></span>42885</td>
+<td class="instruction">LD A,(42840)</td>
+<td class="comment-1" rowspan="1">A=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42888"></span>42888</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=delay</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42889"></span>42889</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Wait</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42890"></span>42890</td>
+<td class="instruction">DJNZ <a href="42843.html#42889">42889</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42892"></span>42892</td>
+<td class="instruction">LD HL,42840</td>
+<td class="comment-1" rowspan="1">HL=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42895"></span>42895</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Lower the pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42896"></span>42896</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=new pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42897"></span>42897</td>
+<td class="instruction">CP 132</td>
+<td class="comment-1" rowspan="1">Has it reached 132?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42899"></span>42899</td>
+<td class="instruction">JR NZ,<a href="42843.html#42849">42849</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42901"></span>42901</td>
+<td class="instruction">LD A,131</td>
+<td class="comment-1" rowspan="1">A=131</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42903"></span>42903</td>
+<td class="instruction">LD (42840),A</td>
+<td class="comment-1" rowspan="1">Keep it at 131</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42906"></span>42906</td>
+<td class="instruction">JR <a href="42843.html#42849">42849</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42908"></span>42908</td>
+<td class="instruction">LD A,(42840)</td>
+<td class="comment-1" rowspan="1">A=pitch</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42911"></span>42911</td>
+<td class="instruction">CP 131</td>
+<td class="comment-1" rowspan="1">Is it 131?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42913"></span>42913</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42914"></span>42914</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42916"></span>42916</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="4">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42917"></span>42917</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42918"></span>42918</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42919"></span>42919</td>
+<td class="instruction">NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42920"></span>42920</td>
+<td class="instruction">DJNZ <a href="42843.html#42916">42916</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42922"></span>42922</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42840.html">42840</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42843">Map</a></td>
+<td class="next">
+Next: <a href="42923.html">42923</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

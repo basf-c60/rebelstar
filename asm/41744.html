@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 41744</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41741.html">41741</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41744">Map</a></td>
+<td class="next">
+Next: <a href="42000.html">42000</a>
+</td>
+</tr>
+</table>
+<div class="description">41744: Use a special object or move</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38483.html">38483</a> (when a direction key is pressed) and <a href="42000.html">42000</a> (which jumps back to the ending at <a href="41744.html#41983">41983</a>). Some objects do something when the unit holding them moves into a cell:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Object in use</th>
+<th colspan="1" rowspan="1">Effect</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">MEDI-PROBE (164)</td>
+<td class="" colspan="1" rowspan="1">Moving into a unit that is not a droid heals it (<a href="42000.html">42000</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">DROID PROBE (163)</td>
+<td class="" colspan="1" rowspan="1">Moving into a droid repairs it (<a href="42000.html">42000</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">DROID KEY (165)</td>
+<td class="" colspan="1" rowspan="1">Moving into a droid switches it off, or on again if it is off, for a fifth of the unit's maximum action points</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">LAWN MOWER (166)</td>
+<td class="" colspan="1" rowspan="1">Mows the flower or grass the unit is standing on (map codes 121 to 124), which becomes floor, and then the move goes ahead as usual. The mowing costs nothing</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">COFFEE TOKEN (161)</td>
+<td class="" colspan="1" rowspan="1">Moving into a coffee machine (map code 77) turns the token into a cup of COFFEE, for a third of the unit's maximum action points</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+In every other case the move goes ahead as usual (<a href="38583.html">38583</a>). A droid here means a unit with bit 0 of its flags set. See <a href="../pages/objects.html#special">the objects page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41744"></span>41744</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41748"></span>41748</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41751"></span>41751</td>
+<td class="instruction">CP 164</td>
+<td class="comment-1" rowspan="1">Is it the MEDI-PROBE?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41753"></span>41753</td>
+<td class="instruction">JR NZ,<a href="41744.html#41780">41780</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41755"></span>41755</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41758"></span>41758</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41759"></span>41759</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41761"></span>41761</td>
+<td class="instruction">JP C,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not (an ordinary move)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41764"></span>41764</td>
+<td class="instruction">LD (31388),A</td>
+<td class="comment-1" rowspan="1">Store the patient's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41767"></span>41767</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41770"></span>41770</td>
+<td class="instruction">BIT 0,(IX+39)</td>
+<td class="comment-1" rowspan="1">Is it a droid?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41774"></span>41774</td>
+<td class="instruction">JP NZ,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if so (an ordinary move, which means an attack if it is an enemy)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41777"></span>41777</td>
+<td class="instruction">JP <a href="42000.html">42000</a></td>
+<td class="comment-1" rowspan="1">Heal it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41780"></span>41780</td>
+<td class="instruction">CP 163</td>
+<td class="comment-1" rowspan="1">Is it the DROID PROBE?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41782"></span>41782</td>
+<td class="instruction">JR NZ,<a href="41744.html#41809">41809</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41784"></span>41784</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41787"></span>41787</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41788"></span>41788</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41790"></span>41790</td>
+<td class="instruction">JP C,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41793"></span>41793</td>
+<td class="instruction">LD (31388),A</td>
+<td class="comment-1" rowspan="1">Store the droid's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41796"></span>41796</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41799"></span>41799</td>
+<td class="instruction">BIT 0,(IX+39)</td>
+<td class="comment-1" rowspan="1">Is it a droid?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41803"></span>41803</td>
+<td class="instruction">JP Z,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41806"></span>41806</td>
+<td class="instruction">JP <a href="42000.html">42000</a></td>
+<td class="comment-1" rowspan="1">Repair it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41809"></span>41809</td>
+<td class="instruction">CP 165</td>
+<td class="comment-1" rowspan="1">Is it the DROID KEY?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41811"></span>41811</td>
+<td class="instruction">JR NZ,<a href="41744.html#41889">41889</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41813"></span>41813</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41816"></span>41816</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41817"></span>41817</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41819"></span>41819</td>
+<td class="instruction">JP C,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41822"></span>41822</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41825"></span>41825</td>
+<td class="instruction">LD (31389),IX</td>
+<td class="comment-1" rowspan="1">Store the address of its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41829"></span>41829</td>
+<td class="instruction">BIT 0,(IX+39)</td>
+<td class="comment-1" rowspan="1">Is it a droid?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41833"></span>41833</td>
+<td class="instruction">JP Z,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41836"></span>41836</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41840"></span>41840</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41843"></span>41843</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">B=5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41845"></span>41845</td>
+<td class="instruction">CALL <a href="36612.html">36612</a></td>
+<td class="comment-1" rowspan="1">C=a fifth of them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41848"></span>41848</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41849"></span>41849</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41852"></span>41852</td>
+<td class="instruction">JP Z,<a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41855"></span>41855</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41858"></span>41858</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Set the unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41861"></span>41861</td>
+<td class="instruction">LD IX,(31389)</td>
+<td class="comment-1" rowspan="1">IX=address of the droid's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41865"></span>41865</td>
+<td class="instruction">BIT 4,(IX+39)</td>
+<td class="comment-1" rowspan="1">Is the droid switched off (bit 4 of its flags)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41869"></span>41869</td>
+<td class="instruction">JR NZ,<a href="41744.html#41877">41877</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41871"></span>41871</td>
+<td class="instruction">SET 4,(IX+39)</td>
+<td class="comment-1" rowspan="1">Switch it off</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41875"></span>41875</td>
+<td class="instruction">JR <a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41877"></span>41877</td>
+<td class="instruction">RES 4,(IX+39)</td>
+<td class="comment-1" rowspan="1">Switch it on again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41881"></span>41881</td>
+<td class="instruction">LD HL,42637</td>
+<td class="comment-1" rowspan="1">Make the 'droid switched on' sound (<a href="42483.html#42637">42637</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41884"></span>41884</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41887"></span>41887</td>
+<td class="instruction">JR <a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41889"></span>41889</td>
+<td class="instruction">CP 166</td>
+<td class="comment-1" rowspan="1">Is it the LAWN MOWER?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41891"></span>41891</td>
+<td class="instruction">JR NZ,<a href="41744.html#41919">41919</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41893"></span>41893</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41896"></span>41896</td>
+<td class="instruction">CP 121</td>
+<td class="comment-1" rowspan="1">Is it below 121?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41898"></span>41898</td>
+<td class="instruction">JP C,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if so (an ordinary move)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41901"></span>41901</td>
+<td class="instruction">CP 125</td>
+<td class="comment-1" rowspan="1">Is it 125 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41903"></span>41903</td>
+<td class="instruction">JP NC,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if so (an ordinary move)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41906"></span>41906</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41908"></span>41908</td>
+<td class="instruction">LD (IX+20),A</td>
+<td class="comment-1" rowspan="1">Mow it: the unit now stands on floor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41911"></span>41911</td>
+<td class="instruction">LD HL,42647</td>
+<td class="comment-1" rowspan="1">Make the mowing sound (<a href="42483.html#42647">42647</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41914"></span>41914</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41917"></span>41917</td>
+<td class="instruction">JR <a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump forward to an ordinary move</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41919"></span>41919</td>
+<td class="instruction">CP 161</td>
+<td class="comment-1" rowspan="1">Is it the COFFEE TOKEN?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41921"></span>41921</td>
+<td class="instruction">JR NZ,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41923"></span>41923</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41926"></span>41926</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41927"></span>41927</td>
+<td class="instruction">CP 77</td>
+<td class="comment-1" rowspan="1">Is it a coffee machine (77)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41929"></span>41929</td>
+<td class="instruction">JR NZ,<a href="41744.html#41993">41993</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41931"></span>41931</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41934"></span>41934</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">B=3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41936"></span>41936</td>
+<td class="instruction">CALL <a href="36612.html">36612</a></td>
+<td class="comment-1" rowspan="1">C=a third of them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41939"></span>41939</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41940"></span>41940</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41943"></span>41943</td>
+<td class="instruction">JR Z,<a href="41744.html#41983">41983</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41945"></span>41945</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41948"></span>41948</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Set the unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41951"></span>41951</td>
+<td class="instruction">LD A,173</td>
+<td class="comment-1" rowspan="1">A=173 (COFFEE)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41953"></span>41953</td>
+<td class="instruction">LD (IX+19),A</td>
+<td class="comment-1" rowspan="1">It becomes the object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41956"></span>41956</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41959"></span>41959</td>
+<td class="instruction">LD DE,19</td>
+<td class="comment-1" rowspan="2">Point HL at byte 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41962"></span>41962</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41963"></span>41963</td>
+<td class="instruction">LD DE,2</td>
+<td class="comment-1" rowspan="1">DE=2</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41966"></span>41966</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41967"></span>41967</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41968"></span>41968</td>
+<td class="instruction">CP 161</td>
+<td class="comment-1" rowspan="1">Is it the COFFEE TOKEN?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41970"></span>41970</td>
+<td class="instruction">JR NZ,<a href="41744.html#41966">41966</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41972"></span>41972</td>
+<td class="instruction">LD (HL),173</td>
+<td class="comment-1" rowspan="1">Turn it into COFFEE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41974"></span>41974</td>
+<td class="instruction">CALL <a href="36939.html">36939</a></td>
+<td class="comment-1" rowspan="1">Change the unit's tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41977"></span>41977</td>
+<td class="instruction">LD HL,42671</td>
+<td class="comment-1" rowspan="1">Make the coffee machine sound (<a href="42483.html#42671">42671</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41980"></span>41980</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41983"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="42000.html">42000</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41983"></span>41983</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41986"></span>41986</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41990"></span>41990</td>
+<td class="instruction">JP <a href="38583.html#38709">38709</a></td>
+<td class="comment-1" rowspan="1">Finish (show the panel, put the cursor back)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="41993"></span>41993</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="41997"></span>41997</td>
+<td class="instruction">JP <a href="38583.html">38583</a></td>
+<td class="comment-1" rowspan="1">Open a door or move as usual</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41741.html">41741</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#41744">Map</a></td>
+<td class="next">
+Next: <a href="42000.html">42000</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

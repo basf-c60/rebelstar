@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Bugs</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Bugs">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Bugs</h1>
+<ul class="contents">
+<li><a href="#turn80">Destroying the computer on the last turn still loses</a></li>
+<li><a href="#droidkey">The DROID KEY does not stop the computer's droids</a></li>
+<li><a href="#noammo">An Operative with no ammunition hangs the game</a></li>
+<li><a href="#arrival">A unit with nowhere to land upsets the stack</a></li>
+<li><a href="#names">Two Operatives have the wrong name</a></li>
+<li><a href="#score">Destroying terrain scores the side number</a></li>
+<li><a href="#zone0">A slow look-up for zone 0</a></li>
+<li><a href="#noammomsg">The 'NO AMMO TO LOAD' message is cut short</a></li>
+<li><a href="#nozone">An Operative in no zone walks to an old waypoint</a></li>
+<li><a href="#closeness">The closeness table is wrong for the last four zones</a></li>
+<li><a href="#scorewrap">A crowd of Raiders can score less than one</a></li>
+<li><a href="#routes">Some route table waypoints lead nowhere</a></li>
+<li><a href="#probe">A DROID PROBE repairs enemy droids</a></li>
+<li><a href="#comeback">Raiders left out by the difficulty level can come back</a></li>
+<li><a href="#rounding">A divisor of 255 always rounds up</a></li>
+<li><a href="#deviation">A missed shot can hang the game</a></li>
+<li><a href="#twojunk">2 Players game only: a first move into the top-left corner hangs the game</a></li>
+</ul>
+<div><span id="turn80"></span></div>
+<div class="box box-1">
+<div class="box-title">Destroying the computer on the last turn still loses</div>
+<div class="paragraph">
+At the end of each side's turn, <a href="../asm/30002.html">30002</a> first checks whether the turn number has reached 80, and only then whether the ISAAC computer is still standing. So if the Raiders destroy the computer during their 80th turn, the game says RAIDERS LOSE.
+</div>
+<div class="paragraph">
+Tested (log bugs3.txt): with the turn number set to 80 and the computer's cell turned to floor, ending the Raiders' turn led to the 'RAIDERS LOSE' code at <a href="../asm/30002.html#30047">30047</a>; with the turn number at 79 the same led to 'RAIDERS WIN' (<a href="../asm/30002.html#30078">30078</a>).
+</div>
+</div>
+<div><span id="droidkey"></span></div>
+<div class="box box-2">
+<div class="box-title">The DROID KEY does not stop the computer's droids</div>
+<div class="paragraph">
+A DROID KEY switches a droid off by setting bit 4 of its flags (<a href="../asm/41744.html">41744</a>). Only <a href="../asm/30694.html">30694</a>, the routine that lets the player select a unit, looks at that bit. The routine that plays the Operatives (<a href="../asm/25621.html">25621</a>) never does, so a switched-off Operative carries on moving and firing as if nothing had happened. (The DROID KEY never appears in the game anyway; see <a href="trivia.html#neverused">the trivia page</a>.)
+</div>
+<div class="paragraph">
+Tested (logs special.txt, bugs2.txt and recheck1.txt): the key switched the Raiders' own combat droid off and on again. With the droid switched off, S on it left the panel showing the map cell and a move key did not move it; switched on, the same keys moved it one cell for 3 action points. A Sentry droid with bit 4 set spent 6 action points on a snap shot at a Raider in the Operatives' turn, just as it did with the bit clear.
+</div>
+</div>
+<div><span id="noammo"></span></div>
+<div class="box box-1">
+<div class="box-title">An Operative with no ammunition hangs the game</div>
+<div class="paragraph">
+When an Operative can see a Raider and has enough action points, <a href="../asm/25811.html">25811</a> fires a snap shot (<a href="../asm/39348.html">39348</a>) and then starts the unit's turn again. If the weapon is empty, the shot is refused with 'NO AMMO IN WEAPON', no action points are spent, and the unit tries again, for ever. The Operatives' weapons start with 255 shots, so a unit has to fire 255 times first. A patrol droid can do that in one game: it fires up to four times a turn, so 64 turns are enough, if it has a Raider in sight for that long and cannot kill it.
+</div>
+<div class="paragraph">
+Tested (log noammo.txt): a Sentry droid with its ammunition set to 0 and a Raider four cells away was still trying after 3,000 frames (a minute), with its 12 action points untouched; with 5 shots the turn finished normally.
+</div>
+<div class="paragraph">
+It also happened by itself, in one of the complete games played for <a href="../pages/strategy.html#complete">the 'How to win' page</a> (log noammo_play.txt). At level 1 the last Raider left was a combat droid standing in the bottom middle airlock, in plain view of patrol droid 248. The ZEEKER hardly scratches a combat droid (armour 12): the patrol droid fired four shots every turn from turn 2 on, and took 11 points of its constitution of 50 in 60 turns. In the Operatives' part of turn 65 it fired its last shots and the game hung, 15 turns before it would have ended.
+</div>
+</div>
+<div><span id="arrival"></span></div>
+<div class="box box-2">
+<div class="box-title">A unit with nowhere to land upsets the stack</div>
+<div class="paragraph">
+<a href="../asm/40547.html">40547</a> tries up to 255 random cells in a unit's arrival area. If they are all blocked, the routine returns with the outer loop's counter still on the stack, so the RET jumps to an address made from that counter. The other units of the same side due that turn are then never placed. An arrival cell showing an object is also tested for passability by reading a byte of the table of objects on the map as if it were a terrain record (the 146 terrain records end where that table begins, at <a href="../asm/63900.html">63900</a>), so an object cell is passable unless the byte read is 255. Tested (log arrival_objects.txt): with an area filled with an object code a Raider arrived whatever its movement class (the bytes read were 0, 16 to 24, 73, 161 and 166), floor let it arrive and a wall did not, and setting the byte read to 255 by hand blocked the arrival.
+</div>
+<div class="paragraph">
+Tested (logs bugs2.txt and bugs3.txt): with Topper Henley's arrival area walled up and Obiwan Kenobi due on the same turn, the RET at <a href="../asm/40547.html#40666">40666</a> jumped to 13294 in the ROM. The game carried on, with the stack six bytes deeper than before, but neither Raider ever appeared.
+</div>
+</div>
+<div><span id="names"></span></div>
+<div class="box box-1">
+<div class="box-title">Two Operatives have the wrong name</div>
+<div class="paragraph">
+The name table at <a href="../asm/44876.html">44876</a> calls units 220 to 228 SENTRY DROID, 229 to 240 ANDROID and 241 to 249 PATROL DROID. But unit 229 is a Sentry droid and unit 240 a Patrol droid (byte 0 of their records, their weapons, their graphics and the wrecks they leave), so the side panel calls them ANDROID.
+</div>
+<div class="paragraph">
+Tested (log bugs.txt): with the cursor on unit 229 the panel showed ANDROID.
+</div>
+</div>
+<div><span id="score"></span></div>
+<div class="box box-2">
+<div class="box-title">Destroying terrain scores the side number</div>
+<div class="paragraph">
+When a unit destroys a piece of terrain, by melee (<a href="../asm/38962.html">38962</a>) or by a shot (<a href="../asm/39348.html">39348</a>), the code loads the terrain's value into A and then at once loads the side number (or the firer's side) into A before calling <a href="../asm/40294.html">40294</a> to add it to the side's score. So the Raiders score 0 and the Operatives 1, whatever the terrain's value. The scores are never read (see <a href="trivia.html#scores">the trivia page</a>), so this has no effect.
+</div>
+<div class="paragraph">
+Tested (log bugs2.txt): a Raider destroying a defence laser (value 8) in melee gained 8 morale, but the Raiders' score stayed at 0.
+</div>
+</div>
+<div><span id="zone0"></span></div>
+<div class="box box-1">
+<div class="box-title">A slow look-up for zone 0</div>
+<div class="paragraph">
+<a href="../asm/26966.html">26966</a> finds how close two AI zones are by counting the 255 bytes (row ends) from the start of a table until the count equals the larger zone number. The count is first compared after the first 255 has been passed, when it is already 1, so when both zones are 0 it can only come back to 0 when the 8-bit counter wraps round, so the routine reads on through memory until it has passed 256 of them. It happens whenever an Operative in zone 0 scores zone 0.
+</div>
+<div class="paragraph">
+Tested (log bugs.txt): the look-up for zones 0 and 0 took 562,697 T-states (about 0.16 seconds) against fewer than 800 for zones 5 and 5. In the tested game state it still returned 6, the right answer, because of what the byte after the 256th 255 happened to be.
+</div>
+</div>
+<div><span id="noammomsg"></span></div>
+<div class="box box-2">
+<div class="box-title">The 'NO AMMO TO LOAD' message is cut short</div>
+<div class="paragraph">
+Other messages stay on the panel for a pause before the panel is redrawn. <a href="../asm/40370.html">40370</a> prints 'NO AMMO TO LOAD', plays a short sound and redraws the unit's panel at once, so the message stays only while the sound plays.
+</div>
+<div class="paragraph">
+Tested (logs recheck1.txt and recheck2.txt, the panel read every frame after L was pressed): with no clip the message was on the panel for 38 frames (about three quarters of a second), against 87 frames for 'WEAPON IS LOADED' when a clip was carried.
+</div>
+</div>
+<div><span id="nozone"></span></div>
+<div class="box box-1">
+<div class="box-title">An Operative in no zone walks to an old waypoint</div>
+<div class="paragraph">
+The route lookup at <a href="../asm/25305.html">25305</a> searches the route table for the list that belongs to the unit's zone. A unit standing in no zone (255, the rectangle that counts as no zone) has no such list, so the routine runs on through memory until two bytes happen to match, leaves the waypoint variable as it was and returns. The unit then walks towards whatever waypoint the previous unit used.
+</div>
+<div class="paragraph">
+Tested (logs ai3.txt and ai4.txt): a unit in the no-zone rectangle at (30,6) with a Raider in zone 6 took 461 frames to make its first step, against 145 for a unit in a zone. With the waypoint variable set by hand to four different cells, the unit walked towards each of them in turn, so the cell it heads for is whatever was left there.
+</div>
+</div>
+<div><span id="closeness"></span></div>
+<div class="box box-2">
+<div class="box-title">The closeness table is wrong for the last four zones</div>
+<div class="paragraph">
+The closeness factors (<a href="../asm/28874.html">28874</a>) are a triangle, with n entries for zone n followed by 255. Tested for every pair of zones with the game's own routine (log ai5.txt): the rows for zones 36, 37 and 38 are one entry short, and the row for zone 39 has no end mark (458 bytes run on before the next 255). For the pairs (36,36), (37,37) and (38,38) the game uses 1 instead of 6, for (35,36), (36,35), (36,37), (37,36), (37,38) and (38,37) it reads a byte from the next row (6), and for (39,39) it gets 0.
+</div>
+</div>
+<div><span id="scorewrap"></span></div>
+<div class="box box-1">
+<div class="box-title">A crowd of Raiders can score less than one</div>
+<div class="paragraph">
+The score of a zone is worked out in 8-bit arithmetic: the weight of the unit's group, times the value of the Raiders there, times the closeness factor. The sum wraps round at 256, so a zone holding several Raiders can score less than a zone holding one. The model of the code found 4,750 combinations of weights and factors where this happens. Four were run in the game (log ai7.txt) and the game chose the lower-scoring zone as predicted each time; the choice of zone matched the model in 60 of 60 random set-ups (log ai6.txt).
+</div>
+</div>
+<div><span id="routes"></span></div>
+<div class="box box-2">
+<div class="box-title">Some route table waypoints lead nowhere</div>
+<div class="paragraph">
+The route table (<a href="../asm/27638.html">27638</a>) has no waypoint for zone 35 in zone 37, so a unit heading for zone 35 from the west is sent back and forth for ever (tested: log ai10.txt). Zones 24 and 27 have no entry for zone 10 and send each other's units back and forth, and zone 21 has none for zone 23. Some waypoints lie on walls or closed security doors, which a unit cannot enter. The reach test (log aireach.txt) found that, with the doors as they are at the start, 309 of 4,680 walks by 12-action-point Operatives were stuck although a route exists.
+</div>
+</div>
+<div><span id="probe"></span></div>
+<div class="box box-1">
+<div class="box-title">A DROID PROBE repairs enemy droids</div>
+<div class="paragraph">
+Stepping into an enemy droid with a DROID PROBE in use does no damage to the droid. It spends the unit's action points and adds to the droid's constitution (log probe_enemy.txt: from 30 to 31, 35, 37, 31 and 34 in five runs).
+</div>
+</div>
+<div><span id="comeback"></span></div>
+<div class="box box-2">
+<div class="box-title">Raiders left out by the difficulty level can come back</div>
+<div class="paragraph">
+The difficulty level leaves a unit out of the game by setting its arrival turn to 255 (<a href="../asm/24700.html">24700</a>). But the reinforcements use arrival turns of 100 and more for 'so many turns after the lasers fall': once all three defence lasers are gone, <a href="../asm/30541.html">30541</a>, which runs at the start of every game turn, replaces the arrival turn of every Raider who has 100 or more there by that number less 100 plus the current turn. It does not leave out 255. So 255 becomes 155 plus the turn, which is still 100 or more, and is worked on again on the next turn, in one byte, until it falls below 100. If it falls to a turn still to come, the Raiders who were left out land then, with all their weapons, like any other reinforcement.
+</div>
+<div class="paragraph">
+When they land depends only on the turn on which the last laser falls:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Last laser falls on turn</th>
+<th colspan="1" rowspan="1">The Raiders who were left out land on turn</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">1, 2, 3 ... 12</td>
+<td class="" colspan="1" rowspan="1">58, 60, 62 ... 80</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">13 to 22</td>
+<td class="" colspan="1" rowspan="1">Never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">23, 24, 25 ... 40</td>
+<td class="" colspan="1" rowspan="1">27, 30, 33 ... 78</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">41 to 47</td>
+<td class="" colspan="1" rowspan="1">Never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">48, 49, 50 ... 54</td>
+<td class="" colspan="1" rowspan="1">53, 57, 61 ... 77</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">55 to 59</td>
+<td class="" colspan="1" rowspan="1">Never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">60, 61, 62, 63</td>
+<td class="" colspan="1" rowspan="1">65, 70, 75, 80</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">68</td>
+<td class="" colspan="1" rowspan="1">78</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">72</td>
+<td class="" colspan="1" rowspan="1">80</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Any other turn from 64</td>
+<td class="" colspan="1" rowspan="1">Never</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+So at level 1, where seven Raiders are left out, destroying the last laser on turn 23 brings all seven back on turn 27. The Operatives who were left out never return, because the routine only looks at the Raiders.
+</div>
+<div class="paragraph">
+Tested (log removed_return.txt): the game's own two routines were run turn by turn for each of the 78 turns on which the last laser can fall, and gave the turns in the table every time. In play, from the level menu, a level 1 game with the lasers removed on turn 3 brought all seven back on turn 62, and with the lasers removed on turn 22 none had come by turn 42.
+</div>
+</div>
+<div><span id="rounding"></span></div>
+<div class="box box-1">
+<div class="box-title">A divisor of 255 always rounds up</div>
+<div class="paragraph">
+The routine at <a href="../asm/36612.html">36612</a> divides with rounding: it takes the divisor away until the remainder is smaller, then adds 1 to the divisor, halves it, and rounds up if the remainder is at least that half. For a divisor of 255 the addition wraps round to 0, so the half is 0 and every remainder rounds up. 24 of the droids have a stamina recovery divisor of 255, so each gains 1 stamina a turn although a divisor of 255 looks meant to give almost none.
+</div>
+<div class="paragraph">
+Tested (logs stamina_turns.txt, stamina_droid.txt, stamina_div.txt): a Raiders' combat droid with 100 stamina that spent nothing, 5, 10 and 20 action points ended the turn with 101, 98, 96 and 91; with the rounding fixed in the model the formula agrees with the game for all 119 unit tests.
+</div>
+</div>
+<div><span id="deviation"></span></div>
+<div class="box box-2">
+<div class="box-title">A missed shot can hang the game</div>
+<div class="paragraph">
+When a shot misses, <a href="../asm/33257.html">33257</a> moves each coordinate of its end point by a distance worked out as (an eighth of the maximum deviation) divided by (65 + R), where R is a random number below 85 + 1.5 x the chance to hit (the deviation is then rounded, with the rounding test the wrong way round). The sum 65 + R is held in one byte, so when R is 191 or more it wraps round. A wrapped sum of 0 makes the division loop (<a href="../asm/33257.html#33295">33295</a> to <a href="../asm/33257.html#33301">33301</a>) subtract 0 for ever: nothing ever carries, and the game stops responding. Other wrapped sums (1 to 20 with the BLAST TORCH's chance of 85, up to 35 with a chance of 95) give a tiny divisor and so a big jump: the largest results seen were a deviation of 50 pixels (with a maximum deviation of 400) where a normal divisor gives 0 or 1.
+</div>
+<div class="paragraph">
+R can reach 191 only when the chance to hit is 72 or more. In this game that happens only for an aimed shot with the BLAST TORCH (chance 85), which the Raiders' four combat droids carry. Counted over every state of the random number routine (log random_212.txt), R is 191 in 163 of 32,768 states, so each missed coordinate has about a 1 in 201 chance of the hang. An aimed torch shot misses when the roll from 0 to 99 is 85 or more, which the routine gives 14.1% of the time (log random_100.txt), and a miss deviates two coordinates, so about 1 aimed torch shot in 100 that misses hangs, or about 1 in 710 of all aimed torch shots.
+</div>
+<div class="paragraph">
+Tested (logs deviation.txt, deviation_hang.txt, chances.txt): calling the routine directly with a chance of 72, 5 of 600 calls never returned (log deviation.txt), and with a chance of 72 or 95 the 24th and the 55th call had not returned after 120 frames of game time (2.4 seconds, log deviation_hang.txt), as against under one frame for the others; with a chance of 71 or 60, none of 1,200 calls was slow. In a real game (log torch_hang.txt) a combat droid fired aimed BLAST TORCH shots (chance 85) at a Sentry droid three cells away with the pool and timer varied, and the 3,460th shot hung: 3,000 frames (a minute) after the shot the action points were still unspent and the program counter was at <a href="../asm/33257.html#33300">33300</a>, inside the division loop. (The run stopped at the first hang, so it says only that the hang happens; the estimate of about 1 in 710 predicts about five hangs in that many shots.) (An earlier run found no hang only because it looked for unchanged ammunition, which the shot has already used up before it hangs; its log was not kept.)
+</div>
+</div>
+<div><span id="twojunk"></span></div>
+<div class="box box-1">
+<div class="box-title">2 Players game only: a first move into the top-left corner hangs the game</div>
+<div class="paragraph">
+In the 2 Players game the move check (at 36684 in its image, <a href="../asm/41374.html">41374</a> in this one) is run for both sides, and when a Raider moves it reads the Operatives' opportunity fire buffer at 46100. That buffer is cleared only at the start of the Operatives' turn, so during the Raiders' first turn it still holds 500 bytes left over from the tape. Each three bytes are read as a row, a column and a firer, and some of them name real cells: (0,0), (0,1), (1,67), (1,77) and (1,78). A Raider that steps into one of those cells in the first turn sets off an 'opportunity shot' by a firer that is not a unit, and working out its snap shot cost divides by 0 (<a href="../asm/31370.html">31370</a> here, at 26690 in the 2 Players image), which never ends.
+</div>
+<div class="paragraph">
+Tested (log two_junkbuf.txt): in the Raiders' turn 1, Leon Trotsky stepping into (0,1) or (0,0) left the program counter at 26702 or 26704, inside the division loop, for 3,000 more frames, while steps into (1,1) and (1,3) finished normally; in the Raiders' second turn, after the buffer had been cleared, the step into (0,1) finished normally too. The Raiders who land in the upper left area (rows 4 to 12, columns 0 to 3) are close enough to reach (0,0) and (0,1) in their first turn; the other three cells are on the far side of the map. The 1 Player game is not affected, because it never checks the Raiders' moves.
+</div>
+</div>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

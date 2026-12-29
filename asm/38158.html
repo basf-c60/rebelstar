@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 38158</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37965.html">37965</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38158">Map</a></td>
+<td class="next">
+Next: <a href="38182.html">38182</a>
+</td>
+</tr>
+</table>
+<div class="description">38158: Check whether the current unit is wounded</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. A unit is wounded if its constitution (byte 9) is below its wound threshold (byte 10). A wounded unit gets half its action points at the start of each turn (<a href="24956.html">24956</a>).
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R38182</td>
+<td class="register-desc">1 if the unit is wounded, 0 if not</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38158"></span>38158</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38162"></span>38162</td>
+<td class="instruction">LD A,(IX+9)</td>
+<td class="comment-1" rowspan="1">A=unit's constitution</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38165"></span>38165</td>
+<td class="instruction">CP (IX+10)</td>
+<td class="comment-1" rowspan="1">Is it below the wound threshold?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38168"></span>38168</td>
+<td class="instruction">JR C,<a href="38158.html#38176">38176</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38170"></span>38170</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38172"></span>38172</td>
+<td class="instruction">LD (38182),A</td>
+<td class="comment-1" rowspan="1">Not wounded</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38175"></span>38175</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38176"></span>38176</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38178"></span>38178</td>
+<td class="instruction">LD (38182),A</td>
+<td class="comment-1" rowspan="1">Wounded</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38181"></span>38181</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37965.html">37965</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38158">Map</a></td>
+<td class="next">
+Next: <a href="38182.html">38182</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Experiment stamina_droid: Why the four combat droids gain 1 stamina a turn although their recovery divisor is 255: read the record and vary the points spent.
+spent byte 0: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 101; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 144
+spent byte 5: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 98; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 129
+spent byte 10: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 96; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 114
+spent byte 20: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 91; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 84
+spent byte 30: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 91; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 78
+spent byte 40: droid 208 (max AP, max stamina, cost div, recovery div) [20, 190, 4, 255]: stamina 100 -> 91; unit 200 (cost div 2, recovery div 1, max AP 22): 100 -> 78

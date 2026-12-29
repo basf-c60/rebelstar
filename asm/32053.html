@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32053</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31961.html">31961</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32053">Map</a></td>
+<td class="next">
+Next: <a href="32112.html">32112</a>
+</td>
+</tr>
+</table>
+<div class="description">32053: Move a shot one pixel along</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32341.html">32341</a>. Plots the shot's new pixel (noting whether it was already set, which means the shot has hit something) and rubs out the pixel at the far end of its trail.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R31886</td>
+<td class="register-desc">Pixel column of the shot</td>
+</tr>
+<tr>
+<td class="register">#R31887</td>
+<td class="register-desc">Pixel row of the shot</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R31888</td>
+<td class="register-desc">Non-zero if the shot has hit something</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32053"></span>32053</td>
+<td class="instruction">LD HL,(32051)</td>
+<td class="comment-1" rowspan="1">HL=trail buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32056"></span>32056</td>
+<td class="instruction">LD A,(31886)</td>
+<td class="comment-1" rowspan="1">A=pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32059"></span>32059</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32060"></span>32060</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32061"></span>32061</td>
+<td class="instruction">LD A,(31887)</td>
+<td class="comment-1" rowspan="1">A=pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32064"></span>32064</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32065"></span>32065</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32066"></span>32066</td>
+<td class="instruction">LD (32051),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32069"></span>32069</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32070"></span>32070</td>
+<td class="instruction">CP 254</td>
+<td class="comment-1" rowspan="1">Is it the end of the buffer?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32072"></span>32072</td>
+<td class="instruction">JR NZ,<a href="32053.html#32080">32080</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32074"></span>32074</td>
+<td class="instruction">LD HL,31961</td>
+<td class="comment-1" rowspan="2">Go back to the start of the buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32077"></span>32077</td>
+<td class="instruction">LD (32051),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32080"></span>32080</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32082"></span>32082</td>
+<td class="instruction">LD (31889),A</td>
+<td class="comment-1" rowspan="1">Mode 0: set the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32085"></span>32085</td>
+<td class="instruction">CALL <a href="31890.html">31890</a></td>
+<td class="comment-1" rowspan="1">Plot the shot's pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32088"></span>32088</td>
+<td class="instruction">LD HL,(32051)</td>
+<td class="comment-1" rowspan="1">HL=trail buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32091"></span>32091</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=column of the oldest pixel in the trail</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32092"></span>32092</td>
+<td class="instruction">LD (31886),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32095"></span>32095</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to its row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32096"></span>32096</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=row of the oldest pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32097"></span>32097</td>
+<td class="instruction">LD (31887),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32100"></span>32100</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the entry empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32102"></span>32102</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32103"></span>32103</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32105"></span>32105</td>
+<td class="instruction">LD (31889),A</td>
+<td class="comment-1" rowspan="1">Mode 1: reset the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32108"></span>32108</td>
+<td class="instruction">CALL <a href="31890.html">31890</a></td>
+<td class="comment-1" rowspan="1">Rub out the oldest pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32111"></span>32111</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31961.html">31961</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32053">Map</a></td>
+<td class="next">
+Next: <a href="32112.html">32112</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

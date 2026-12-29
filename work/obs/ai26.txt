@@ -1,0 +1,7 @@
+# Experiment ai26: The sight routine (27111) against an independent model of its line, on 600 random lay-outs.
+Model, written from the code at 32169 and 32434 and not from the game's results: from the unit's cell towards the Raider's cell, long axis = the larger of the row and column
+distances, short axis the other; the error term starts at long / 2; at each step it gains the short length and, if it reaches the long length, loses it and the step is diagonal,
+otherwise it is a straight step along the long axis. The first cell is the one after the start. At each cell: the Raider's code means seen; any other unit blocks; an object
+(146 and up) lets the line through; terrain blocks when its sight byte is 0.
+Lay-outs: a 30 x 30 block with 20 per cent of cells walls (sight 0), 10 per cent chairs (sight 1), the unit and one to three Raiders (one of them the target) at random cells.
+600 of 600 lay-outs: the game and the model agree on which Raiders are seen (139 sightings in all)

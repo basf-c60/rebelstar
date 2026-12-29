@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 36390</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36282.html">36282</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36390">Map</a></td>
+<td class="next">
+Next: <a href="36552.html">36552</a>
+</td>
+</tr>
+</table>
+<div class="description">36390: Show the current unit's panel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Prints the unit's name, its morale and stamina as words, its action points and protection, the unit control keys, and WOUNDED! or BURDENED where they apply.
+</div>
+<div class="paragraph">
+Morale and stamina are shown as one of six words, picked by dividing the value (limited to 160) by 32: PANICKED, SCARED, AFRAID, NERVOUS, OK, GREAT for morale, and FEEBLE, WEAK, TIRED, TIRING, OK, GREAT for stamina.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36390"></span>36390</td>
+<td class="instruction">LD A,68</td>
+<td class="comment-1" rowspan="1">Attribute: bright green ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36392"></span>36392</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36395"></span>36395</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36398"></span>36398</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36401"></span>36401</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Message 5 (the labels "MORALE:", "STAMINA:", "ACTION POINTS:", "PROTEC:")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36403"></span>36403</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36406"></span>36406</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36408"></span>36408</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36411"></span>36411</td>
+<td class="instruction">LD A,(35806)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36414"></span>36414</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36417"></span>36417</td>
+<td class="instruction">CALL <a href="34767.html">34767</a></td>
+<td class="comment-1" rowspan="1">Print the unit's name</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36420"></span>36420</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Attribute: cyan ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36422"></span>36422</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36425"></span>36425</td>
+<td class="instruction">LD HL,6155</td>
+<td class="comment-1" rowspan="1">Print position: row 11, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36428"></span>36428</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36431"></span>36431</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="1">Message 6 (the unit control keys)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36433"></span>36433</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36436"></span>36436</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36440"></span>36440</td>
+<td class="instruction">LD A,70</td>
+<td class="comment-1" rowspan="1">Attribute: bright yellow ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36442"></span>36442</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36445"></span>36445</td>
+<td class="instruction">LD HL,6147</td>
+<td class="comment-1" rowspan="1">Print position: row 3, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36448"></span>36448</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36451"></span>36451</td>
+<td class="instruction">LD A,(IX+12)</td>
+<td class="comment-1" rowspan="1">A=unit's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36454"></span>36454</td>
+<td class="instruction">CP 160</td>
+<td class="comment-1" rowspan="1">Is it less than 160?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36456"></span>36456</td>
+<td class="instruction">JR C,<a href="36390.html#36460">36460</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36458"></span>36458</td>
+<td class="instruction">LD A,160</td>
+<td class="comment-1" rowspan="1">Otherwise use 160</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36460"></span>36460</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="5">Divide by 32 (0-5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36462"></span>36462</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36464"></span>36464</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36466"></span>36466</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36468"></span>36468</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36470"></span>36470</td>
+<td class="instruction">ADD A,7</td>
+<td class="comment-1" rowspan="1">Messages 7 to 12 (PANICKED to GREAT)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36472"></span>36472</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print the morale word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36475"></span>36475</td>
+<td class="instruction">LD HL,6149</td>
+<td class="comment-1" rowspan="1">Print position: row 5, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36478"></span>36478</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36481"></span>36481</td>
+<td class="instruction">LD A,(IX+33)</td>
+<td class="comment-1" rowspan="1">A=unit's stamina</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36484"></span>36484</td>
+<td class="instruction">CP 160</td>
+<td class="comment-1" rowspan="1">Is it less than 160?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36486"></span>36486</td>
+<td class="instruction">JR C,<a href="36390.html#36490">36490</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36488"></span>36488</td>
+<td class="instruction">LD A,160</td>
+<td class="comment-1" rowspan="1">Otherwise use 160</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36490"></span>36490</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="5">Divide by 32 (0-5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36492"></span>36492</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36494"></span>36494</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36496"></span>36496</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36498"></span>36498</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36500"></span>36500</td>
+<td class="instruction">ADD A,13</td>
+<td class="comment-1" rowspan="1">Messages 13 to 18 (FEEBLE to GREAT)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36502"></span>36502</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print the stamina word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36505"></span>36505</td>
+<td class="instruction">CALL <a href="36552.html">36552</a></td>
+<td class="comment-1" rowspan="1">Print the action points and protection</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36508"></span>36508</td>
+<td class="instruction">LD A,214</td>
+<td class="comment-1" rowspan="1">Attribute: flashing bright yellow ink on red</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36510"></span>36510</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36513"></span>36513</td>
+<td class="instruction">LD A,(38182)</td>
+<td class="comment-1" rowspan="1">A=wounded flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36516"></span>36516</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit wounded?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36517"></span>36517</td>
+<td class="instruction">JR Z,<a href="36390.html#36530">36530</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36519"></span>36519</td>
+<td class="instruction">LD HL,6155</td>
+<td class="comment-1" rowspan="1">Print position: row 11, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36522"></span>36522</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36525"></span>36525</td>
+<td class="instruction">LD A,27</td>
+<td class="comment-1" rowspan="1">Message 27 ("WOUNDED!")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36527"></span>36527</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="36530"></span>36530</td>
+<td class="instruction">LD A,205</td>
+<td class="comment-1" rowspan="1">Attribute: 205 (flashing bright cyan ink on blue)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36532"></span>36532</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36535"></span>36535</td>
+<td class="instruction">LD A,(37887)</td>
+<td class="comment-1" rowspan="1">A=burdened flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36538"></span>36538</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit burdened?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36539"></span>36539</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36540"></span>36540</td>
+<td class="instruction">LD HL,6156</td>
+<td class="comment-1" rowspan="1">Print position: row 12, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36543"></span>36543</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36546"></span>36546</td>
+<td class="instruction">LD A,28</td>
+<td class="comment-1" rowspan="1">Message 28 ("BURDENED")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36548"></span>36548</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="36551"></span>36551</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36282.html">36282</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#36390">Map</a></td>
+<td class="next">
+Next: <a href="36552.html">36552</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

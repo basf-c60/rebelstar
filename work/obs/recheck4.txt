@@ -1,0 +1,10 @@
+# Experiment recheck4: Release review: the sight test of ai12 for the terrain codes it left out (140 and 141, the open security doors, and 142 to 145), with the same set-up: a Sentry droid at (28,10),
+a Raider at (28,14), the middle cell (28,12) set to the code. Floor (0) and a wall (1) are run again as controls.
+code 0: sight byte 1, seen True
+code 1: sight byte 0, seen False
+code 140: sight byte 0, seen False
+code 141: sight byte 0, seen False
+code 142: sight byte 0, seen False
+code 143: sight byte 0, seen False
+code 144: sight byte 0, seen False
+code 145: sight byte 0, seen False

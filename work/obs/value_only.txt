@@ -1,0 +1,19 @@
+# Experiment value_only: What is the 'value' of a unit (byte 2) and of a terrain (byte 5) for? The code adds both to morale and to the two side scores that nothing reads; the computer's Operatives also use the value of the
+Raiders to choose a zone to walk to. The twin-game test of unused_fields.py is run again with these bytes changed to random values in one of the two games. The places that add to morale or print it
+are patched in both games as in morale_isolate.py (morale itself is known to do nothing else), the routine that adds to the scores (40294) returns at once
+in both (an endless-looking search of the AI, see the bug about zone 0, reads through all of memory and takes a few T-states more or less if a score happens to be 255), and the scratch cells through which the values pass (40319, 41089) are left out of the comparison. If the games still stay the same, the value does nothing else. Three games for each case; the Raiders' values in the 1 Player game are the control.
+1 Player, seed 1: terrain byte 5 changed in records (0, 145): 77 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 2: terrain byte 5 changed in records (0, 145): 69 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 3: terrain byte 5 changed in records (0, 145): 53 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 1: unit byte 2 changed in records (20, 54): 77 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 2: unit byte 2 changed in records (20, 54): 69 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 3: unit byte 2 changed in records (20, 54): 53 comparisons, first difference outside the skipped bytes None; bytes that differed []
+1 Player, seed 1: unit byte 2 changed in records (0, 19): 77 comparisons, first difference outside the skipped bytes (32, [26774]); bytes that differed [(26774, 43), (31223, 28), (31224, 28), (31225, 28), (31226, 28), (31227, 28), (31228, 28), (31229, 28)]
+1 Player, seed 2: unit byte 2 changed in records (0, 19): 69 comparisons, first difference outside the skipped bytes (36, [26774, 31223, 31224, 31226, 31227, 31228, 31229, 31230]); bytes that differed [(31223, 33), (31224, 33), (31226, 33), (31227, 33), (31228, 33), (31229, 33), (31230, 33), (31231, 33)]
+1 Player, seed 3: unit byte 2 changed in records (0, 19): 53 comparisons, first difference outside the skipped bytes (36, [26774]); bytes that differed [(26774, 13)]
+2 Players, seed 1: terrain byte 5 changed in records (0, 145): 142 comparisons, first difference outside the skipped bytes None; bytes that differed []
+2 Players, seed 2: terrain byte 5 changed in records (0, 145): 178 comparisons, first difference outside the skipped bytes None; bytes that differed []
+2 Players, seed 3: terrain byte 5 changed in records (0, 145): 156 comparisons, first difference outside the skipped bytes None; bytes that differed []
+2 Players, seed 1: unit byte 2 changed in records (0, 54): 142 comparisons, first difference outside the skipped bytes None; bytes that differed []
+2 Players, seed 2: unit byte 2 changed in records (0, 54): 178 comparisons, first difference outside the skipped bytes None; bytes that differed []
+2 Players, seed 3: unit byte 2 changed in records (0, 54): 156 comparisons, first difference outside the skipped bytes None; bytes that differed []

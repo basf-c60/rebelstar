@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34611</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34584.html">34584</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34611">Map</a></td>
+<td class="next">
+Next: <a href="34636.html">34636</a>
+</td>
+</tr>
+</table>
+<div class="description">34611: Print the cursor information panel labels</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Prints message 53 ("MAP:", "OBJECT:", "UNIT:", "OBJECT IN USE:" and the blank lines between them) down the right of the screen, which also rubs out whatever was there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34611"></span>34611</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34612"></span>34612</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34613"></span>34613</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34614"></span>34614</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34615"></span>34615</td>
+<td class="instruction">LD A,68</td>
+<td class="comment-1" rowspan="1">Attribute: bright green ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34617"></span>34617</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34620"></span>34620</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34623"></span>34623</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34626"></span>34626</td>
+<td class="instruction">LD A,53</td>
+<td class="comment-1" rowspan="1">Message 53</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34628"></span>34628</td>
+<td class="instruction">CALL <a href="34852.html">34852</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34631"></span>34631</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34632"></span>34632</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34633"></span>34633</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34634"></span>34634</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34635"></span>34635</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34584.html">34584</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34611">Map</a></td>
+<td class="next">
+Next: <a href="34636.html">34636</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

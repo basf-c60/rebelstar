@@ -1,0 +1,5 @@
+# Experiment keytest: Find key timings that the ROM KEYBOARD routine accepts in the game's menus.
+4 8 in use 146 AP 17
+8 20 in use 146 AP 17
+15 30 in use 146 AP 17
+30 30 in use 146 AP 17

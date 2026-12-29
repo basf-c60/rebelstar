@@ -1,0 +1,39 @@
+# Experiment two_crates: 2 Players game: CRATES (object 162, weight 50, bulk 20) and the MINER DROID (unit 235, strength 120). Who can lift them, how many can be carried and at what cost,
+do they stop shots, and how long does the droid need to fetch one in the game?
+## Who can lift them? By the records: an object can be picked up if the weight carried with it stays below twice the strength
+BLAST TORCH (weight 52): only ['MINER DROID'] of the 43 units that can pick things up
+SENTRY DROID (weight 80): only ['MINER DROID'] of the 43 units that can pick things up
+SERVO DROID (weight 71): only ['MINER DROID'] of the 43 units that can pick things up
+MINER DROID (weight 210): only ['MINER DROID'] of the 43 units that can pick things up
+COMBAT DROID (weight 110): only ['MINER DROID'] of the 43 units that can pick things up
+CRATES (weight 50): only ['MINER DROID'] of the 43 units that can pick things up
+## Tested: a unit with empty slots walks onto the object, presses P, then 1
+MINER DROID (strength 120) and CRATES (weight 50): stepped onto it for 8, then carries ['CRATES'], 3 more action points
+MINER DROID (strength 120) and SENTRY DROID (weight 80): stepped onto it for 7, then carries ['SENTRY DROID'], 3 more action points
+MINER DROID (strength 120) and COMBAT DROID (weight 110): stepped onto it for 8, then carries ['COMBAT DROID'], 3 more action points
+MINER DROID (strength 120) and SERVO DROID (weight 71): stepped onto it for 6, then carries ['SERVO DROID'], 3 more action points
+MINER DROID (strength 120) and MINER DROID (weight 210): stepped onto it for 9, then carries ['MINER DROID'], 3 more action points
+SERVO DROID (strength 24) and CRATES (weight 50): stepped onto it for 8, then carries [], 0 more action points
+TIM (strength 22) and CRATES (weight 50): stepped onto it for 8, then carries [], 0 more action points
+OBIWAN KENOBI (strength 24) and CRATES (weight 50): stepped onto it for 8, then carries [], 0 more action points
+## How many crates at once, and the cost of a step on floor with them (action points set to 200 for the test, maximum 12)
+after crate 1: at (26, 13), carries 1 crates; one step back costs 2
+after crate 2: at (26, 14), carries 2 crates; one step back costs 2
+after crate 3: at (26, 15), carries 3 crates; one step back costs 4
+after crate 4: at (26, 16), carries 4 crates; one step back costs 4
+after crate 5: at (26, 17), carries 4 crates; one step back costs 4
+## Dropping one (M)
+drop 1: in the cell ['CRATES'], still carries ['CRATES'], in use nothing, 1 action points
+drop 2: in the cell ['CRATES'], still carries ['CRATES'], in use CRATES, 0 action points
+## Do they stop shots? Billy Bragg (LASER GUN, skill set to 9) fires 40 aimed shots at Tim, four cells away in a row, with things half way between them
+nothing between them: chance on the panel 60, 39 of 40 shots did damage; map code there afterwards 0
+CRATES between them: chance on the panel 60, 0 of 40 shots did damage; map code there afterwards 162
+SENTRY DROID between them: chance on the panel 60, 39 of 40 shots did damage; map code there afterwards 156
+MINER DROID between them: chance on the panel 60, 39 of 40 shots did damage; map code there afterwards 158
+## Fetching a crate in the game: the droid walks from where the game put it, by the direction keys, turn by turn; nobody else acts
+from (24, 11): picked up ['CRATES'] at (33, 33) in turn 6
+from (9, 11): picked up ['CRATES'] at (33, 33) in turn 8
+from (4, 26): picked up ['CRATES'] at (32, 33) in turn 7
+from (13, 26): picked up ['CRATES'] at (32, 33) in turn 5
+from (13, 25): picked up ['CRATES'] at (32, 33) in turn 5
+from (30, 24): picked up ['CRATES'] at (32, 33) in turn 3

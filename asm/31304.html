@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31304</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31303.html">31303</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31304">Map</a></td>
+<td class="next">
+Next: <a href="31354.html">31354</a>
+</td>
+</tr>
+</table>
+<div class="description">31304: Generate a random number</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Returns a number from 0 to N-1, where N is the value in <a href="31303.html">31303</a>.
+</div>
+<div class="paragraph">
+Each attempt adds up the R register, a byte of the ROM picked by R (from 1536 to 1663), the current byte of the random pool (which is then incremented) and the low byte of the FRAMES counter. If the total (modulo 256) is below N it is the result; otherwise the routine tries again, up to 255 times. If every attempt fails, the result is N/2, so for small ranges the middle value turns up more often than the others. See <a href="../pages/random.html#fallback">the random numbers page</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R31303</td>
+<td class="register-desc">Range N</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Random number from 0 to N-1</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31304"></span>31304</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL, DE and BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31305"></span>31305</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31306"></span>31306</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31307"></span>31307</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255 (attempts)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31309"></span>31309</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31310"></span>31310</td>
+<td class="instruction">LD A,R</td>
+<td class="comment-1" rowspan="1">A=R register</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31312"></span>31312</td>
+<td class="instruction">LD H,6</td>
+<td class="comment-1" rowspan="2">HL=1536+R</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31314"></span>31314</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31315"></span>31315</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=ROM byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31316"></span>31316</td>
+<td class="instruction">LD A,R</td>
+<td class="comment-1" rowspan="1">A=R register again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31318"></span>31318</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the ROM byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31319"></span>31319</td>
+<td class="instruction">LD HL,(31280)</td>
+<td class="comment-1" rowspan="1">HL=random pool pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31322"></span>31322</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add the pool byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31323"></span>31323</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Stir the pool byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31324"></span>31324</td>
+<td class="instruction">LD HL,23672</td>
+<td class="comment-1" rowspan="1">HL=FRAMES</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31327"></span>31327</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add its low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31328"></span>31328</td>
+<td class="instruction">LD HL,31303</td>
+<td class="comment-1" rowspan="1">HL=range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31331"></span>31331</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the total below the range?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31332"></span>31332</td>
+<td class="instruction">JR C,<a href="31304.html#31344">31344</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31334"></span>31334</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31335"></span>31335</td>
+<td class="instruction">DJNZ <a href="31304.html#31309">31309</a></td>
+<td class="comment-1" rowspan="1">Loop back for another attempt</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31337"></span>31337</td>
+<td class="instruction">LD A,(31303)</td>
+<td class="comment-1" rowspan="1">A=range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31340"></span>31340</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Halve it: give up and use the middle value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31342"></span>31342</td>
+<td class="instruction">JR <a href="31304.html#31345">31345</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31344"></span>31344</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the counter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31345"></span>31345</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31346"></span>31346</td>
+<td class="instruction">CALL <a href="31282.html">31282</a></td>
+<td class="comment-1" rowspan="1">Move the random pool pointer on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31349"></span>31349</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31350"></span>31350</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC, DE and HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31351"></span>31351</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31352"></span>31352</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31353"></span>31353</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31303.html">31303</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31304">Map</a></td>
+<td class="next">
+Next: <a href="31354.html">31354</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

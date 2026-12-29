@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37004</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36939.html">36939</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37004">Map</a></td>
+<td class="next">
+Next: <a href="37048.html">37048</a>
+</td>
+</tr>
+</table>
+<div class="description">37004: Find the terrain in the target cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="31394.html">31394</a> and <a href="37174.html">37174</a>. Looks past any unit and objects in the target cell to the terrain underneath.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R35804</td>
+<td class="register-desc">Row and column of the target cell</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">#R35807</td>
+<td class="register-desc">Map code of the terrain (0-145)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37004"></span>37004</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37008"></span>37008</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37011"></span>37011</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37012"></span>37012</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37014"></span>37014</td>
+<td class="instruction">JR C,<a href="37004.html#37030">37030</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37016"></span>37016</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37019"></span>37019</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37022"></span>37022</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37024"></span>37024</td>
+<td class="instruction">JR NC,<a href="37004.html#37038">37038</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37026"></span>37026</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Store the terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37029"></span>37029</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37030"></span>37030</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37032"></span>37032</td>
+<td class="instruction">JR NC,<a href="37004.html#37038">37038</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37034"></span>37034</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Store the terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37037"></span>37037</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37038"></span>37038</td>
+<td class="instruction">CALL <a href="35811.html">35811</a></td>
+<td class="comment-1" rowspan="1">Collect the objects in the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37041"></span>37041</td>
+<td class="instruction">LD A,(35757)</td>
+<td class="comment-1" rowspan="1">A=terrain under them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37044"></span>37044</td>
+<td class="instruction">LD (35807),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37047"></span>37047</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="36939.html">36939</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37004">Map</a></td>
+<td class="next">
+Next: <a href="37048.html">37048</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

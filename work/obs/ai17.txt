@@ -1,0 +1,32 @@
+# Experiment ai17: How far does the opportunity fire line reach? Leon at (28,44) with each weapon; the cursor is put on (28,44+k) and U pressed.
+The text of #R41132 says the line continues past the cursor to twice the distance.
+## weapon LASER GUN (146): record [3, 255, 255, 24, 4, 167, 8, 16, 5, 2, 1, 0, 2, 48, 0, 0]
+  cursor 2 cells east: 2 cells in the buffer, columns 45-46 (cursor at column 46)
+  cursor 3 cells east: 3 cells in the buffer, columns 45-47 (cursor at column 47)
+  cursor 4 cells east: 4 cells in the buffer, columns 45-48 (cursor at column 48)
+  cursor 6 cells east: 6 cells in the buffer, columns 45-50 (cursor at column 50)
+  cursor 8 cells east: 8 cells in the buffer, columns 45-52 (cursor at column 52)
+## weapon LASER PISTOL (147): record [3, 255, 255, 16, 2, 168, 16, 32, 2, 1, 1, 0, 3, 40, 0, 0]
+  cursor 2 cells east: 2 cells in the buffer, columns 45-46 (cursor at column 46)
+  cursor 3 cells east: 3 cells in the buffer, columns 45-47 (cursor at column 47)
+  cursor 4 cells east: 4 cells in the buffer, columns 45-48 (cursor at column 48)
+  cursor 6 cells east: 6 cells in the buffer, columns 45-50 (cursor at column 50)
+  cursor 8 cells east: 8 cells in the buffer, columns 45-52 (cursor at column 52)
+## weapon LASER HEAD (148): record [3, 255, 255, 35, 0, 167, 8, 16, 24, 5, 3, 0, 4, 16, 0, 0]
+  cursor 2 cells east: 2 cells in the buffer, columns 45-46 (cursor at column 46)
+  cursor 3 cells east: 3 cells in the buffer, columns 45-47 (cursor at column 47)
+  cursor 4 cells east: 4 cells in the buffer, columns 45-48 (cursor at column 48)
+  cursor 6 cells east: 6 cells in the buffer, columns 45-50 (cursor at column 50)
+  cursor 8 cells east: 8 cells in the buffer, columns 45-52 (cursor at column 52)
+## weapon ZEEKER (151): record [3, 255, 255, 40, 0, 168, 16, 32, 6, 1, 0, 0, 7, 20, 0, 0]
+  cursor 2 cells east: 2 cells in the buffer, columns 45-46 (cursor at column 46)
+  cursor 3 cells east: 3 cells in the buffer, columns 45-47 (cursor at column 47)
+  cursor 4 cells east: 4 cells in the buffer, columns 45-48 (cursor at column 48)
+  cursor 6 cells east: 6 cells in the buffer, columns 45-50 (cursor at column 50)
+  cursor 8 cells east: 8 cells in the buffer, columns 45-52 (cursor at column 52)
+## weapon BLAST TORCH (152): record [3, 255, 5, 85, 0, 0, 11, 16, 52, 6, 2, 0, 8, 24, 0, 0]
+  cursor 2 cells east: 2 cells in the buffer, columns 45-46 (cursor at column 46)
+  cursor 3 cells east: 3 cells in the buffer, columns 45-47 (cursor at column 47)
+  cursor 4 cells east: 4 cells in the buffer, columns 45-48 (cursor at column 48)
+  cursor 6 cells east: 6 cells in the buffer, columns 45-50 (cursor at column 50)
+  cursor 8 cells east: 8 cells in the buffer, columns 45-52 (cursor at column 52)

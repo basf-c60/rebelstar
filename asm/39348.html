@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 39348</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39330.html">39330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39348">Map</a></td>
+<td class="next">
+Next: <a href="39974.html">39974</a>
+</td>
+</tr>
+</table>
+<div class="description">39348: Fire a snap shot</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">25811</a>, <a href="39196.html">39196</a>, <a href="39330.html">39330</a> and <a href="41493.html">41493</a>. A snap shot has half the chance to hit of an aimed shot. The entry point at <a href="39348.html#39372">39372</a> fires a shot whose cost has already been checked.
+</div>
+<div class="paragraph">
+One round of ammunition is used. A random number from 0 to 99 below the chance to hit means the shot goes where the cursor is; otherwise the end point is moved (<a href="33257.html">33257</a>) by an amount that grows with the length of the shot and with how badly the roll missed. The shot then travels pixel by pixel (<a href="32341.html">32341</a>) and stops at the first pixel already set on the screen (the firer's own tile is blanked first), at the edge of the map, or at the end of the weapon's range (16 x byte 2 of its record, where a straight pixel counts 2 and a diagonal one 3).
+</div>
+<div class="paragraph">
+If it stops on a unit, that unit takes the damage table entry for the weapon's fire damage row and the unit's damage class, less one point for every 8 x (byte 1 of the weapon's record) of distance (<a href="31394.html">31394</a>). If it stops on terrain, the terrain is destroyed if two random numbers from 0 to one less than that damage add up to at least its toughness. Objects are not harmed. The action points are taken only after the shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39348"></span>39348</td>
+<td class="instruction">CALL <a href="33426.html">33426</a></td>
+<td class="comment-1" rowspan="1">Is the cursor on the firer?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39351"></span>39351</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39352"></span>39352</td>
+<td class="instruction">LD A,(33086)</td>
+<td class="comment-1" rowspan="1">A=snap shot cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39355"></span>39355</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39356"></span>39356</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39360"></span>39360</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39363"></span>39363</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39364"></span>39364</td>
+<td class="instruction">LD A,(33084)</td>
+<td class="comment-1" rowspan="1">A=chance to hit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39367"></span>39367</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Halve it for a snap shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39369"></span>39369</td>
+<td class="instruction">LD (33084),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39372"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39330.html">39330</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39372"></span>39372</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39376"></span>39376</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="1">A=ammunition in the weapon</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39379"></span>39379</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there any?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39380"></span>39380</td>
+<td class="instruction">JR NZ,<a href="39348.html#39420">39420</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39382"></span>39382</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39385"></span>39385</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39387"></span>39387</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39390"></span>39390</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39393"></span>39393</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39396"></span>39396</td>
+<td class="instruction">LD A,39</td>
+<td class="comment-1" rowspan="1">Message 39 ("NO AMMO IN WEAPON")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39398"></span>39398</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39401"></span>39401</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39403"></span>39403</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39404"></span>39404</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="4">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39407"></span>39407</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39410"></span>39410</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39413"></span>39413</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39416"></span>39416</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39417"></span>39417</td>
+<td class="instruction">DJNZ <a href="39348.html#39403">39403</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39419"></span>39419</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39420"></span>39420</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position (the target)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39423"></span>39423</td>
+<td class="instruction">LD (33037),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39426"></span>39426</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39429"></span>39429</td>
+<td class="instruction">LD (33035),HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39432"></span>39432</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39435"></span>39435</td>
+<td class="instruction">LD DE,19</td>
+<td class="comment-1" rowspan="2">Point HL at byte 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39438"></span>39438</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39439"></span>39439</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next object byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39440"></span>39440</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next object byte (slots at bytes 21, 23, 25, 27)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39441"></span>39441</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39442"></span>39442</td>
+<td class="instruction">CP (IX+19)</td>
+<td class="comment-1" rowspan="1">Is it the object in use?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39445"></span>39445</td>
+<td class="instruction">JR NZ,<a href="39348.html#39439">39439</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39447"></span>39447</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to its ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39448"></span>39448</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39449"></span>39449</td>
+<td class="instruction">CP (IX+1)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39452"></span>39452</td>
+<td class="instruction">JR NZ,<a href="39348.html#39440">39440</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39454"></span>39454</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Use a round from the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39455"></span>39455</td>
+<td class="instruction">DEC (IX+1)</td>
+<td class="comment-1" rowspan="1">And from the object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39458"></span>39458</td>
+<td class="instruction">LD IX,(33032)</td>
+<td class="comment-1" rowspan="1">IX=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39462"></span>39462</td>
+<td class="instruction">LD A,(IX+2)</td>
+<td class="comment-1" rowspan="1">A=weapon's range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39465"></span>39465</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="6">HL=16*range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39467"></span>39467</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39468"></span>39468</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39469"></span>39469</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39470"></span>39470</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39471"></span>39471</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39472"></span>39472</td>
+<td class="instruction">LD (32142),HL</td>
+<td class="comment-1" rowspan="1">Store the range of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39475"></span>39475</td>
+<td class="instruction">CALL <a href="33039.html">33039</a></td>
+<td class="comment-1" rowspan="1">Work out the map pixel position of the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39478"></span>39478</td>
+<td class="instruction">LD HL,(33080)</td>
+<td class="comment-1" rowspan="1">HL=map pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39481"></span>39481</td>
+<td class="instruction">LD (32116),HL</td>
+<td class="comment-1" rowspan="1">Make it the end of the line of fire</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39484"></span>39484</td>
+<td class="instruction">LD HL,(33082)</td>
+<td class="comment-1" rowspan="1">HL=map pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39487"></span>39487</td>
+<td class="instruction">LD (32118),HL</td>
+<td class="comment-1" rowspan="1">Make it the end of the line of fire</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39490"></span>39490</td>
+<td class="instruction">LD HL,(33026)</td>
+<td class="comment-1" rowspan="1">HL=window origin when fire mode was entered</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39493"></span>39493</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Put the window back there (on the firer)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39496"></span>39496</td>
+<td class="instruction">LD A,(33028)</td>
+<td class="comment-1" rowspan="1">A=firer's pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39499"></span>39499</td>
+<td class="instruction">LD (32120),A</td>
+<td class="comment-1" rowspan="1">Start the shot there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39502"></span>39502</td>
+<td class="instruction">LD A,(33029)</td>
+<td class="comment-1" rowspan="1">A=firer's pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39505"></span>39505</td>
+<td class="instruction">LD (32122),A</td>
+<td class="comment-1" rowspan="1">Start the shot there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39508"></span>39508</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39511"></span>39511</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39513"></span>39513</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39516"></span>39516</td>
+<td class="instruction">LD HL,(33030)</td>
+<td class="comment-1" rowspan="1">HL=firer's cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39519"></span>39519</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39522"></span>39522</td>
+<td class="instruction">LD HL,55535</td>
+<td class="comment-1" rowspan="2">Point CHARS at the blank floor tile</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39525"></span>39525</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39528"></span>39528</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Blank out the firer (so the shot does not hit it)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39531"></span>39531</td>
+<td class="instruction">LD A,100</td>
+<td class="comment-1" rowspan="1">A=100</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39533"></span>39533</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39536"></span>39536</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number from 0 to 99</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39539"></span>39539</td>
+<td class="instruction">LD HL,33084</td>
+<td class="comment-1" rowspan="1">HL=chance to hit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39542"></span>39542</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it below the chance to hit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39543"></span>39543</td>
+<td class="instruction">JP C,<a href="39348.html#39711">39711</a></td>
+<td class="comment-1" rowspan="1">Jump if so (on target)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39546"></span>39546</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take away the chance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39547"></span>39547</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Add 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39548"></span>39548</td>
+<td class="instruction">LD (33344),A</td>
+<td class="comment-1" rowspan="1">That is how badly the shot missed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39551"></span>39551</td>
+<td class="instruction">LD HL,(32112)</td>
+<td class="comment-1" rowspan="1">HL=start column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39554"></span>39554</td>
+<td class="instruction">LD DE,(32116)</td>
+<td class="comment-1" rowspan="1">DE=end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39558"></span>39558</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39559"></span>39559</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=start column-end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39561"></span>39561</td>
+<td class="instruction">JR C,<a href="39348.html#39568">39568</a></td>
+<td class="comment-1" rowspan="1">Jump if negative</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39563"></span>39563</td>
+<td class="instruction">LD (32124),HL</td>
+<td class="comment-1" rowspan="1">Store the column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39566"></span>39566</td>
+<td class="instruction">JR <a href="39348.html#39581">39581</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39568"></span>39568</td>
+<td class="instruction">LD HL,(32116)</td>
+<td class="comment-1" rowspan="4">Column distance=end column-start column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39571"></span>39571</td>
+<td class="instruction">LD DE,(32112)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39575"></span>39575</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39576"></span>39576</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39578"></span>39578</td>
+<td class="instruction">LD (32124),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39581"></span>39581</td>
+<td class="instruction">LD HL,(32114)</td>
+<td class="comment-1" rowspan="1">HL=start row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39584"></span>39584</td>
+<td class="instruction">LD DE,(32118)</td>
+<td class="comment-1" rowspan="1">DE=end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39588"></span>39588</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39589"></span>39589</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=start row-end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39591"></span>39591</td>
+<td class="instruction">JR C,<a href="39348.html#39598">39598</a></td>
+<td class="comment-1" rowspan="1">Jump if negative</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39593"></span>39593</td>
+<td class="instruction">LD (32126),HL</td>
+<td class="comment-1" rowspan="1">Store the row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39596"></span>39596</td>
+<td class="instruction">JR <a href="39348.html#39611">39611</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39598"></span>39598</td>
+<td class="instruction">LD HL,(32118)</td>
+<td class="comment-1" rowspan="4">Row distance=end row-start row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39601"></span>39601</td>
+<td class="instruction">LD DE,(32114)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39605"></span>39605</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39606"></span>39606</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39608"></span>39608</td>
+<td class="instruction">LD (32126),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39611"></span>39611</td>
+<td class="instruction">LD HL,(32126)</td>
+<td class="comment-1" rowspan="1">HL=row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39614"></span>39614</td>
+<td class="instruction">LD DE,(32124)</td>
+<td class="comment-1" rowspan="1">DE=column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39618"></span>39618</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39619"></span>39619</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Is the row distance the smaller?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39621"></span>39621</td>
+<td class="instruction">JR C,<a href="39348.html#39637">39637</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39623"></span>39623</td>
+<td class="instruction">LD HL,(32126)</td>
+<td class="comment-1" rowspan="1">HL=row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39626"></span>39626</td>
+<td class="instruction">LD DE,(32124)</td>
+<td class="comment-1" rowspan="1">DE=column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39630"></span>39630</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=2*row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39631"></span>39631</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39632"></span>39632</td>
+<td class="instruction">LD (33338),HL</td>
+<td class="comment-1" rowspan="1">Store the length of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39635"></span>39635</td>
+<td class="instruction">JR <a href="39348.html#39649">39649</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39637"></span>39637</td>
+<td class="instruction">LD HL,(32124)</td>
+<td class="comment-1" rowspan="1">HL=column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39640"></span>39640</td>
+<td class="instruction">LD DE,(32126)</td>
+<td class="comment-1" rowspan="1">DE=row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39644"></span>39644</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=2*column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39645"></span>39645</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39646"></span>39646</td>
+<td class="instruction">LD (33338),HL</td>
+<td class="comment-1" rowspan="1">Store the length of the shot</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39649"></span>39649</td>
+<td class="instruction">LD A,(33344)</td>
+<td class="comment-1" rowspan="1">A=how badly the shot missed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39652"></span>39652</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Halve it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39654"></span>39654</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Add 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39655"></span>39655</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=multiplier</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39656"></span>39656</td>
+<td class="instruction">LD DE,(33338)</td>
+<td class="comment-1" rowspan="1">DE=length of the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39660"></span>39660</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">HL=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39663"></span>39663</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=length*multiplier</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39664"></span>39664</td>
+<td class="instruction">DJNZ <a href="39348.html#39663">39663</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39666"></span>39666</td>
+<td class="instruction">LD (33340),HL</td>
+<td class="comment-1" rowspan="1">That is the maximum deviation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39669"></span>39669</td>
+<td class="instruction">LD HL,(32116)</td>
+<td class="comment-1" rowspan="1">HL=end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39672"></span>39672</td>
+<td class="instruction">LD (33342),HL</td>
+<td class="comment-1" rowspan="1">Make it the coordinate to deviate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39675"></span>39675</td>
+<td class="instruction">CALL <a href="33257.html">33257</a></td>
+<td class="comment-1" rowspan="1">Deviate it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39678"></span>39678</td>
+<td class="instruction">LD (32116),HL</td>
+<td class="comment-1" rowspan="1">Store the new end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39681"></span>39681</td>
+<td class="instruction">LD HL,(32118)</td>
+<td class="comment-1" rowspan="1">HL=end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39684"></span>39684</td>
+<td class="instruction">LD (33342),HL</td>
+<td class="comment-1" rowspan="1">Make it the coordinate to deviate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39687"></span>39687</td>
+<td class="instruction">CALL <a href="33257.html">33257</a></td>
+<td class="comment-1" rowspan="1">Deviate it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39690"></span>39690</td>
+<td class="instruction">LD (32118),HL</td>
+<td class="comment-1" rowspan="1">Store the new end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39693"></span>39693</td>
+<td class="instruction">LD A,214</td>
+<td class="comment-1" rowspan="1">Attribute: flashing bright yellow ink on red</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39695"></span>39695</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39698"></span>39698</td>
+<td class="instruction">LD HL,6154</td>
+<td class="comment-1" rowspan="1">Print position: row 10, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39701"></span>39701</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39704"></span>39704</td>
+<td class="instruction">LD A,38</td>
+<td class="comment-1" rowspan="1">Message 38 ("**OFF*** *TARGET*")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39706"></span>39706</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39709"></span>39709</td>
+<td class="instruction">JR <a href="39348.html#39727">39727</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39711"></span>39711</td>
+<td class="instruction">LD A,205</td>
+<td class="comment-1" rowspan="1">Attribute: flashing bright cyan ink on blue</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39713"></span>39713</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39716"></span>39716</td>
+<td class="instruction">LD HL,6154</td>
+<td class="comment-1" rowspan="1">Print position: row 10, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39719"></span>39719</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39722"></span>39722</td>
+<td class="instruction">LD A,37</td>
+<td class="comment-1" rowspan="1">Message 37 ("***ON*** *TARGET*")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39724"></span>39724</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39727"></span>39727</td>
+<td class="instruction">CALL <a href="32341.html">32341</a></td>
+<td class="comment-1" rowspan="1">Draw the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39730"></span>39730</td>
+<td class="instruction">LD A,(31888)</td>
+<td class="comment-1" rowspan="1">A=non-zero if it hit something</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39733"></span>39733</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Did it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39734"></span>39734</td>
+<td class="instruction">JP Z,<a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39737"></span>39737</td>
+<td class="instruction">LD HL,54000</td>
+<td class="comment-1" rowspan="1">Use the normal tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39740"></span>39740</td>
+<td class="instruction">LD (30618),HL</td>
+<td class="comment-1" rowspan="1">Set the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39743"></span>39743</td>
+<td class="instruction">LD IX,(33032)</td>
+<td class="comment-1" rowspan="1">IX=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39747"></span>39747</td>
+<td class="instruction">LD A,(IX+1)</td>
+<td class="comment-1" rowspan="1">A=weapon's damage drop-off distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39750"></span>39750</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="5">HL=8*drop-off distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39752"></span>39752</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39753"></span>39753</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39754"></span>39754</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39755"></span>39755</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39756"></span>39756</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=same</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39757"></span>39757</td>
+<td class="instruction">LD HL,(32144)</td>
+<td class="comment-1" rowspan="1">HL=distance travelled</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39760"></span>39760</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">C=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39762"></span>39762</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39763"></span>39763</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Take away 8*drop-off distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39765"></span>39765</td>
+<td class="instruction">JR C,<a href="39348.html#39770">39770</a></td>
+<td class="comment-1" rowspan="1">Jump if the result went below 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39767"></span>39767</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Count it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39768"></span>39768</td>
+<td class="instruction">JR <a href="39348.html#39762">39762</a></td>
+<td class="comment-1" rowspan="1">Jump back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39770"></span>39770</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=damage lost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39771"></span>39771</td>
+<td class="instruction">LD (33034),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39774"></span>39774</td>
+<td class="instruction">CALL <a href="33345.html">33345</a></td>
+<td class="comment-1" rowspan="1">HL=map address of the cell where the shot stopped</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39777"></span>39777</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39778"></span>39778</td>
+<td class="instruction">CALL <a href="40229.html">40229</a></td>
+<td class="comment-1" rowspan="1">Draw the 'shot hits' animation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39781"></span>39781</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39782"></span>39782</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39783"></span>39783</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39785"></span>39785</td>
+<td class="instruction">JP NC,<a href="39348.html#39871">39871</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39788"></span>39788</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39790"></span>39790</td>
+<td class="instruction">JR NC,<a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump if so (objects are not harmed)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39792"></span>39792</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at the terrain's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39795"></span>39795</td>
+<td class="instruction">LD IX,(33032)</td>
+<td class="comment-1" rowspan="1">IX=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39799"></span>39799</td>
+<td class="instruction">LD A,(IX+12)</td>
+<td class="comment-1" rowspan="1">A=weapon's fire damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39802"></span>39802</td>
+<td class="instruction">LD B,(IY+3)</td>
+<td class="comment-1" rowspan="1">B=terrain's damage class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39805"></span>39805</td>
+<td class="instruction">CALL <a href="31354.html">31354</a></td>
+<td class="comment-1" rowspan="1">A=base damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39808"></span>39808</td>
+<td class="instruction">LD HL,33034</td>
+<td class="comment-1" rowspan="1">HL=damage lost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39811"></span>39811</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take it away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39812"></span>39812</td>
+<td class="instruction">JR C,<a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump if nothing is left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39814"></span>39814</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range (0 to damage-1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39817"></span>39817</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">First random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39820"></span>39820</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=first number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39821"></span>39821</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">Second random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39824"></span>39824</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39825"></span>39825</td>
+<td class="instruction">CP (IY+4)</td>
+<td class="comment-1" rowspan="1">Is the total below the terrain's toughness?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39828"></span>39828</td>
+<td class="instruction">JR C,<a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump if so (the terrain survives)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39830"></span>39830</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39834"></span>39834</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39837"></span>39837</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Replace the terrain with floor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39839"></span>39839</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the firer's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39843"></span>39843</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="1">A=terrain's value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39846"></span>39846</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Store it as the amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39849"></span>39849</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">Offset 11: morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39851"></span>39851</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39854"></span>39854</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add the value to the firer's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39857"></span>39857</td>
+<td class="instruction">LD A,(IY+5)</td>
+<td class="comment-1" rowspan="1">A=terrain's value (but this is overwritten at once)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39860"></span>39860</td>
+<td class="instruction">LD A,(IX+18)</td>
+<td class="comment-1" rowspan="1">A=firer's side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39863"></span>39863</td>
+<td class="instruction">LD (40293),A</td>
+<td class="comment-1" rowspan="1">Score for this side</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39866"></span>39866</td>
+<td class="instruction">CALL <a href="40294.html">40294</a></td>
+<td class="comment-1" rowspan="1">Add A (the side number, not the value) to the side's score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39869"></span>39869</td>
+<td class="instruction">JR <a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39871"></span>39871</td>
+<td class="instruction">LD (31388),A</td>
+<td class="comment-1" rowspan="1">Store the target unit's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39874"></span>39874</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the target's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39877"></span>39877</td>
+<td class="instruction">LD IY,(33032)</td>
+<td class="comment-1" rowspan="1">IY=address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39881"></span>39881</td>
+<td class="instruction">LD A,(IY+12)</td>
+<td class="comment-1" rowspan="1">A=weapon's fire damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39884"></span>39884</td>
+<td class="instruction">LD B,(IX+14)</td>
+<td class="comment-1" rowspan="1">B=target's damage class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39887"></span>39887</td>
+<td class="instruction">CALL <a href="31354.html">31354</a></td>
+<td class="comment-1" rowspan="1">A=base damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39890"></span>39890</td>
+<td class="instruction">LD HL,33034</td>
+<td class="comment-1" rowspan="1">HL=damage lost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39893"></span>39893</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Take it away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39894"></span>39894</td>
+<td class="instruction">JR C,<a href="39348.html#39899">39899</a></td>
+<td class="comment-1" rowspan="1">Jump if nothing is left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39896"></span>39896</td>
+<td class="instruction">CALL <a href="31394.html">31394</a></td>
+<td class="comment-1" rowspan="1">Deal the damage</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39899"></span>39899</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39902"></span>39902</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39904"></span>39904</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="4">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39907"></span>39907</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39910"></span>39910</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39913"></span>39913</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="39916"></span>39916</td>
+<td class="instruction">DJNZ <a href="39348.html#39904">39904</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39918"></span>39918</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left after the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39921"></span>39921</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the firer's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39925"></span>39925</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Pay for the shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39928"></span>39928</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39930"></span>39930</td>
+<td class="instruction">LD (32905),A</td>
+<td class="comment-1" rowspan="1">Clear the flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39933"></span>39933</td>
+<td class="instruction">LD A,(39974)</td>
+<td class="comment-1" rowspan="1">A='computer is firing' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39936"></span>39936</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the computer firing?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39937"></span>39937</td>
+<td class="instruction">JR NZ,<a href="39348.html#39964">39964</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39939"></span>39939</td>
+<td class="instruction">LD HL,(33037)</td>
+<td class="comment-1" rowspan="1">HL=saved cursor position (the target)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39942"></span>39942</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39945"></span>39945</td>
+<td class="instruction">LD HL,(33035)</td>
+<td class="comment-1" rowspan="1">HL=saved window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39948"></span>39948</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39951"></span>39951</td>
+<td class="instruction">LD HL,54768</td>
+<td class="comment-1" rowspan="1">Use the fire-mode tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39954"></span>39954</td>
+<td class="instruction">LD (30618),HL</td>
+<td class="comment-1" rowspan="1">Set the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39957"></span>39957</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39960"></span>39960</td>
+<td class="instruction">CALL <a href="33087.html">33087</a></td>
+<td class="comment-1" rowspan="1">Show the fire panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39963"></span>39963</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="39964"></span>39964</td>
+<td class="instruction">LD HL,54768</td>
+<td class="comment-1" rowspan="1">Use the fire-mode tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39967"></span>39967</td>
+<td class="instruction">LD (30618),HL</td>
+<td class="comment-1" rowspan="1">Set the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39970"></span>39970</td>
+<td class="instruction">CALL <a href="33087.html">33087</a></td>
+<td class="comment-1" rowspan="1">Show the fire panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="39973"></span>39973</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39330.html">39330</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39348">Map</a></td>
+<td class="next">
+Next: <a href="39974.html">39974</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

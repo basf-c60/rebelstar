@@ -1,0 +1,4 @@
+# Experiment ai6: Which zone the computer heads for: 60 random set-ups run in the game (sight switched off)
+against a model of the code at 25811-25908 and 26813-26961 (score = weight x value/4 per Raider in the zone,
+times the closeness factor, all in 8-bit arithmetic; the first zone with the highest score wins).
+model agrees with the game in 60 of 60 trials

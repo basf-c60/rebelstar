@@ -1,0 +1,12 @@
+# AI reach statistics: the walking model (tools/aimodel.py, checked against the game in ai9.txt and ai10.txt) walked units
+# turn by turn with sight switched off. Zone pairs are ordered (from, to).
+class 1 (12 action points): 4680 walks (3 random start cells for each of 1,560 zone pairs, fewer where a zone has no free cell): arrived 2978; stuck with no route for anyone 1393; stuck although a route exists 309
+  arrived walks that had a route: 2978; turns over the minimum possible (cheapest route cost / action points, rounded up): +0: 1194, +1: 1137, +2: 420, +3: 112, +4: 54, +5: 29, +6: 17, +7: 12, +8: 2, +9: 1
+class 2 (24 action points): 4680 walks (3 random start cells for each of 1,560 zone pairs, fewer where a zone has no free cell): arrived 3058; stuck with no route for anyone 1394; stuck although a route exists 228
+  arrived walks that had a route: 3058; turns over the minimum possible (cheapest route cost / action points, rounded up): +0: 1844, +1: 923, +2: 224, +3: 46, +4: 13, +5: 6, +6: 1, +7: 1
+zone-level table check: of 1560 ordered zone pairs, 1382 reach the target zone by following the route table and 178 run in a circle
+  of those, 38 pairs have a walkable route between them (class 1, checked from up to six cells of the zone, closed doors closed)
+  target zones most often unreachable by table although walkable: 35 (19), 10 (10), 23 (5), 4 (1), 5 (1), 17 (1), 18 (1)
+  example: zone 15 to zone 35 -> zones visited [15, 37, 15]; zone 37 has no entry for 35
+walks (class 1): 78 zone pairs where at least two of the three walks got stuck although a route exists; by target zone: zone 35 from 19 zones; zone 29 from 10 zones; zone 10 from 10 zones; zone 23 from 6 zones; zone 27 from 6 zones; zone 2 from 3 zones
+route table waypoints in cells no unit can enter: (18,34) = WALL; (11,19) = PROCESS REDUCER; (21,41) = SECURITY DOOR; (7,43) = SECURITY DOOR; (7,48) = SECURITY DOOR; (12,48) = SECURITY DOOR; (6,53) = WALL CONTROLS

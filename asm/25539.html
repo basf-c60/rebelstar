@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 25539</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25534.html">25534</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25539">Map</a></td>
+<td class="next">
+Next: <a href="25619.html">25619</a>
+</td>
+</tr>
+</table>
+<div class="description">25539: Sort a list of three-byte entries</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25450.html">25450</a>, <a href="27311.html">27311</a> and <a href="27475.html">27475</a>. A bubble sort that puts the entries of a list into order of their third byte, smallest first.
+</div>
+<div class="paragraph">
+On entry, <a href="25534.html">25534</a> holds the address of the list and <a href="25534.html#25538">25538</a> one less than the number of entries.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25539"></span>25539</td>
+<td class="instruction">LD A,(25538)</td>
+<td class="comment-1" rowspan="1">A=number of entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25542"></span>25542</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=number of passes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25543"></span>25543</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the pass counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25544"></span>25544</td>
+<td class="instruction">LD A,(25538)</td>
+<td class="comment-1" rowspan="1">A=number of entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25547"></span>25547</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=number of comparisons</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25548"></span>25548</td>
+<td class="instruction">LD HL,(25534)</td>
+<td class="comment-1" rowspan="1">HL=start of the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25551"></span>25551</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="7">Point HL at the third byte of the last entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25553"></span>25553</td>
+<td class="instruction">LD E,B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25554"></span>25554</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25555"></span>25555</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25556"></span>25556</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25557"></span>25557</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25558"></span>25558</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25559"></span>25559</td>
+<td class="instruction">LD (25536),HL</td>
+<td class="comment-1" rowspan="1">Store the sort pointer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25562"></span>25562</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the comparison counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25563"></span>25563</td>
+<td class="instruction">LD HL,(25536)</td>
+<td class="comment-1" rowspan="1">HL=sort pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25566"></span>25566</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="5">Compare this entry's third byte with the previous entry's</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25569"></span>25569</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25570"></span>25570</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25571"></span>25571</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25573"></span>25573</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25574"></span>25574</td>
+<td class="instruction">JR NC,<a href="25539.html#25600">25600</a></td>
+<td class="comment-1" rowspan="1">Jump if they are in order</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25576"></span>25576</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">B=3 (bytes to swap)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25578"></span>25578</td>
+<td class="instruction">LD HL,(25536)</td>
+<td class="comment-1" rowspan="1">HL=sort pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25581"></span>25581</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="5">Swap one byte of the two entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25584"></span>25584</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25585"></span>25585</td>
+<td class="instruction">LD A,(HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25586"></span>25586</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25588"></span>25588</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25589"></span>25589</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store this entry's byte in the previous entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25590"></span>25590</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move back to this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25591"></span>25591</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Store the previous entry's byte here</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25592"></span>25592</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25593"></span>25593</td>
+<td class="instruction">LD (25536),HL</td>
+<td class="comment-1" rowspan="1">Store the sort pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25596"></span>25596</td>
+<td class="instruction">DJNZ <a href="25539.html#25578">25578</a></td>
+<td class="comment-1" rowspan="1">Loop back for all three bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25598"></span>25598</td>
+<td class="instruction">JR <a href="25539.html#25612">25612</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25600"></span>25600</td>
+<td class="instruction">LD HL,(25536)</td>
+<td class="comment-1" rowspan="1">HL=sort pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25603"></span>25603</td>
+<td class="instruction">LD DE,3</td>
+<td class="comment-1" rowspan="3">Move back to the previous entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25606"></span>25606</td>
+<td class="instruction">XOR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25607"></span>25607</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25609"></span>25609</td>
+<td class="instruction">LD (25536),HL</td>
+<td class="comment-1" rowspan="1">Store the sort pointer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25612"></span>25612</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the comparison counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25613"></span>25613</td>
+<td class="instruction">DJNZ <a href="25539.html#25562">25562</a></td>
+<td class="comment-1" rowspan="1">Loop back for the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25615"></span>25615</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the pass counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25616"></span>25616</td>
+<td class="instruction">DJNZ <a href="25539.html#25543">25543</a></td>
+<td class="comment-1" rowspan="1">Loop back for the next pass</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25618"></span>25618</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25534.html">25534</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25539">Map</a></td>
+<td class="next">
+Next: <a href="25619.html">25619</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 38583</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38483.html">38483</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38583">Map</a></td>
+<td class="next">
+Next: <a href="38746.html">38746</a>
+</td>
+</tr>
+</table>
+<div class="description">38583: Open a door or try to move into the target cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38483.html">38483</a>, <a href="38962.html">38962</a> and <a href="41744.html">41744</a> (the first two jump to the shared endings at <a href="38583.html#38663">38663</a>, <a href="38583.html#38709">38709</a> and <a href="38583.html#38730">38730</a>). Some terrain can be opened with an object: if the target cell's terrain record names an object (byte 8) and the unit's object in use is that object, the terrain is replaced by the map code in byte 9 (an open door) for a quarter of the unit's maximum action points. See <a href="../pages/objects.html#keys">the objects page</a> for the doors and keys.
+</div>
+<div class="paragraph">
+Otherwise the move is checked (<a href="30876.html">30876</a>): an enemy in the cell is attacked (<a href="38807.html">38807</a>), impassable terrain is attacked (<a href="38962.html">38962</a>), a possible move is made (<a href="31053.html">31053</a>), and anything else shows a message for a moment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38583"></span>38583</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38586"></span>38586</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38587"></span>38587</td>
+<td class="instruction">CP 146</td>
+<td class="comment-1" rowspan="1">Is it a unit or an object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38589"></span>38589</td>
+<td class="instruction">JR NC,<a href="38583.html#38644">38644</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38591"></span>38591</td>
+<td class="instruction">CALL <a href="34828.html">34828</a></td>
+<td class="comment-1" rowspan="1">Point IY at its terrain record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38594"></span>38594</td>
+<td class="instruction">LD A,(IY+8)</td>
+<td class="comment-1" rowspan="1">A=object that opens the terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38597"></span>38597</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Can it be opened?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38598"></span>38598</td>
+<td class="instruction">JR Z,<a href="38583.html#38644">38644</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38600"></span>38600</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38604"></span>38604</td>
+<td class="instruction">CP (IX+19)</td>
+<td class="comment-1" rowspan="1">Is the unit holding the right object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38607"></span>38607</td>
+<td class="instruction">JR NZ,<a href="38583.html#38644">38644</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38609"></span>38609</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38612"></span>38612</td>
+<td class="instruction">LD B,4</td>
+<td class="comment-1" rowspan="1">B=4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38614"></span>38614</td>
+<td class="instruction">CALL <a href="36612.html">36612</a></td>
+<td class="comment-1" rowspan="1">C=a quarter of them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38617"></span>38617</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=cost</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38618"></span>38618</td>
+<td class="instruction">CALL <a href="37378.html">37378</a></td>
+<td class="comment-1" rowspan="1">Can the unit afford it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38621"></span>38621</td>
+<td class="instruction">JR Z,<a href="38583.html#38709">38709</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38623"></span>38623</td>
+<td class="instruction">LD A,(IY+9)</td>
+<td class="comment-1" rowspan="1">A=map code of the opened terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38626"></span>38626</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=map address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38629"></span>38629</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Open it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38630"></span>38630</td>
+<td class="instruction">LD A,(37377)</td>
+<td class="comment-1" rowspan="1">A=action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38633"></span>38633</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Set the unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38636"></span>38636</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38639"></span>38639</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38642"></span>38642</td>
+<td class="instruction">JR <a href="38583.html#38709">38709</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38644"></span>38644</td>
+<td class="instruction">CALL <a href="30876.html">30876</a></td>
+<td class="comment-1" rowspan="1">Check whether the unit can move there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38647"></span>38647</td>
+<td class="instruction">LD A,(35809)</td>
+<td class="comment-1" rowspan="1">A=movement status</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38650"></span>38650</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is there an enemy in the cell?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38651"></span>38651</td>
+<td class="instruction">JP Z,<a href="38807.html">38807</a></td>
+<td class="comment-1" rowspan="1">Attack it if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38654"></span>38654</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is the move possible?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38656"></span>38656</td>
+<td class="instruction">JR Z,<a href="38583.html#38718">38718</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38658"></span>38658</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is the terrain impassable?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38660"></span>38660</td>
+<td class="instruction">JP Z,<a href="38962.html">38962</a></td>
+<td class="comment-1" rowspan="1">Attack the terrain if so</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38663"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="38962.html">38962</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38663"></span>38663</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">A=message number (status-1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38664"></span>38664</td>
+<td class="instruction">LD (34020),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38667"></span>38667</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38670"></span>38670</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38673"></span>38673</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38676"></span>38676</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38679"></span>38679</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38681"></span>38681</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38684"></span>38684</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=message number: 0 ("YOU CANT MOVE THERE!"), 1 ("NOT ENOUGH ACTION POINTS"), 2 ("NO COMBAT, YOU ARE MOVING PAST A FRIENDLY UNIT") or 3 ("YOU ARE TOO LARGE TO SQUEEZE PAST")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38687"></span>38687</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38690"></span>38690</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38692"></span>38692</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="4">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38695"></span>38695</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38698"></span>38698</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38701"></span>38701</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="38704"></span>38704</td>
+<td class="instruction">DJNZ <a href="38583.html#38692">38692</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38706"></span>38706</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38709"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="38962.html">38962</a> and <a href="41744.html">41744</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38709"></span>38709</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38712"></span>38712</td>
+<td class="instruction">CALL <a href="36085.html">36085</a></td>
+<td class="comment-1" rowspan="1">Put the cursor back on the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38715"></span>38715</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag (carry on controlling the unit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38716"></span>38716</td>
+<td class="instruction">JR <a href="38583.html#38730">38730</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38718"></span>38718</td>
+<td class="instruction">CALL <a href="31053.html">31053</a></td>
+<td class="comment-1" rowspan="1">Move the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38721"></span>38721</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38722"></span>38722</td>
+<td class="instruction">CALL <a href="36552.html">36552</a></td>
+<td class="comment-1" rowspan="1">Show the unit's action points and protection</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38725"></span>38725</td>
+<td class="instruction">CALL <a href="31155.html">31155</a></td>
+<td class="comment-1" rowspan="1">Wait until no key is pressed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38728"></span>38728</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38729"></span>38729</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38730"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="38483.html">38483</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38730"></span>38730</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38734"></span>38734</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38737"></span>38737</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38739"></span>38739</td>
+<td class="instruction">CALL C,<a href="36259.html">36259</a></td>
+<td class="comment-1" rowspan="1">If not, note the unit's position and action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38742"></span>38742</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38744"></span>38744</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Set the zero flag (carry on controlling the unit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38745"></span>38745</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38483.html">38483</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38583">Map</a></td>
+<td class="next">
+Next: <a href="38746.html">38746</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

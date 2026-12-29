@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34556</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34502.html">34502</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34556">Map</a></td>
+<td class="next">
+Next: <a href="34584.html">34584</a>
+</td>
+</tr>
+</table>
+<div class="description">34556: Draw the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. In fire mode the box cursor is flashed instead (<a href="32906.html">32906</a>).
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was P_CURS (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34556"></span>34556</td>
+<td class="instruction">LD A,(33023)</td>
+<td class="comment-1" rowspan="1">A=fire mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34559"></span>34559</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the game in fire mode?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34560"></span>34560</td>
+<td class="instruction">JP NZ,<a href="32906.html">32906</a></td>
+<td class="comment-1" rowspan="1">Flash the box cursor instead if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34563"></span>34563</td>
+<td class="instruction">LD HL,(34016)</td>
+<td class="comment-1" rowspan="1">HL=address of the cursor graphic</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34566"></span>34566</td>
+<td class="instruction">LD (23606),HL</td>
+<td class="comment-1" rowspan="1">Point CHARS at it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34569"></span>34569</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34571"></span>34571</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34574"></span>34574</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34577"></span>34577</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34580"></span>34580</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Draw the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34583"></span>34583</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34502.html">34502</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34556">Map</a></td>
+<td class="next">
+Next: <a href="34584.html">34584</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

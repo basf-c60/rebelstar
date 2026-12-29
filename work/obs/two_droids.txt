@@ -1,0 +1,10 @@
+# Experiment two_droids: 2 Players game: can each kind of unit be selected and ordered by hand in its own side's turn? (flags: bit 4 switched off.)
+side 0 (Raiders), human: selectable by hand = True: units [200, 201, 202, 203, 204, 205, 206, 207, 212, 213, 216, 217, 218]
+side 0 (Raiders), combat droid: selectable by hand = True: units [208, 209, 214, 219]
+side 1 (Operatives), human: selectable by hand = True: units [227, 228, 229, 230, 231, 232, 233, 234, 236, 237, 247, 248]
+side 1 (Operatives), sentry droid: selectable by hand = False: units [223, 239]
+side 1 (Operatives), sentry droid: selectable by hand = True: units [238, 240]
+side 1 (Operatives), android: selectable by hand = True: units [241, 242, 243]
+side 1 (Operatives), master droid: selectable by hand = True: units [235]
+side 1 (Operatives), patrol droid: selectable by hand = False: units [226, 245]
+side 1 (Operatives), patrol droid: selectable by hand = True: units [244, 246]

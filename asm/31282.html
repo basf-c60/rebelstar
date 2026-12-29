@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31282</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31280.html">31280</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31282">Map</a></td>
+<td class="next">
+Next: <a href="31303.html">31303</a>
+</td>
+</tr>
+</table>
+<div class="description">31282: Move the random-number pool pointer on</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="31304.html">31304</a>. The pointer at <a href="31280.html">31280</a> goes round the 32 bytes of the pool.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31282"></span>31282</td>
+<td class="instruction">LD HL,(31280)</td>
+<td class="comment-1" rowspan="1">HL=pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31285"></span>31285</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31286"></span>31286</td>
+<td class="instruction">LD (31280),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31289"></span>31289</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31290"></span>31290</td>
+<td class="instruction">LD DE,31255</td>
+<td class="comment-1" rowspan="1">DE=31255 (end of the pool)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31293"></span>31293</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Has the pointer reached the end?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31295"></span>31295</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31296"></span>31296</td>
+<td class="instruction">LD HL,31223</td>
+<td class="comment-1" rowspan="1">Back to the start of the pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31299"></span>31299</td>
+<td class="instruction">LD (31280),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31302"></span>31302</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31280.html">31280</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31282">Map</a></td>
+<td class="next">
+Next: <a href="31303.html">31303</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

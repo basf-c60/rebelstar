@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 42321</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42086.html">42086</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42321">Map</a></td>
+<td class="next">
+Next: <a href="42467.html">42467</a>
+</td>
+</tr>
+</table>
+<div class="description">42321: Offer the selected unit a drink of coffee</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30694.html">30694</a>. A unit holding COFFEE that still has all its action points is asked 'DO YOU WANT TO DRINK THE COFFEE?'. Pressing Y drinks it: morale goes up by a random amount from 0 to 19 and stamina by a random amount from 0 to 9 (each up to its maximum), the coffee is gone, and the unit has no action points left. N leaves the coffee for later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42321"></span>42321</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42324"></span>42324</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42327"></span>42327</td>
+<td class="instruction">CP (IX+6)</td>
+<td class="comment-1" rowspan="1">Has it all its action points?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42330"></span>42330</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42331"></span>42331</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42334"></span>42334</td>
+<td class="instruction">CP 173</td>
+<td class="comment-1" rowspan="1">Is it COFFEE (173)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42336"></span>42336</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42337"></span>42337</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42340"></span>42340</td>
+<td class="instruction">LD A,69</td>
+<td class="comment-1" rowspan="1">Attribute: bright cyan ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42342"></span>42342</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42345"></span>42345</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42348"></span>42348</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42351"></span>42351</td>
+<td class="instruction">LD A,46</td>
+<td class="comment-1" rowspan="1">Message 46 ("DO YOU WANT TO DRINK THE COFFEE? (Press Y=Yes, N=No)")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42353"></span>42353</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42356"></span>42356</td>
+<td class="instruction">CALL 654</td>
+<td class="comment-1" rowspan="1">Scan the keyboard (ROM KEY-SCAN)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42359"></span>42359</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42360"></span>42360</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="1">Is it N (key 8)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42362"></span>42362</td>
+<td class="instruction">JR Z,<a href="42321.html#42463">42463</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42364"></span>42364</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="1">Is it Y (key 2)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42366"></span>42366</td>
+<td class="instruction">JR NZ,<a href="42321.html#42356">42356</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42368"></span>42368</td>
+<td class="instruction">CALL <a href="34636.html">34636</a></td>
+<td class="comment-1" rowspan="1">Clear the side panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42371"></span>42371</td>
+<td class="instruction">LD A,71</td>
+<td class="comment-1" rowspan="1">Attribute: bright white ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42373"></span>42373</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42376"></span>42376</td>
+<td class="instruction">LD HL,6144</td>
+<td class="comment-1" rowspan="1">Print position: row 0, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42379"></span>42379</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42382"></span>42382</td>
+<td class="instruction">LD A,45</td>
+<td class="comment-1" rowspan="1">Message 45 ("YOU DRINK THE COFFEE")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42384"></span>42384</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42387"></span>42387</td>
+<td class="instruction">LD A,20</td>
+<td class="comment-1" rowspan="1">A=20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42389"></span>42389</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42392"></span>42392</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number from 0 to 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42395"></span>42395</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Store it as the amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42398"></span>42398</td>
+<td class="instruction">LD A,11</td>
+<td class="comment-1" rowspan="1">Offset 11: morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42400"></span>42400</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42403"></span>42403</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add it to the unit's morale</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42406"></span>42406</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="1">A=10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42408"></span>42408</td>
+<td class="instruction">LD (31303),A</td>
+<td class="comment-1" rowspan="1">Set the random number range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42411"></span>42411</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number from 0 to 9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42414"></span>42414</td>
+<td class="instruction">LD (40319),A</td>
+<td class="comment-1" rowspan="1">Store it as the amount to add</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42417"></span>42417</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">Offset 32: stamina</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42419"></span>42419</td>
+<td class="instruction">LD (40320),A</td>
+<td class="comment-1" rowspan="1">Set offset of the field to adjust</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42422"></span>42422</td>
+<td class="instruction">CALL <a href="40321.html">40321</a></td>
+<td class="comment-1" rowspan="1">Add it to the unit's stamina</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42425"></span>42425</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42427"></span>42427</td>
+<td class="instruction">LD (IX+19),0</td>
+<td class="comment-1" rowspan="1">No object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42431"></span>42431</td>
+<td class="instruction">LD HL,(37802)</td>
+<td class="comment-1" rowspan="1">HL=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42434"></span>42434</td>
+<td class="instruction">LD DE,19</td>
+<td class="comment-1" rowspan="2">Point HL at byte 19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42437"></span>42437</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42438"></span>42438</td>
+<td class="instruction">LD DE,2</td>
+<td class="comment-1" rowspan="1">DE=2</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42441"></span>42441</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42442"></span>42442</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42443"></span>42443</td>
+<td class="instruction">CP 173</td>
+<td class="comment-1" rowspan="1">Is it the COFFEE?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42445"></span>42445</td>
+<td class="instruction">JR NZ,<a href="42321.html#42441">42441</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42447"></span>42447</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Empty the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42449"></span>42449</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42451"></span>42451</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">The unit has no action points left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42454"></span>42454</td>
+<td class="instruction">LD HL,42659</td>
+<td class="comment-1" rowspan="1">Make the drinking sound (<a href="42483.html#42659">42659</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42457"></span>42457</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42460"></span>42460</td>
+<td class="instruction">CALL <a href="36939.html">36939</a></td>
+<td class="comment-1" rowspan="1">Change the unit's tile</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42463"></span>42463</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42466"></span>42466</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42086.html">42086</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42321">Map</a></td>
+<td class="next">
+Next: <a href="42467.html">42467</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

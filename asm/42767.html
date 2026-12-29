@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 42767</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42758.html">42758</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42767">Map</a></td>
+<td class="next">
+Next: <a href="42840.html">42840</a>
+</td>
+</tr>
+</table>
+<div class="description">42767: Play a sound effect</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. The entry point at <a href="42767.html#42770">42770</a> plays the sound already in the workspace again.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the sound effect</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42767"></span>42767</td>
+<td class="instruction">CALL <a href="42758.html">42758</a></td>
+<td class="comment-1" rowspan="1">Copy the sound effect to the workspace</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42770"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="31806.html">31806</a>, <a href="33384.html">33384</a> and <a href="40229.html">40229</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42770"></span>42770</td>
+<td class="instruction">LD A,(42737)</td>
+<td class="comment-1" rowspan="1">A=number of steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42773"></span>42773</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=steps</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42774"></span>42774</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the step counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42775"></span>42775</td>
+<td class="instruction">LD A,(42738)</td>
+<td class="comment-1" rowspan="1">A=number of sweeps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42778"></span>42778</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=sweeps</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42779"></span>42779</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the sweep counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42780"></span>42780</td>
+<td class="instruction">LD A,(42740)</td>
+<td class="comment-1" rowspan="1">A=number of half-cycles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42783"></span>42783</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=half-cycles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42784"></span>42784</td>
+<td class="instruction">LD HL,42741</td>
+<td class="comment-1" rowspan="1">Point at the first (delay, change) pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42787"></span>42787</td>
+<td class="instruction">LD DE,2</td>
+<td class="comment-1" rowspan="1">DE=2</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42790"></span>42790</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the half-cycle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42791"></span>42791</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=delay</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42792"></span>42792</td>
+<td class="instruction">LD A,(42739)</td>
+<td class="comment-1" rowspan="1">A=delay scale</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42795"></span>42795</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=scale</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42796"></span>42796</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Count down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42797"></span>42797</td>
+<td class="instruction">JR NZ,<a href="42767.html#42796">42796</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42799"></span>42799</td>
+<td class="instruction">DJNZ <a href="42767.html#42795">42795</a></td>
+<td class="comment-1" rowspan="1">Loop back delay times</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42801"></span>42801</td>
+<td class="instruction">LD A,(42757)</td>
+<td class="comment-1" rowspan="1">A=speaker state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42804"></span>42804</td>
+<td class="instruction">XOR 16</td>
+<td class="comment-1" rowspan="1">Toggle the speaker bit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42806"></span>42806</td>
+<td class="instruction">LD (42757),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42809"></span>42809</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Send it to the speaker</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42811"></span>42811</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the half-cycle counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42812"></span>42812</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42813"></span>42813</td>
+<td class="instruction">DJNZ <a href="42767.html#42790">42790</a></td>
+<td class="comment-1" rowspan="1">Loop back for all the half-cycles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42815"></span>42815</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the sweep counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42816"></span>42816</td>
+<td class="instruction">DJNZ <a href="42767.html#42779">42779</a></td>
+<td class="comment-1" rowspan="1">Loop back for all the sweeps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42818"></span>42818</td>
+<td class="instruction">LD HL,42741</td>
+<td class="comment-1" rowspan="1">Point at the first pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42821"></span>42821</td>
+<td class="instruction">LD A,(42740)</td>
+<td class="comment-1" rowspan="1">A=number of half-cycles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42824"></span>42824</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=half-cycles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42825"></span>42825</td>
+<td class="instruction">LD DE,2</td>
+<td class="comment-1" rowspan="1">DE=2</td>
+</tr>
+<tr>
+<td class="address-2"><span id="42828"></span>42828</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=delay</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42829"></span>42829</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the change</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42830"></span>42830</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42831"></span>42831</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the delay</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42832"></span>42832</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the new delay</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42833"></span>42833</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42834"></span>42834</td>
+<td class="instruction">DJNZ <a href="42767.html#42828">42828</a></td>
+<td class="comment-1" rowspan="1">Loop back for all the pairs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42836"></span>42836</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the step counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42837"></span>42837</td>
+<td class="instruction">DJNZ <a href="42767.html#42774">42774</a></td>
+<td class="comment-1" rowspan="1">Loop back for all the steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="42839"></span>42839</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="42758.html">42758</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42767">Map</a></td>
+<td class="next">
+Next: <a href="42840.html">42840</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

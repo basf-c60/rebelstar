@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 38483</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38183.html">38183</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38483">Map</a></td>
+<td class="next">
+Next: <a href="38583.html">38583</a>
+</td>
+</tr>
+</table>
+<div class="description">38483: Carry out one key press for the selected unit</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30694.html">30694</a> while a unit is selected. The keys are:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Action</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">O</td>
+<td class="" colspan="1" rowspan="1">Change the object in use (<a href="36635.html">36635</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">M</td>
+<td class="" colspan="1" rowspan="1">Drop the object in use (<a href="37174.html">37174</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">P</td>
+<td class="" colspan="1" rowspan="1">Pick up an object (<a href="37965.html">37965</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">F</td>
+<td class="" colspan="1" rowspan="1">Fire mode (<a href="39196.html">39196</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">L</td>
+<td class="" colspan="1" rowspan="1">Load the weapon (<a href="40370.html">40370</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">I</td>
+<td class="" colspan="1" rowspan="1">Show the unit's details (<a href="42076.html">42076</a>)</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">K</td>
+<td class="" colspan="1" rowspan="1">End the unit's control</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Q W E A D Z X C</td>
+<td class="" colspan="1" rowspan="1">Move, open a door, attack or use a special object (<a href="41744.html">41744</a>)</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+None of the first six works while the unit is passing through (standing on) another unit. If K is pressed then, the unit is first put back where it started its move (<a href="36194.html">36194</a>).
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag reset if the unit's control should end</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38483"></span>38483</td>
+<td class="instruction">CALL 654</td>
+<td class="comment-1" rowspan="1">Scan the keyboard (ROM KEY-SCAN)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38486"></span>38486</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38487"></span>38487</td>
+<td class="instruction">LD (34020),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38490"></span>38490</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38494"></span>38494</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38497"></span>38497</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38499"></span>38499</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38502"></span>38502</td>
+<td class="instruction">JR NC,<a href="38483.html#38534">38534</a></td>
+<td class="comment-1" rowspan="1">Jump if so (only K and the direction keys work)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38504"></span>38504</td>
+<td class="instruction">CP 26</td>
+<td class="comment-1" rowspan="1">Is it O (key 26)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38506"></span>38506</td>
+<td class="instruction">CALL Z,<a href="36635.html">36635</a></td>
+<td class="comment-1" rowspan="1">Change the object in use if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38509"></span>38509</td>
+<td class="instruction">CP 16</td>
+<td class="comment-1" rowspan="1">Is it M (key 16)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38511"></span>38511</td>
+<td class="instruction">CALL Z,<a href="37174.html">37174</a></td>
+<td class="comment-1" rowspan="1">Drop the object in use if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38514"></span>38514</td>
+<td class="instruction">CP 34</td>
+<td class="comment-1" rowspan="1">Is it P (key 34)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38516"></span>38516</td>
+<td class="instruction">CALL Z,<a href="37965.html">37965</a></td>
+<td class="comment-1" rowspan="1">Pick up an object if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38519"></span>38519</td>
+<td class="instruction">CP 14</td>
+<td class="comment-1" rowspan="1">Is it F (key 14)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38521"></span>38521</td>
+<td class="instruction">CALL Z,<a href="39196.html">39196</a></td>
+<td class="comment-1" rowspan="1">Enter fire mode if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38524"></span>38524</td>
+<td class="instruction">CP 25</td>
+<td class="comment-1" rowspan="1">Is it L (key 25)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38526"></span>38526</td>
+<td class="instruction">CALL Z,<a href="40370.html">40370</a></td>
+<td class="comment-1" rowspan="1">Load the weapon if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38529"></span>38529</td>
+<td class="instruction">CP 18</td>
+<td class="comment-1" rowspan="1">Is it I (key 18)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38531"></span>38531</td>
+<td class="instruction">CALL Z,<a href="42076.html">42076</a></td>
+<td class="comment-1" rowspan="1">Show the unit's details if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38534"></span>38534</td>
+<td class="instruction">CP 17</td>
+<td class="comment-1" rowspan="1">Is it K (key 17)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38536"></span>38536</td>
+<td class="instruction">JR NZ,<a href="38483.html#38554">38554</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38538"></span>38538</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38542"></span>38542</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38545"></span>38545</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38547"></span>38547</td>
+<td class="instruction">JP NC,<a href="36194.html">36194</a></td>
+<td class="comment-1" rowspan="1">Put it back where it started its move if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38550"></span>38550</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38552"></span>38552</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Reset the zero flag (end the unit's control)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38553"></span>38553</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="38554"></span>38554</td>
+<td class="instruction">LD A,(34020)</td>
+<td class="comment-1" rowspan="1">A=key number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38557"></span>38557</td>
+<td class="instruction">CALL <a href="34209.html">34209</a></td>
+<td class="comment-1" rowspan="1">Move the cursor if it is a direction key</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38560"></span>38560</td>
+<td class="instruction">LD A,(34191)</td>
+<td class="comment-1" rowspan="1">A='cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38563"></span>38563</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Was it a direction key?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38564"></span>38564</td>
+<td class="instruction">JP Z,<a href="38583.html#38730">38730</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38567"></span>38567</td>
+<td class="instruction">CALL <a href="35921.html">35921</a></td>
+<td class="comment-1" rowspan="1">Set the target cell (the cell the cursor has moved to)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38570"></span>38570</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38574"></span>38574</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38577"></span>38577</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="38580"></span>38580</td>
+<td class="instruction">JP <a href="41744.html">41744</a></td>
+<td class="comment-1" rowspan="1">Check for a special object in use, then try to move</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38183.html">38183</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38483">Map</a></td>
+<td class="next">
+Next: <a href="38583.html">38583</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

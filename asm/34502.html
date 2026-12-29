@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34502</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34471.html">34471</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34502">Map</a></td>
+<td class="next">
+Next: <a href="34556.html">34556</a>
+</td>
+</tr>
+</table>
+<div class="description">34502: Update the screen after a cursor move</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34193.html">34193</a>. If the window scrolled, it is redrawn (column by column after a sideways scroll) and the cursor drawn. Otherwise the cursor is drawn in its new place, the old cell is redrawn, and there is a short pause.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was REPRIN (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34502"></span>34502</td>
+<td class="instruction">LD A,(34365)</td>
+<td class="comment-1" rowspan="1">A='window scrolled' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34505"></span>34505</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Did the window scroll?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34506"></span>34506</td>
+<td class="instruction">JR Z,<a href="34502.html#34533">34533</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34508"></span>34508</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34510"></span>34510</td>
+<td class="instruction">LD (34365),A</td>
+<td class="comment-1" rowspan="1">Clear the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34513"></span>34513</td>
+<td class="instruction">LD A,(34190)</td>
+<td class="comment-1" rowspan="1">A='window scrolled sideways' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34516"></span>34516</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Was it a sideways scroll?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34517"></span>34517</td>
+<td class="instruction">JR Z,<a href="34502.html#34526">34526</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34519"></span>34519</td>
+<td class="instruction">CALL <a href="33914.html">33914</a></td>
+<td class="comment-1" rowspan="1">Draw the window column by column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34522"></span>34522</td>
+<td class="instruction">CALL <a href="34556.html">34556</a></td>
+<td class="comment-1" rowspan="1">Draw the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34525"></span>34525</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34526"></span>34526</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">[NORMAL] Draw the window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34529"></span>34529</td>
+<td class="instruction">CALL <a href="34556.html">34556</a></td>
+<td class="comment-1" rowspan="1">Draw the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34532"></span>34532</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34533"></span>34533</td>
+<td class="instruction">CALL <a href="34556.html">34556</a></td>
+<td class="comment-1" rowspan="1">[NOT_SC] Draw the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34536"></span>34536</td>
+<td class="instruction">LD B,80</td>
+<td class="comment-1" rowspan="1">B=80 (not used: the pause below sets B again)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34538"></span>34538</td>
+<td class="instruction">LD DE,(33464)</td>
+<td class="comment-1" rowspan="1">DE=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34542"></span>34542</td>
+<td class="instruction">LD HL,(34018)</td>
+<td class="comment-1" rowspan="1">HL=previous cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34545"></span>34545</td>
+<td class="instruction">CALL <a href="34584.html#34598">34598</a></td>
+<td class="comment-1" rowspan="1">Redraw the map tile there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34548"></span>34548</td>
+<td class="instruction">LD B,80</td>
+<td class="comment-1" rowspan="1">B=80</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34550"></span>34550</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="1">[LOO_11] Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34553"></span>34553</td>
+<td class="instruction">DJNZ <a href="34502.html#34550">34550</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34555"></span>34555</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34471.html">34471</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34502">Map</a></td>
+<td class="next">
+Next: <a href="34556.html">34556</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

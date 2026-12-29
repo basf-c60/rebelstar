@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 24700</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="../maps/all.html#24700">Map</a></td>
+<td class="next">
+Next: <a href="24785.html">24785</a>
+</td>
+</tr>
+</table>
+<div class="description">24700: Start the game: ask for the difficulty level</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The BASIC loader runs this with RANDOMIZE USR 24700 straight after loading. It clears the screen, asks for a difficulty level from 1 to 8, and then takes units out of the game for any level below 8.
+</div>
+<div class="paragraph">
+Each level below 8 removes one group of four units from the table at <a href="24785.html">24785</a>: three Operatives and one Raider. A unit is removed by setting its arrival turn (byte 29 of its record) to 255. The game ends at turn 80 (see <a href="30002.html">30002</a>), so that turn itself never comes, but a Raider can still turn up once the defence lasers have fallen; see <a href="../reference/bugs.html#comeback">the bugs page</a>. So level 8 plays with every unit, and level 1 removes 21 Operatives and 7 Raiders. See <a href="../reference/trivia.html#difficulty">the difficulty level fact</a>.
+</div>
+<div class="paragraph">
+When this routine returns, BASIC line 5 calls <a href="24900.html">24900</a> over and over, once for each game turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="24700"></span>24700</td>
+<td class="instruction">CALL <a href="30102.html">30102</a></td>
+<td class="comment-1" rowspan="1">Clear the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24703"></span>24703</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">Set bit 3 of FLAGS2 (CAPS LOCK on), so the ROM returns upper case letters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24705"></span>24705</td>
+<td class="instruction">LD (23658),A</td>
+<td class="comment-1" rowspan="1">Set FLAGS2 (CAPS LOCK)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24708"></span>24708</td>
+<td class="instruction">LD HL,1546</td>
+<td class="comment-1" rowspan="1">Print position: row 10, column 6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24711"></span>24711</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24714"></span>24714</td>
+<td class="instruction">LD A,70</td>
+<td class="comment-1" rowspan="1">Attribute: bright yellow ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24716"></span>24716</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24719"></span>24719</td>
+<td class="instruction">LD A,110</td>
+<td class="comment-1" rowspan="1">Print message 110 ("WHAT DIFFICULTY LEVEL DO YOU WANT?")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24721"></span>24721</td>
+<td class="instruction">CALL <a href="34852.html">34852</a></td>
+<td class="comment-1" rowspan="1">Print a message from table A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24724"></span>24724</td>
+<td class="instruction">LD A,68</td>
+<td class="comment-1" rowspan="1">Attribute: bright green ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24726"></span>24726</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24729"></span>24729</td>
+<td class="instruction">LD HL,1548</td>
+<td class="comment-1" rowspan="1">Print position: row 12, column 6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24732"></span>24732</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24735"></span>24735</td>
+<td class="instruction">LD A,111</td>
+<td class="comment-1" rowspan="1">Print message 111 ("(PRESS 1 TO 8)")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24737"></span>24737</td>
+<td class="instruction">CALL <a href="34852.html">34852</a></td>
+<td class="comment-1" rowspan="1">Print a message from table A</td>
+</tr>
+<tr>
+<td class="address-2"><span id="24740"></span>24740</td>
+<td class="instruction">CALL 703</td>
+<td class="comment-1" rowspan="1">Read the keyboard (ROM KEYBOARD routine): A=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24743"></span>24743</td>
+<td class="instruction">CP 49</td>
+<td class="comment-1" rowspan="4">Wait for a key from '1' to '8'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24745"></span>24745</td>
+<td class="instruction">JR C,<a href="24700.html#24740">24740</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="24747"></span>24747</td>
+<td class="instruction">CP 57</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24749"></span>24749</td>
+<td class="instruction">JR NC,<a href="24700.html#24740">24740</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="24751"></span>24751</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the key</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24752"></span>24752</td>
+<td class="instruction">LD HL,42551</td>
+<td class="comment-1" rowspan="1">Make the 'key accepted' sound (<a href="42483.html#42551">42551</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24755"></span>24755</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24758"></span>24758</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the key</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24759"></span>24759</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=key code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24760"></span>24760</td>
+<td class="instruction">LD A,56</td>
+<td class="comment-1" rowspan="1">A=8-level (56 is the code for '8')</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24762"></span>24762</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">A=8-level</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24763"></span>24763</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the level is 8 (keep every unit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24764"></span>24764</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="2">A=number of units to remove (4 for each level below 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24766"></span>24766</td>
+<td class="instruction">SLA A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24768"></span>24768</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=number of units to remove</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24769"></span>24769</td>
+<td class="instruction">LD HL,24785</td>
+<td class="comment-1" rowspan="1">HL=table of addresses of arrival turns at <a href="24785.html">24785</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="24772"></span>24772</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24773"></span>24773</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">DE=address of the next unit's arrival turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24774"></span>24774</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24775"></span>24775</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24776"></span>24776</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the arrival turn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24777"></span>24777</td>
+<td class="instruction">LD (HL),255</td>
+<td class="comment-1" rowspan="1">Set it to 255 (the unit never arrives)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24779"></span>24779</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24780"></span>24780</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next table entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24781"></span>24781</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24782"></span>24782</td>
+<td class="instruction">DJNZ <a href="24700.html#24772">24772</a></td>
+<td class="comment-1" rowspan="1">Loop back until every chosen unit has been removed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="24784"></span>24784</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+</td>
+<td class="up">Up: <a href="../maps/all.html#24700">Map</a></td>
+<td class="next">
+Next: <a href="24785.html">24785</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

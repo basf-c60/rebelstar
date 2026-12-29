@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32978</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32906.html">32906</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32978">Map</a></td>
+<td class="next">
+Next: <a href="33023.html">33023</a>
+</td>
+</tr>
+</table>
+<div class="description">32978: Invert the fire-mode cursor box</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="32906.html">32906</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R32901</td>
+<td class="register-desc">Pixel row and column of the box</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32978"></span>32978</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32980"></span>32980</td>
+<td class="instruction">LD (31889),A</td>
+<td class="comment-1" rowspan="1">Mode 2: invert pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32983"></span>32983</td>
+<td class="instruction">LD HL,32817</td>
+<td class="comment-1" rowspan="1">Point at the offset table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32986"></span>32986</td>
+<td class="instruction">LD (32899),HL</td>
+<td class="comment-1" rowspan="1">Set the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32989"></span>32989</td>
+<td class="instruction">LD B,41</td>
+<td class="comment-1" rowspan="1">B=41 (pixels)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32991"></span>32991</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32992"></span>32992</td>
+<td class="instruction">LD HL,(32899)</td>
+<td class="comment-1" rowspan="1">HL=table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32995"></span>32995</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=row offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32996"></span>32996</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32997"></span>32997</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=column offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32998"></span>32998</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32999"></span>32999</td>
+<td class="instruction">LD (32899),HL</td>
+<td class="comment-1" rowspan="1">Store the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33002"></span>33002</td>
+<td class="instruction">LD A,(32902)</td>
+<td class="comment-1" rowspan="1">A=pixel column of the box</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33005"></span>33005</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the column offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33006"></span>33006</td>
+<td class="instruction">LD (31886),A</td>
+<td class="comment-1" rowspan="1">Store it for plotting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33009"></span>33009</td>
+<td class="instruction">LD A,(32901)</td>
+<td class="comment-1" rowspan="1">A=pixel row of the box</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33012"></span>33012</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the row offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33013"></span>33013</td>
+<td class="instruction">LD (31887),A</td>
+<td class="comment-1" rowspan="1">Store it for plotting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33016"></span>33016</td>
+<td class="instruction">CALL <a href="31890.html">31890</a></td>
+<td class="comment-1" rowspan="1">Invert the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33019"></span>33019</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33020"></span>33020</td>
+<td class="instruction">DJNZ <a href="32978.html#32991">32991</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 41 pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33022"></span>33022</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32906.html">32906</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32978">Map</a></td>
+<td class="next">
+Next: <a href="33023.html">33023</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

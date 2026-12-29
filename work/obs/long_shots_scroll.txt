@@ -1,0 +1,5 @@
+# Experiment long_shots_scroll: Aiming at a cell outside the first window: in fire mode the cursor is moved with the D key until the window has scrolled and the cursor is on the target
+(20 or 30 cells away), then 1 fires. 30 shots each, a Sentry droid (armour 0, constitution 250) as the target, Leon Trotsky's laser gun (chance 32).
+After the shot the window should be back on the firer (the routine puts it back, 39490).
+20 cells: window before (20, 0), when firing (20, 15), cursor on cell (25, 25) (target at (25, 25)), panel chance 32, window after the shot (20, 15); 17 of 30 shots did damage, mean damage 14.7, largest 26
+30 cells: window before (20, 0), when firing (20, 25), cursor on cell (25, 35) (target at (25, 35)), panel chance 32, window after the shot (20, 25); 11 of 30 shots did damage, mean damage 21.5, largest 31

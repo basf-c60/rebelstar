@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 37678</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37517.html">37517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37678">Map</a></td>
+<td class="next">
+Next: <a href="37739.html">37739</a>
+</td>
+</tr>
+</table>
+<div class="description">37678: Take an object out of the object table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="37965.html">37965</a>. Removes the first entry for the object in <a href="37116.html">37116</a> with the ammunition in <a href="37116.html#37117">37117</a> at the target cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37678"></span>37678</td>
+<td class="instruction">LD HL,63900</td>
+<td class="comment-1" rowspan="1">Point at the object table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37681"></span>37681</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Set the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37684"></span>37684</td>
+<td class="instruction">LD B,200</td>
+<td class="comment-1" rowspan="1">B=200 (entries)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37686"></span>37686</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37687"></span>37687</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37690"></span>37690</td>
+<td class="instruction">LD A,(37116)</td>
+<td class="comment-1" rowspan="1">A=object code wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37693"></span>37693</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is this it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37694"></span>37694</td>
+<td class="instruction">JR NZ,<a href="37678.html#37725">37725</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37696"></span>37696</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37697"></span>37697</td>
+<td class="instruction">LD A,(35804)</td>
+<td class="comment-1" rowspan="1">A=target row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37700"></span>37700</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37701"></span>37701</td>
+<td class="instruction">JR NZ,<a href="37678.html#37725">37725</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37703"></span>37703</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37704"></span>37704</td>
+<td class="instruction">LD A,(35805)</td>
+<td class="comment-1" rowspan="1">A=target column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37707"></span>37707</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37708"></span>37708</td>
+<td class="instruction">JR NZ,<a href="37678.html#37725">37725</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37710"></span>37710</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the ammunition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37711"></span>37711</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37712"></span>37712</td>
+<td class="instruction">LD A,(37117)</td>
+<td class="comment-1" rowspan="1">A=ammunition wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37715"></span>37715</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it match?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37716"></span>37716</td>
+<td class="instruction">JR NZ,<a href="37678.html#37725">37725</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37718"></span>37718</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37721"></span>37721</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Free the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37723"></span>37723</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37724"></span>37724</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="37725"></span>37725</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37726"></span>37726</td>
+<td class="instruction">LD HL,(33472)</td>
+<td class="comment-1" rowspan="1">HL=table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37729"></span>37729</td>
+<td class="instruction">LD DE,5</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37732"></span>37732</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37733"></span>37733</td>
+<td class="instruction">LD (33472),HL</td>
+<td class="comment-1" rowspan="1">Store the table pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37736"></span>37736</td>
+<td class="instruction">DJNZ <a href="37678.html#37686">37686</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 200 entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="37738"></span>37738</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="37517.html">37517</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#37678">Map</a></td>
+<td class="next">
+Next: <a href="37739.html">37739</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

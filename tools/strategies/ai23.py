@@ -1,0 +1,37 @@
+"""Which of three (and four) visible Raiders does the computer aim at? The target cell of each shot is read from the saved cursor position (33035-33038)
+after the shot, so a shot that misses is counted by the Raider it was aimed at.  Android 230 at (28,12), one snap shot (7 action points);
+three Raiders at (26,16), (28,18), (30,16) (map order: first, second, third), then four at (24,16), (26,18), (28,20), (30,18).
+Expected from the random number routine (see the random numbers page): 32.3 / 35.3 / 32.4 for three, 23.7 / 24.7 / 25.6 / 26.0 for four."""
+import random
+from aitest import *
+
+
+def target_cell(d):
+    top, left = d.m[33035], d.m[33036]
+    return (top + d.m[33037] // 16, left + d.m[33038] // 16)
+
+
+def run(log):
+    for label, cells, n in [x for x in (('three', [(26, 16), (28, 18), (30, 16)], 1200), ('four', [(24, 16), (26, 18), (28, 20), (30, 18)], 1200)) if x[2]]:
+        codes = [200, 201, 202, 203, 204, 205][:len(cells)]
+        counts = [0] * len(cells)
+        other = 0
+        for seed in range(n):
+            d = Driver()
+            clear_units(d, {230, *codes})
+            arena(d, 22, 33, 10, 24)
+            for r in codes:
+                d.setub(r, 9, 250); d.setub(r, 8, 250); d.setub(r, 13, 0)
+            rnd = random.Random(seed + 4000)
+            for k in range(32):
+                d.m[31223 + k] = rnd.randrange(256)
+            d.m[23672] = rnd.randrange(256)
+            d.m[33037] = d.m[33038] = 0
+            ai_turn(d, 230, (28, 12), list(zip(codes, cells)), ap=18, limit=3000, ap_now=7)
+            t = target_cell(d)
+            if t in cells:
+                counts[cells.index(t)] += 1
+            else:
+                other += 1
+        tot = sum(counts)
+        log(f'{label} Raiders in sight, {n} snap shots: aimed at the first, second, ... {counts} = {[round(100 * c / max(1, tot), 1) for c in counts]} per cent; target not one of the Raiders {other}')

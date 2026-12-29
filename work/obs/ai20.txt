@@ -1,0 +1,5 @@
+# Experiment ai20: Which of two visible Raiders does the computer shoot at? Android 230 (one snap shot: 7 action points) at (28,12) sees Raider A
+at (26,16) (higher up the map) and Raider B at (30,16). The routine at 27111 lists Raiders in map order and #R26084 picks
+one with the random number routine (range 2: real odds 42.77% for the first, 57.23% for the second).
+120 single snap shots: only the upper Raider was hit 34, only the lower 44, both 0, neither 42
+(a shot that is aimed at one Raider can still end on the other or on nothing, so the counts are only roughly 43:57)

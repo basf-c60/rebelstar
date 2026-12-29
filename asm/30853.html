@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30853</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30694.html">30694</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30853">Map</a></td>
+<td class="next">
+Next: <a href="30876.html">30876</a>
+</td>
+</tr>
+</table>
+<div class="description">30853: Show the cursor information and the turn controls</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="24956.html">24956</a>, <a href="35943.html">35943</a> and <a href="42066.html">42066</a>. The routine at <a href="30694.html">30694</a> also runs on into it when a unit's control ends. Prints the panel labels and the turn controls (message 4) on the right of the screen, and what is under the cursor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30853"></span>30853</td>
+<td class="instruction">CALL <a href="34611.html">34611</a></td>
+<td class="comment-1" rowspan="1">Print the cursor information panel labels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30856"></span>30856</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Attribute: cyan ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30858"></span>30858</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30861"></span>30861</td>
+<td class="instruction">LD HL,6161</td>
+<td class="comment-1" rowspan="1">Print position: row 17, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30864"></span>30864</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30867"></span>30867</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Print message 4 (the turn controls: "S=SELECT 0=END TURN N=NEXT UNIT I=INFO J=CENTRE")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30869"></span>30869</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30872"></span>30872</td>
+<td class="instruction">CALL <a href="34662.html">34662</a></td>
+<td class="comment-1" rowspan="1">Show what is under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30875"></span>30875</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30694.html">30694</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30853">Map</a></td>
+<td class="next">
+Next: <a href="30876.html">30876</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

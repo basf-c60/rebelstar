@@ -1,0 +1,94 @@
+# Experiment objects: Picking up, dropping, changing and loading objects: the normal path and
+the refusals (full inventory, too heavy, no room, not enough action points).
+
+## Pick up an AUTO-RIFLE (ammunition 7)
+before: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 150, flags 00000000, pos (31, 0)
+before: objects in cell (31, 0): [('AUTO- RIFLE', 7)]
+panel after P: Press1-1 / K=Return / (1):7 / AUTO- / RIFLE
+after: LEON TROTSKY (201): AP 14/19, con 32/32, morale 230/230, stamina 180/180, in use AUTO- RIFLE x7, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, AUTO- RIFLE x7, under 0, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): []
+expected cost: round(19/4) = 5
+
+## Pick up the third (last) of three objects
+before: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 166, flags 00000000, pos (31, 0)
+before: objects in cell (31, 0): [('MEDI- PROBE', 0), ('LAWN MOWER', 0), ('DROID PROBE', 0)]
+panel after P: Press1-3 / K=Return / (1):0 / MEDI- / PROBE / (2):0 / LAWN / MOWER / (3):0 / DROID / PROBE
+after: LEON TROTSKY (201): AP 14/19, con 32/32, morale 230/230, stamina 180/180, in use DROID PROBE x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, DROID PROBE x0, under 166, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): [('MEDI- PROBE', 0), ('LAWN MOWER', 0)]
+
+## Pick up with four things already carried
+before: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, MEDI- PROBE x0, under 165, flags 00000000, pos (31, 0)
+before: objects in cell (31, 0): [('DROID KEY', 0)]
+panel: YOU / ALREADY / CARRY / FOUR / THINGS
+after: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, MEDI- PROBE x0, under 165, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): [('DROID KEY', 0)]
+
+## Pick up a DEAD BODY (weight 35) with 9 carried and strength 20
+before: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 155, flags 00000000, pos (31, 0)
+before: objects in cell (31, 0): [('DEAD BODY', 0)]
+panel: OBJECT / IS / TOO / HEAVY / TO / CARRY
+after: LEON TROTSKY (201): AP 19/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 155, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): [('DEAD BODY', 0)]
+
+## Pick up a LASER HEAD (weight 24): allowed, but burdened
+after: LEON TROTSKY (201): AP 14/19, con 32/32, morale 230/230, stamina 180/180, in use LASER HEAD x255, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, LASER HEAD x255, under 0, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): []
+panel: LEON / TROTSKY / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 14 / PROTEC: / 0 / BURDENED / K=CANCEL / I=INFO / F=FIRE /   MODE / M=DROP /   OBJECT / O=CHANGE /   OBJECT / P=PICKUP /   OBJECT / L=LOAD
+burdened flag (37887): 1
+
+## Pick up with only 4 action points
+panel: NOT / ENOUGH / ACTION / POINTS
+after: LEON TROTSKY (201): AP 4/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 150, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): [('AUTO- RIFLE', 7)]
+
+## Change object: 1 with nothing in use, then 2
+panel after O: OBJECT / IN USE: / Ammo: / Which do / you want / to use? / Press1-4 / 0=None / K=Return / (1)6 / LASER / GUN / (2)0 / LIGHT / SABRE / (3)0 / LASER / PACK-1 / (4)
+after 1: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+after 1: objects in cell (31, 0): []
+after 2: LEON TROTSKY (201): AP 13/19, con 32/32, morale 230/230, stamina 180/180, in use LIGHT SABRE x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+after 2: objects in cell (31, 0): []
+after 0: LEON TROTSKY (201): AP 11/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+after 0: objects in cell (31, 0): []
+expected costs: round(19/10)=2, round(19/5)=4, round(19/10)=2
+
+## Drop the LASER GUN
+before drop: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+before drop: objects in cell (31, 0): []
+after drop: LEON TROTSKY (201): AP 15/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LIGHT SABRE x0, LASER PACK-1 x0, under 146, flags 00000000, pos (31, 0)
+after drop: objects in cell (31, 0): [('LASER GUN', 6)]
+map code under the unit: 146
+
+## Drop the LASER GUN where two DEAD BODIES lie (bulk 10+10+2)
+before drop: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 155, flags 00000000, pos (31, 0)
+before drop: objects in cell (31, 0): [('DEAD BODY', 0), ('DEAD BODY', 0)]
+panel: NO / ROOM / TO / DROP / OBJECT
+after drop: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 155, flags 00000000, pos (31, 0)
+after drop: objects in cell (31, 0): [('DEAD BODY', 0), ('DEAD BODY', 0)]
+
+## Drop the LASER GUN where ten PISTOL CLIPs lie
+panel: NO / ROOM / TO / DROP / OBJECT
+after drop: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, LASER PACK-1 x0, under 169, flags 00000000, pos (31, 0)
+after drop: objects in cell (31, 0): [('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0)]
+
+## Drop the LASER GUN where nine PISTOL CLIPs lie
+after drop: LEON TROTSKY (201): AP 15/19, con 32/32, morale 230/230, stamina 180/180, in use nothing x0, carries LIGHT SABRE x0, LASER PACK-1 x0, under 146, flags 00000000, pos (31, 0)
+after drop: objects in cell (31, 0): [('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('PISTOL CLIP', 0), ('LASER GUN', 6)]
+
+## Load the LASER GUN (2 shots left) from a LASER PACK-1
+before load: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x2, carries LASER GUN x2, LIGHT SABRE x0, LASER PACK-1 x0, under 0, flags 00000000, pos (31, 0)
+before load: objects in cell (31, 0): []
+panel: WEAPON / IS / LOADED
+after load: LEON TROTSKY (201): AP 7/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, under 0, flags 00000000, pos (31, 0)
+after load: objects in cell (31, 0): []
+expected cost: round(19/2) = 10; clip size (byte 1 of LASER PACK-1) = 6
+
+## Load with no clip carried
+panel: LEON / TROTSKY / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 17 / PROTEC: / 0 / K=CANCEL / I=INFO / F=FIRE /   MODE / M=DROP /   OBJECT / O=CHANGE /   OBJECT / P=PICKUP /   OBJECT / L=LOAD
+after: LEON TROTSKY (201): AP 17/19, con 32/32, morale 230/230, stamina 180/180, in use LASER GUN x6, carries LASER GUN x6, LIGHT SABRE x0, under 0, flags 00000000, pos (31, 0)
+after: objects in cell (31, 0): []
+
+## Combat droid 208 tries O, M and P
+before: COMBAT DROID (208): AP 20/20, con 50/50, morale 255/255, stamina 190/190, in use BLAST TORCH x4, carries BLAST TORCH x4, under 150, flags 00001111, pos (35, 0)
+before: objects in cell (35, 0): [('AUTO- RIFLE', 7)]
+after: COMBAT DROID (208): AP 20/20, con 50/50, morale 255/255, stamina 190/190, in use BLAST TORCH x4, carries BLAST TORCH x4, under 150, flags 00001111, pos (35, 0)
+after: objects in cell (35, 0): [('AUTO- RIFLE', 7)]

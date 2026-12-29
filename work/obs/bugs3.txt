@@ -1,0 +1,13 @@
+# Experiment bugs3: The 80th turn check, and what happens after the blocked-arrival RET.
+## The Raiders' 80th turn
+turn number 80, computer destroyed=True: first reached 30047 (RAIDERS LOSE)
+turn number 80, computer destroyed=False: first reached 30047 (RAIDERS LOSE)
+turn number 79, computer destroyed=True: first reached 30078 (RAIDERS WIN)
+turn number 79, computer destroyed=False: first reached 25621 (the Operatives play)
+
+## After the RET at 40666 (blocked arrival area)
+normal SP in the Raiders' turn loop: 24652
+reached 40666: True turn 2 side 0
+then reached the Raiders' turn loop: True SP 24646 turn 2
+unit 211 (due the same turn) on the map: None
+after ending turn 2: reached 30646 turn 3 side 0 SP 24646

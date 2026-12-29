@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32498</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32434.html">32434</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32498">Map</a></td>
+<td class="next">
+Next: <a href="32509.html">32509</a>
+</td>
+</tr>
+</table>
+<div class="description">32498: Check whether a line is still in range</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="32341.html">32341</a> and <a href="41132.html">41132</a>.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Carry flag set if the distance travelled is less than the range</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32498"></span>32498</td>
+<td class="instruction">LD HL,(32144)</td>
+<td class="comment-1" rowspan="1">HL=distance travelled</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32501"></span>32501</td>
+<td class="instruction">LD DE,(32142)</td>
+<td class="comment-1" rowspan="1">DE=range</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32505"></span>32505</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32506"></span>32506</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Compare them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32508"></span>32508</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32434.html">32434</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32498">Map</a></td>
+<td class="next">
+Next: <a href="32509.html">32509</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

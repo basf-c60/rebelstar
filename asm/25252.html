@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 25252</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25250.html">25250</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25252">Map</a></td>
+<td class="next">
+Next: <a href="25301.html">25301</a>
+</td>
+</tr>
+</table>
+<div class="description">25252: Find the AI zone that contains a cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">25811</a>, <a href="26813.html">26813</a> and <a href="27311.html">27311</a>. The map is divided into 40 zones (numbered 0 to 39) by the 52 rectangles in the table at <a href="28614.html">28614</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Row of the cell</td>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Column of the cell</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Zone number, or 255 if the cell is in no zone</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25252"></span>25252</td>
+<td class="instruction">LD B,52</td>
+<td class="comment-1" rowspan="1">B=52 (number of rectangles)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25254"></span>25254</td>
+<td class="instruction">LD HL,28614</td>
+<td class="comment-1" rowspan="2">Point at the first rectangle</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25257"></span>25257</td>
+<td class="instruction">LD (25250),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25260"></span>25260</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25261"></span>25261</td>
+<td class="instruction">LD HL,(25250)</td>
+<td class="comment-1" rowspan="1">HL=address of the rectangle</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25264"></span>25264</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=row of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25265"></span>25265</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it above the rectangle's top row?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25266"></span>25266</td>
+<td class="instruction">JR C,<a href="25252.html#25285">25285</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25268"></span>25268</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the rectangle's bottom row (exclusive)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25269"></span>25269</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the cell's row below the rectangle?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25270"></span>25270</td>
+<td class="instruction">JR NC,<a href="25252.html#25285">25285</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25272"></span>25272</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=column of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25273"></span>25273</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the rectangle's left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25274"></span>25274</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the cell left of the rectangle?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25275"></span>25275</td>
+<td class="instruction">JR C,<a href="25252.html#25285">25285</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25277"></span>25277</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the rectangle's right column (exclusive)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25278"></span>25278</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the cell right of the rectangle?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25279"></span>25279</td>
+<td class="instruction">JR NC,<a href="25252.html#25285">25285</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25281"></span>25281</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the zone number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25282"></span>25282</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=zone number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25283"></span>25283</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25284"></span>25284</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return with the zone number</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25285"></span>25285</td>
+<td class="instruction">LD HL,(25250)</td>
+<td class="comment-1" rowspan="1">HL=address of the rectangle</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25288"></span>25288</td>
+<td class="instruction">LD BC,5</td>
+<td class="comment-1" rowspan="3">Move to the next rectangle</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25291"></span>25291</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25292"></span>25292</td>
+<td class="instruction">LD (25250),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25295"></span>25295</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25296"></span>25296</td>
+<td class="instruction">DJNZ <a href="25252.html#25260">25260</a></td>
+<td class="comment-1" rowspan="1">Loop back until every rectangle has been checked</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25298"></span>25298</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255: the cell is in no zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25300"></span>25300</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25250.html">25250</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25252">Map</a></td>
+<td class="next">
+Next: <a href="25301.html">25301</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

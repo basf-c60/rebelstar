@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31354</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31304.html">31304</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31354">Map</a></td>
+<td class="next">
+Next: <a href="31370.html">31370</a>
+</td>
+</tr>
+</table>
+<div class="description">31354: Look up the damage table</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="38807.html">38807</a>, <a href="38962.html">38962</a> and <a href="39348.html">39348</a>. Gives the base damage that a weapon's damage row does against a target's damage class, from the table at <a href="45388.html">45388</a> (eight bytes a row).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Damage row (from the weapon, or the unit's unarmed damage)</td>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Target's damage class</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Base damage</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31354"></span>31354</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="5">HL=8*damage row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31356"></span>31356</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31357"></span>31357</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31358"></span>31358</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31359"></span>31359</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31360"></span>31360</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="3">Add the damage class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31362"></span>31362</td>
+<td class="instruction">LD E,B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31363"></span>31363</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31364"></span>31364</td>
+<td class="instruction">LD DE,45388</td>
+<td class="comment-1" rowspan="1">DE=45388 (the damage table)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31367"></span>31367</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the table entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31368"></span>31368</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=base damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31369"></span>31369</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31304.html">31304</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31354">Map</a></td>
+<td class="next">
+Next: <a href="31370.html">31370</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

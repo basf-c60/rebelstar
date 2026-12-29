@@ -1,0 +1,5 @@
+# Experiment torch_hang: Does a real BLAST TORCH shot ever hang the game (the deviation routine at 33257 with a chance to hit of 85)?
+Combat droid 208 fires aimed shots (chance 85, so 15% miss) at a target 3 cells away, the pool and timer being varied from shot to shot.
+A shot is 'stuck' if the action points have not changed 300 frames after the key press (a normal shot is finished in under 100; the ammunition is used up before the shot is drawn, the action points after it);
+a stuck shot is then given 3000 more frames and the program counter is read.
+chance on the panel 85; 3460 aimed torch shots fired in 273 seconds; stuck shots: [(3460, 33300, True)]

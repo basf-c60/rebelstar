@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32169</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32146.html">32146</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32169">Map</a></td>
+<td class="next">
+Next: <a href="32341.html">32341</a>
+</td>
+</tr>
+</table>
+<div class="description">32169: Set up a line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27111.html">27111</a>, <a href="32341.html">32341</a> and <a href="41132.html">41132</a>. Works out the distances and steps for a line from <a href="32112.html">32112</a>-<a href="32112.html#32114">32114</a> to <a href="32112.html#32116">32116</a>-<a href="32112.html#32118">32118</a>, and clears the shot trail buffer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32169"></span>32169</td>
+<td class="instruction">LD HL,(32116)</td>
+<td class="comment-1" rowspan="1">HL=end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32172"></span>32172</td>
+<td class="instruction">LD DE,(32112)</td>
+<td class="comment-1" rowspan="1">DE=start column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32176"></span>32176</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32177"></span>32177</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=end column-start column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32179"></span>32179</td>
+<td class="instruction">JR C,<a href="32169.html#32192">32192</a></td>
+<td class="comment-1" rowspan="1">Jump if the line goes left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32181"></span>32181</td>
+<td class="instruction">LD (32124),HL</td>
+<td class="comment-1" rowspan="1">Store the column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32184"></span>32184</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="2">Column step +1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32187"></span>32187</td>
+<td class="instruction">LD (32130),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32190"></span>32190</td>
+<td class="instruction">JR <a href="32169.html#32211">32211</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32192"></span>32192</td>
+<td class="instruction">LD HL,(32112)</td>
+<td class="comment-1" rowspan="4">Column distance=start column-end column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32195"></span>32195</td>
+<td class="instruction">LD DE,(32116)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32199"></span>32199</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32200"></span>32200</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32202"></span>32202</td>
+<td class="instruction">LD (32124),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32205"></span>32205</td>
+<td class="instruction">LD HL,65535</td>
+<td class="comment-1" rowspan="2">Column step -1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32208"></span>32208</td>
+<td class="instruction">LD (32130),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32211"></span>32211</td>
+<td class="instruction">LD HL,(32118)</td>
+<td class="comment-1" rowspan="1">HL=end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32214"></span>32214</td>
+<td class="instruction">LD DE,(32114)</td>
+<td class="comment-1" rowspan="1">DE=start row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32218"></span>32218</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32219"></span>32219</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=end row-start row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32221"></span>32221</td>
+<td class="instruction">JR C,<a href="32169.html#32234">32234</a></td>
+<td class="comment-1" rowspan="1">Jump if the line goes up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32223"></span>32223</td>
+<td class="instruction">LD (32126),HL</td>
+<td class="comment-1" rowspan="1">Store the row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32226"></span>32226</td>
+<td class="instruction">LD HL,1</td>
+<td class="comment-1" rowspan="2">Row step +1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32229"></span>32229</td>
+<td class="instruction">LD (32128),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32232"></span>32232</td>
+<td class="instruction">JR <a href="32169.html#32253">32253</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32234"></span>32234</td>
+<td class="instruction">LD HL,(32114)</td>
+<td class="comment-1" rowspan="4">Row distance=start row-end row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32237"></span>32237</td>
+<td class="instruction">LD DE,(32118)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32241"></span>32241</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32242"></span>32242</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32244"></span>32244</td>
+<td class="instruction">LD (32126),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32247"></span>32247</td>
+<td class="instruction">LD HL,65535</td>
+<td class="comment-1" rowspan="2">Row step -1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32250"></span>32250</td>
+<td class="instruction">LD (32128),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32253"></span>32253</td>
+<td class="instruction">LD HL,(32124)</td>
+<td class="comment-1" rowspan="1">HL=column distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32256"></span>32256</td>
+<td class="instruction">LD DE,(32126)</td>
+<td class="comment-1" rowspan="1">DE=row distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32260"></span>32260</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32261"></span>32261</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Is the column distance the larger?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32263"></span>32263</td>
+<td class="instruction">JR C,<a href="32169.html#32291">32291</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32265"></span>32265</td>
+<td class="instruction">LD HL,(32126)</td>
+<td class="comment-1" rowspan="2">The short axis is the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32268"></span>32268</td>
+<td class="instruction">LD (32140),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32271"></span>32271</td>
+<td class="instruction">LD HL,(32124)</td>
+<td class="comment-1" rowspan="2">The long axis is the columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32274"></span>32274</td>
+<td class="instruction">LD (32138),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32277"></span>32277</td>
+<td class="instruction">LD HL,(32130)</td>
+<td class="comment-1" rowspan="2">A straight step moves along the columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32280"></span>32280</td>
+<td class="instruction">LD (32134),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32283"></span>32283</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">and not along the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32286"></span>32286</td>
+<td class="instruction">LD (32132),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32289"></span>32289</td>
+<td class="instruction">JR <a href="32169.html#32315">32315</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32291"></span>32291</td>
+<td class="instruction">LD HL,(32124)</td>
+<td class="comment-1" rowspan="2">The short axis is the columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32294"></span>32294</td>
+<td class="instruction">LD (32140),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32297"></span>32297</td>
+<td class="instruction">LD HL,(32126)</td>
+<td class="comment-1" rowspan="2">The long axis is the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32300"></span>32300</td>
+<td class="instruction">LD (32138),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32303"></span>32303</td>
+<td class="instruction">LD HL,(32128)</td>
+<td class="comment-1" rowspan="2">A straight step moves along the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32306"></span>32306</td>
+<td class="instruction">LD (32132),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32309"></span>32309</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">and not along the columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32312"></span>32312</td>
+<td class="instruction">LD (32134),HL</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32315"></span>32315</td>
+<td class="instruction">LD HL,(32138)</td>
+<td class="comment-1" rowspan="1">HL=length along the long axis</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32318"></span>32318</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="2">Halve it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32320"></span>32320</td>
+<td class="instruction">RR L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32322"></span>32322</td>
+<td class="instruction">LD (32136),HL</td>
+<td class="comment-1" rowspan="1">Start the error term at half the long axis</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32325"></span>32325</td>
+<td class="instruction">CALL <a href="32562.html">32562</a></td>
+<td class="comment-1" rowspan="1">Clear the shot trail buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32328"></span>32328</td>
+<td class="instruction">LD HL,31961</td>
+<td class="comment-1" rowspan="2">Point at the start of the buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32331"></span>32331</td>
+<td class="instruction">LD (32051),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32334"></span>32334</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="2">Distance travelled 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32337"></span>32337</td>
+<td class="instruction">LD (32144),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32340"></span>32340</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32146.html">32146</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32169">Map</a></td>
+<td class="next">
+Next: <a href="32341.html">32341</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

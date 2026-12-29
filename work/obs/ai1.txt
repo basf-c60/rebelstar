@@ -1,0 +1,37 @@
+# Experiment ai1: AI movement: open ground, one Raider in the same zone and in another zone.
+unit 220 record: type 1 max AP 12 group byte 201 class 0
+13 .######.######.U.##
+14 .##.#...######...#.
+15 .#.........U##...#.
+16 .##....oU##......#.
+17 .##..#..###.###.U#.
+18 .##.###.###.####.#.
+19 .......U.........#.
+20 .##U###.###.##.#.##
+21 .#...#...#...##..#.
+22 .###.#...###U###.#.
+23 .###.#.#####.##..#.
+## same zone (0): unit at (14,12), Raider at (22,16)
+  f   0 at (14, 12) waypoint (0,0) zone 0 target 0
+  f 160 at None waypoint (22,16) zone 0 target 0
+  f 161 at (15, 13) waypoint (22,16) zone 0 target 0
+  f 174 at (16, 14) waypoint (22,16) zone 0 target 0
+  f 188 at (17, 15) waypoint (22,16) zone 0 target 0
+  f 202 at (18, 14) waypoint (22,16) zone 0 target 0
+  f 216 at (19, 15) waypoint (22,16) zone 0 target 0
+  f 230 at (19, 16) waypoint (22,16) zone 0 target 0
+  f 244 at (19, 17) waypoint (22,16) zone 0 target 0
+  f 258 at (20, 18) waypoint (22,16) zone 0 target 0
+  f 271 at None waypoint (22,16) zone 0 target 0
+  f 328 at (20, 18) waypoint (19,17) zone 0 target 0
+  f 329 at (19, 17) waypoint (19,17) zone 0 target 0
+{'done': True, 'frames': 348, 'ap': 0, 'final': (19, 17)}
+## same zone (0) Raider due east: unit (18,12), Raider (18,16)
+  f   0 at (18, 12) waypoint (0,0) zone 0 target 0
+  f 161 at (19, 13) waypoint (18,16) zone 0 target 0
+  f 174 at (18, 14) waypoint (18,16) zone 0 target 0
+  f 188 at (17, 15) waypoint (18,16) zone 0 target 0
+  f 202 at None waypoint (18,16) zone 0 target 0
+  f 250 at (17, 15) waypoint (18,16) zone 0 target 0
+  f 251 at (16, 15) waypoint (16,15) zone 0 target 0
+{'done': True, 'frames': 270, 'ap': 0, 'final': (16, 15)}

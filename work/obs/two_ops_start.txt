@@ -1,0 +1,8 @@
+# Experiment two_ops_start: 2 Players game: where the Operatives' humans (units 227 to 254) are at the start, against the arrival area in their own records (bytes 30, 31, 37, 38), and the Raiders' new units.
+units 220 to 254 on the map at the start: inside their record area 24, outside 0, not on the map 11; outside: []
+unit 220: type 0, side 0, max AP 17, con 26, skill 0, strength 19, arrival turn 105, area (top, left, height, width) (38, 51, 5, 9), carries [0, 146, 167, 0, 0]
+unit 221: type 0, side 0, max AP 18, con 32, skill 1, strength 21, arrival turn 105, area (top, left, height, width) (38, 51, 5, 9), carries [0, 146, 147, 0, 0]
+unit 222: type 0, side 0, max AP 19, con 30, skill 0, strength 20, arrival turn 105, area (top, left, height, width) (38, 51, 5, 9), carries [0, 146, 167, 0, 0]
+unit 223: type 1, side 1, max AP 12, con 50, skill 0, strength 50, arrival turn 0, area (top, left, height, width) (8, 33, 8, 11), carries [148, 148, 0, 0, 0]
+unit 224: type 0, side 0, max AP 17, con 28, skill 1, strength 20, arrival turn 109, area (top, left, height, width) (38, 51, 5, 9), carries [0, 146, 167, 167, 0]
+unit 225: type 0, side 0, max AP 18, con 26, skill 0, strength 21, arrival turn 109, area (top, left, height, width) (38, 51, 5, 9), carries [0, 146, 167, 167, 167]

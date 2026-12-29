@@ -1,0 +1,73 @@
+# Experiment fast_win: The race for the ISAAC computer from the first turn, played in the real game against the computer's Operatives. Plan ('dash' in tools/plans.py): the Raiders' combat droid 219 lands in the
+bottom middle, blasts the two airlock doors at (37,56) and (35,56) and the security door at (12,48) with snap shots of its BLAST TORCH; the humans who land with it (Rita Rumpole, Don Caloni,
+Slarty Bartfast) follow no further than they must, in the least exposed cells, and break the ISAAC computer at (13,38), or the droid does it if it still has a shot. The three other droids step into
+the inner doorways of the western airlocks as bait. Every order goes through the game's own keys (tools/commander.py) from the level menu on; no byte is changed except the cursor positions and,
+before the game starts, the frame counter. A game is given up when no torch is left for a shut door, when nobody is left who can win, or after turn 14.
+300 games at level 1, 100 at each of the others. Level 1 has the fewest Operatives (14); of the three humans only Don is there, Rita takes part from level 3 and Slarty from level 5.
+level 1: 65 of 300 games won; turn of the win: {8: 3, 9: 47, 10: 15}; computer broken by {219: 60, 217: 5}
+level 1: the rest: {'no runner': 172, 'no torch': 62, 'given up': 1}
+level 1: (37, 56) open on turn: {1: 206, 2: 87, 3: 6}
+level 1: (35, 56) open on turn: {2: 196, 3: 86, 4: 8}
+level 1: (12, 48) open on turn: {6: 141, 7: 39, 8: 3}
+level 1: wins (seed, turn): [(0, 9), (5, 9), (10, 9), (24, 10), (27, 9), (30, 9), (35, 9), (41, 9), (43, 9), (44, 10), (45, 9), (50, 9), (52, 9), (64, 9), (71, 8), (72, 9), (73, 9), (75, 9), (79, 9), (82, 10), (95, 10), (101, 9), (104, 9), (109, 9), (110, 8), (117, 9), (122, 9), (123, 9), (125, 9), (128, 9), (135, 9), (136, 10), (140, 9), (142, 9), (143, 9), (149, 9), (150, 10), (152, 9), (159, 9), (161, 10), (162, 10), (166, 10), (167, 10), (168, 10), (186, 9), (191, 9), (203, 10), (209, 9), (214, 9), (215, 9), (221, 9), (223, 9), (224, 10), (231, 9), (233, 9), (234, 9), (236, 10), (240, 8), (244, 10), (251, 9), (260, 9), (265, 9), (280, 9), (287, 9), (292, 9)]
+level 1: hung games: []
+level 2: 12 of 100 games won; turn of the win: {8: 2, 9: 6, 10: 2, 11: 2}; computer broken by {219: 11, 217: 1}
+level 2: the rest: {'no runner': 51, 'no torch': 37}
+level 2: (37, 56) open on turn: {1: 67, 2: 31, 3: 2}
+level 2: (35, 56) open on turn: {2: 65, 3: 33}
+level 2: (12, 48) open on turn: {6: 22, 7: 16, 8: 2}
+level 2: wins (seed, turn): [(4, 11), (12, 8), (18, 9), (38, 11), (42, 9), (56, 10), (63, 9), (64, 9), (75, 9), (84, 8), (93, 9), (94, 10)]
+level 2: hung games: []
+level 3: 15 of 100 games won; turn of the win: {8: 1, 9: 9, 10: 4, 11: 1}; computer broken by {219: 15}
+level 3: the rest: {'no runner': 43, 'no torch': 42}
+level 3: (37, 56) open on turn: {1: 64, 2: 35, 3: 1}
+level 3: (35, 56) open on turn: {2: 60, 3: 36, 4: 1}
+level 3: (12, 48) open on turn: {6: 27, 7: 15, 8: 2}
+level 3: wins (seed, turn): [(2, 9), (9, 10), (13, 9), (21, 9), (34, 10), (39, 11), (44, 10), (48, 9), (50, 9), (60, 9), (81, 9), (83, 9), (88, 8), (89, 9), (91, 10)]
+level 3: hung games: []
+level 4: 4 of 100 games won; turn of the win: {9: 3, 10: 1}; computer broken by {219: 4}
+level 4: the rest: {'no torch': 58, 'no runner': 38}
+level 4: (37, 56) open on turn: {1: 65, 2: 33, 3: 2}
+level 4: (35, 56) open on turn: {2: 59, 3: 38, 4: 3}
+level 4: (12, 48) open on turn: {6: 13, 7: 13, 8: 2}
+level 4: wins (seed, turn): [(41, 9), (57, 9), (61, 10), (80, 9)]
+level 4: hung games: []
+level 5: 2 of 100 games won; turn of the win: {9: 2}; computer broken by {219: 2}
+level 5: the rest: {'no runner': 46, 'no torch': 52}
+level 5: (37, 56) open on turn: {1: 62, 2: 35, 3: 2, 4: 1}
+level 5: (35, 56) open on turn: {2: 58, 3: 35, 4: 3}
+level 5: (12, 48) open on turn: {6: 21, 7: 8, 8: 3}
+level 5: wins (seed, turn): [(8, 9), (73, 9)]
+level 5: hung games: []
+level 6: 3 of 100 games won; turn of the win: {9: 1, 10: 2}; computer broken by {219: 3}
+level 6: the rest: {'no runner': 30, 'no torch': 67}
+level 6: (37, 56) open on turn: {1: 61, 2: 39}
+level 6: (35, 56) open on turn: {2: 59, 3: 39, 4: 1}
+level 6: (12, 48) open on turn: {6: 11, 7: 10}
+level 6: wins (seed, turn): [(35, 9), (49, 10), (51, 10)]
+level 6: hung games: []
+level 7: 0 of 100 games won; turn of the win: {}; computer broken by {}
+level 7: the rest: {'no torch': 67, 'no runner': 32, 'given up': 1}
+level 7: (37, 56) open on turn: {1: 65, 2: 32, 3: 3}
+level 7: (35, 56) open on turn: {2: 58, 3: 38, 4: 3}
+level 7: (12, 48) open on turn: {6: 5, 7: 6, 8: 3}
+level 7: wins (seed, turn): []
+level 7: hung games: []
+level 8: 1 of 100 games won; turn of the win: {10: 1}; computer broken by {219: 1}
+level 8: the rest: {'no torch': 69, 'no runner': 29, 'given up': 1}
+level 8: (37, 56) open on turn: {1: 72, 2: 26, 3: 2}
+level 8: (35, 56) open on turn: {2: 70, 3: 27}
+level 8: (12, 48) open on turn: {6: 7, 7: 5, 8: 2}
+level 8: wins (seed, turn): [(30, 10)]
+level 8: hung games: []
+## level 2, seed 84, turn by turn (positions after the orders of the turn)
+turn 1: 219 (37, 56) constitution 50, 217 (38, 55) constitution 27, 214 (7, 6) constitution 50, 208 (28, 6) constitution 50, 209 (42, 9) constitution 50; doors shut [(35, 56), (12, 48)]; computer stands; 11 Raiders, 17 Operatives
+turn 2: 219 (33, 55) constitution 50, 217 (43, 56) constitution 27, 214 (7, 9) constitution 50, 208 (28, 10) constitution 50, 209 (42, 12) constitution 50; doors shut [(12, 48)]; computer stands; 11 Raiders, 17 Operatives
+turn 3: 219 (26, 53) constitution 50, 217 (32, 55) constitution 27, 214 (7, 9) constitution 50, 208 (28, 10) constitution 50, 209 (42, 12) constitution 50; doors shut [(12, 48)]; computer stands; 11 Raiders, 17 Operatives
+turn 4: 219 (21, 48) constitution 50, 217 (31, 56) constitution 2, 214 (7, 9) constitution 50, 208 (28, 10) constitution 37, 209 (42, 12) constitution 50; doors shut [(12, 48)]; computer stands; 11 Raiders, 17 Operatives
+turn 5: 219 (14, 47) constitution 17, 214 (7, 9) constitution 50, 208 (28, 10) constitution 31, 209 (42, 12) constitution 50; doors shut [(12, 48)]; computer stands; 10 Raiders, 17 Operatives
+turn 6: 219 (10, 47) constitution 17, 214 (7, 9) constitution 50, 208 (28, 10) constitution 28, 209 (42, 12) constitution 50; doors shut []; computer stands; 10 Raiders, 17 Operatives
+turn 7: 219 (13, 42) constitution 15, 214 (7, 9) constitution 49, 208 (28, 10) constitution 9, 209 (42, 12) constitution 50; doors shut []; computer stands; 10 Raiders, 17 Operatives
+turn 8: 219 (12, 39) constitution 11, 214 (7, 9) constitution 49, 209 (42, 12) constitution 50; doors shut []; computer destroyed; 9 Raiders, 16 Operatives
+turn 8: 219 (12, 39) constitution 11, 214 (7, 9) constitution 49, 209 (42, 12) constitution 50; doors shut []; computer destroyed; 9 Raiders, 16 Operatives
+result: win, turn 8, notes {'(37, 56) open': 1, '(35, 56) open': 2, '217 aims at': 8, '(12, 48) open': 6, 'broken by': 219}, keys pressed 172

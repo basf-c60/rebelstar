@@ -1,0 +1,9 @@
+# Experiment morale_melee: The first morale test (morale.txt) had a PANICKED unit do damage in 17 of 150 melee attacks and the same unit at full morale in 35 of 150. The only thing that differs between the two is
+the word printed on the panel: the words have different lengths, so the random number routine, which uses the R register, is reached at a different moment.
+1. The same melee attack (Leon Trotsky, LASER GUN in use, against a Sentry droid with armour 0) with a random wait of 0 to 249 frames before the key, 600 attacks at each morale.
+2. The first 150 again with the panel's morale read patched to a constant (36451, as in morale_isolate): the results at the two morales are compared one by one.
+3. The chance to hit (38961) the game works out, at five values of morale, and the same for the chance and costs shown in fire mode (33084 to 33086).
+morale 0: 179 of 600 attacks did damage, mean damage of those 3.90
+morale 230: 189 of 600 attacks did damage, mean damage of those 4.06
+panel time made constant: 150 of 150 attacks gave the same result at morale 0 and 230 (50 did damage)
+morale, melee chance, aimed chance, aimed cost, snap cost: [(0, 26, 32, 19, 9), (31, 26, 32, 19, 9), (100, 26, 32, 19, 9), (160, 26, 32, 19, 9), (230, 26, 32, 19, 9)]

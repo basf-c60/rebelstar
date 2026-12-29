@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34112</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34024.html">34024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34112">Map</a></td>
+<td class="next">
+Next: <a href="34183.html">34183</a>
+</td>
+</tr>
+</table>
+<div class="description">34112: Keep the cursor cell information up to date</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="34024.html">34024</a>. While the cursor moves, the information is cleared; when the cursor has stopped, the side panel shows what is in the cell under it (<a href="34662.html">34662</a>) and the turn controls. In fire mode only the clearing is done.
+</div>
+<div class="paragraph">
+Julian Gollop's own label for this routine was KS_CHK (see <a href="../pages/labels.html">his names</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34112"></span>34112</td>
+<td class="instruction">LD A,(34191)</td>
+<td class="comment-1" rowspan="1">A='cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34115"></span>34115</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the cursor moved?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34116"></span>34116</td>
+<td class="instruction">JR NZ,<a href="34112.html#34156">34156</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34118"></span>34118</td>
+<td class="instruction">LD A,(34013)</td>
+<td class="comment-1" rowspan="1">A=information shown flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34121"></span>34121</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the information already shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34122"></span>34122</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34123"></span>34123</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34125"></span>34125</td>
+<td class="instruction">LD (34013),A</td>
+<td class="comment-1" rowspan="1">Set the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34128"></span>34128</td>
+<td class="instruction">LD A,(33023)</td>
+<td class="comment-1" rowspan="1">A=fire mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34131"></span>34131</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the game in fire mode?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34132"></span>34132</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34133"></span>34133</td>
+<td class="instruction">CALL <a href="34611.html">34611</a></td>
+<td class="comment-1" rowspan="1">Print the panel labels ("MAP:", "OBJECT:", "UNIT:", "OBJECT IN USE:")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34136"></span>34136</td>
+<td class="instruction">CALL <a href="34662.html">34662</a></td>
+<td class="comment-1" rowspan="1">Show what is under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34139"></span>34139</td>
+<td class="instruction">LD HL,6161</td>
+<td class="comment-1" rowspan="1">Print position: row 17, column 24</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34142"></span>34142</td>
+<td class="instruction">LD (34850),HL</td>
+<td class="comment-1" rowspan="1">Set the message print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34145"></span>34145</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Attribute: cyan ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34147"></span>34147</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34150"></span>34150</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Message 4 (the turn controls)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34152"></span>34152</td>
+<td class="instruction">CALL <a href="34852.html#34857">34857</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34155"></span>34155</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34156"></span>34156</td>
+<td class="instruction">LD A,(34013)</td>
+<td class="comment-1" rowspan="1">[PRESSD] A=information shown flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34159"></span>34159</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the information shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34160"></span>34160</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34161"></span>34161</td>
+<td class="instruction">LD A,(33023)</td>
+<td class="comment-1" rowspan="1">A=fire mode flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34164"></span>34164</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the game in fire mode?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34165"></span>34165</td>
+<td class="instruction">JR NZ,<a href="34112.html#34170">34170</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34167"></span>34167</td>
+<td class="instruction">CALL <a href="34611.html">34611</a></td>
+<td class="comment-1" rowspan="1">Print the panel labels again (rubbing out the information)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34170"></span>34170</td>
+<td class="instruction">LD B,160</td>
+<td class="comment-1" rowspan="1">[QUARK] B=160</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34172"></span>34172</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="1">[LOO_6] Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34175"></span>34175</td>
+<td class="instruction">DJNZ <a href="34112.html#34172">34172</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34177"></span>34177</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">[NOGGY] A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34179"></span>34179</td>
+<td class="instruction">LD (34013),A</td>
+<td class="comment-1" rowspan="1">Clear the information shown flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34182"></span>34182</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34024.html">34024</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34112">Map</a></td>
+<td class="next">
+Next: <a href="34183.html">34183</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

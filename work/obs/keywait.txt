@@ -1,0 +1,5 @@
+# Experiment keywait: Which way round are the two key-wait routines? 31155 and 31179 are each called with no key held and with a key (H) held all the time, for up to 100 frames. Logged: did the routine return?
+31155, no key held: returned
+31155, H held: was still waiting after 100 frames
+31179, no key held: was still waiting after 100 frames
+31179, H held: returned

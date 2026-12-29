@@ -1,0 +1,7 @@
+# Experiment oppfire_diag: Opportunity fire along a diagonal or slanting line: Leon Trotsky (201, LASER GUN) at (28,44) in an open block; the cursor is put on a cell up and to the right of him and U is
+pressed. The buffer at 46100 is read: each entry is a row, a column and the firer. Read from the code (#R41132): every diagonal step adds the cell with the new row and the old
+column before the diagonal cell itself.
+cursor at (25,47): 6 cells in the buffer: [(27, 44), (27, 45), (26, 45), (26, 46), (25, 46), (25, 47)]
+cursor at (26,48): 6 cells in the buffer: [(27, 44), (27, 45), (27, 46), (26, 46), (26, 47), (26, 48)]
+cursor at (27,48): 5 cells in the buffer: [(28, 45), (27, 45), (27, 46), (27, 47), (27, 48)]
+cursor at (28,48): 4 cells in the buffer: [(28, 45), (28, 46), (28, 47), (28, 48)]

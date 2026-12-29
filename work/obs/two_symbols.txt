@@ -1,0 +1,239 @@
+labels in the symbol table: 194, names at 44474 to 46595, the last record ends at 46599, where the unit records begin
+message labels M<n>: 94 (M29 to M122); message labels R<n>: 26 (R0 to R25); other labels: 74; longest name 6 letters
+byte before the name: {1: 193}; first record (M29) has lost the bytes before its name
+tree: 135 pointers lead to a surviving record on the right side of the alphabet, 0 to one on the wrong side; 28 lead beyond 46599, up to 48461, and 0 to before 44474
+every record comes after the one that points to it: True
+first two lost records: 46605 (follows R25 in the alphabet) and 46645 (follows R3): 40 bytes apart, four records of 10 bytes, so they are R26 and R30
+lost record at 46605: a name after R25 and before R3
+lost record at 46645: a name after R3 and before ?, 3 letters
+lost record at 46655: a name after ? and before LOCOBJ, 6 letters
+lost record at 46668: a name after LOCOBJ and before LOOBAK
+lost record at 46694: a name after LOO_7 and before ?, 5 letters
+lost record at 46706: a name after NAMDAT and before ?
+lost record at 46756: a name after UNDO and before ?
+lost record at 46808: a name after C1_DAT and before ?
+lost record at 46871: a name after ? and before CHARS
+lost record at 46896: a name after ? and before CONT13
+lost record at 46998: a name after OUTL2 and before P2SCRN, 3 letters
+lost record at 47008: a name after ? and before UNDO, 4 letters
+lost record at 47019: a name after PR_LOO and before PUTDAT
+lost record at 47058: a name after LEFT and before ?, 6 letters
+lost record at 47071: a name after LR_SCR and before ?, 6 letters
+lost record at 47084: a name after ? and before NOT_D
+lost record at 47174: a name after LOO_11 and before ?, 6 letters
+lost record at 47187: a name after NONEW and before NORMAL
+lost record at 47261: a name after ? and before CHR_DO
+lost record at 47287: a name after FPRINT and before ?
+lost record at 47584: a name after OBJ_DO and before ?
+lost record at 47609: a name after BAKKY and before ?
+lost record at 47686: a name after ? and before OBJ_DO
+lost record at 47943: a name after ? and before R5
+lost record at 47993: a name after ? and before MPRINT
+lost record at 48019: a name after ? and before FPRINT
+lost record at 48083: a name after ? and before LOO_7
+lost record at 48461: a name after UNITS and before ?
+
+values less 4479: 90 of 90 labels from B_ATTR on (MDATA2 by its place in the older build) fall on the start of an instruction or data item of the 1 Player listing
+of the 63 of them that are not messages, the number that fall on an address some instruction names: 61 with the shift 4479; the next best shift (4484) gives 12
+not named by any instruction: ['C1_DAT', 'NOGGY']
+order: walking through the 1 Player listing from 33470 to 35756 and noting each of the 90 labels where it is first defined or used gives the order of the table: True
+M labels: 2 Players message address less label value: {2917: 94}; R labels: 1 Player message address against value less 4479: True
+the 63 labels that are not messages have a place in the finished 2 Players game too, with the same instruction there: 63
+M labels whose text is only in the 2 Players game (15): M67=SERVO/DROID, M68=MINER/DROID, M110=TIM, M111=FRED, M112=BURT, M113=BILL, M114=SMITHY, M115=HARRY, M116=TOM, M117=DICK, M118=JOHN, M119=MIKE, M120=SAL, M121=JANE, M122=ERIC
+QQ_OBJ is NAMDAT+146 and QQ_CHR is NAMDAT+200: the first object code is 146 and the first unit code 200; PUTDAT is NAMDAT+255
+
+label | value | 1 Player address | 2 Players address | block | instruction there
+M29 | 36109 | 43672 | 39026 | 43371 Messages 0 to 111 (table A) | DEFM "CONVEYOR/BELT" ; Message 29
+M30 | 36122 | 43685 | 39039 | 43371 Messages 0 to 111 (table A) | DEFM "EXTRACT/MACHINE" ; Message 30
+M31 | 36137 | 43700 | 39054 | 43371 Messages 0 to 111 (table A) | DEFM "ALGAE/TANK" ; Message 31
+M32 | 36147 | 43710 | 39064 | 43371 Messages 0 to 111 (table A) | DEFM "CONTROL/SYSTEM" ; Message 32
+M33 | 36161 | 43724 | 39078 | 43371 Messages 0 to 111 (table A) | DEFM "VID-/SCREEN" ; Message 33
+M34 | 36172 | 43735 | 39089 | 43371 Messages 0 to 111 (table A) | DEFM "ISAAC/COMP" ; Message 34
+M35 | 36182 | 43745 | 39099 | 43371 Messages 0 to 111 (table A) | DEFM "BUSH" ; Message 35
+M36 | 36186 | 43749 | 39103 | 43371 Messages 0 to 111 (table A) | DEFM "TREE" ; Message 36
+M37 | 36190 | 43753 | 39107 | 43371 Messages 0 to 111 (table A) | DEFM "FOUNTAIN" ; Message 37
+M38 | 36198 | 43761 | 39115 | 43371 Messages 0 to 111 (table A) | DEFM "FLOWER" ; Message 38
+M39 | 36204 | 43767 | 39121 | 43371 Messages 0 to 111 (table A) | DEFM "GRASS" ; Message 39
+M40 | 36209 | 43772 | 39126 | 43371 Messages 0 to 111 (table A) | DEFM "REACTOR" ; Message 40
+M41 | 36216 | 43779 | 39133 | 43371 Messages 0 to 111 (table A) | DEFM "ACCESS/WAY" ; Message 41
+M42 | 36226 | 43789 | 39143 | 43371 Messages 0 to 111 (table A) | DEFM "GENERA-/TOR" ; Message 42
+M43 | 36237 | 43800 | 39154 | 43371 Messages 0 to 111 (table A) | DEFM "BED" ; Message 43
+M44 | 36240 | 43803 | 39157 | 43371 Messages 0 to 111 (table A) | DEFM "SHOWER" ; Message 44
+M45 | 36246 | 43809 | 39163 | 43371 Messages 0 to 111 (table A) | DEFM "BATH" ; Message 45
+M46 | 36250 | 43813 | 39167 | 43371 Messages 0 to 111 (table A) | DEFM "TABLE" ; Message 46
+M47 | 36255 | 43818 | 39172 | 43371 Messages 0 to 111 (table A) | DEFM "LOCKERS" ; Message 47
+M48 | 36262 | 43825 | 39179 | 43371 Messages 0 to 111 (table A) | DEFM "FOOD/MACHINE" ; Message 48
+M49 | 36274 | 43837 | 39191 | 43371 Messages 0 to 111 (table A) | DEFM "MEDI-/BE" ; Message 49
+M50 | 36283 | 43846 | 39200 | 43371 Messages 0 to 111 (table A) | DEFM "LIFE/MONITORS" ; Message 50
+M51 | 36296 | 43859 | 39213 | 43371 Messages 0 to 111 (table A) | DEFM "CUPBOARD" ; Message 51
+M52 | 36304 | 43867 | 39221 | 43371 Messages 0 to 111 (table A) | DEFM "PILE OF/RUBBLE" ; Message 52
+M53 | 36318 | 43881 | 39235 | 43371 Messages 0 to 111 (table A) | DEFM "MAP:    /        /        /        /OBJECT: /" ; Message 53
+M54 | 36471 | 44034 | 39388 | 43371 Messages 0 to 111 (table A) | DEFM "        /        /        /        /        /" ; Message 54
+M55 | 36695 | 44258 | 39612 | 43371 Messages 0 to 111 (table A) | DEFM "OPEN/DOOR" ; Message 55
+M56 | 36704 | 44267 | 39621 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/GUN" ; Message 56
+M57 | 36713 | 44276 | 39630 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/PISTOL" ; Message 57
+M58 | 36725 | 44288 | 39642 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/HEAD" ; Message 58
+M59 | 36735 | 44298 | 39652 | 43371 Messages 0 to 111 (table A) | DEFM "PISTOL" ; Message 59
+M60 | 36741 | 44304 | 39658 | 43371 Messages 0 to 111 (table A) | DEFM "AUTO-/RIFLE" ; Message 60
+M61 | 36752 | 44315 | 39669 | 43371 Messages 0 to 111 (table A) | DEFM "ZEEKER" ; Message 61
+M62 | 36758 | 44321 | 39675 | 43371 Messages 0 to 111 (table A) | DEFM "BLAST/TORCH" ; Message 62
+M63 | 36769 | 44332 | 39686 | 43371 Messages 0 to 111 (table A) | DEFM "LIGHT/SABRE" ; Message 63
+M64 | 36780 | 44343 | 39697 | 43371 Messages 0 to 111 (table A) | DEFM "PHOTON" ; Message 64
+M65 | 36786 | 44349 | 39703 | 43371 Messages 0 to 111 (table A) | DEFM "DEAD/BODY" ; Message 65
+M66 | 36795 | 44358 | 39712 | 43371 Messages 0 to 111 (table A) | DEFM "SENTRY/DROID" ; Message 66
+M67 | 36807 | - | 39724 | -
+M68 | 36818 | - | 39735 | -
+M69 | 36829 | 44389 | 39746 | 43371 Messages 0 to 111 (table A) | DEFM "PATROL/DROID" ; Message 69
+M70 | 36841 | 44401 | 39758 | 43371 Messages 0 to 111 (table A) | DEFM "COMBAT/DROID" ; Message 70
+M71 | 36853 | 44413 | 39770 | 43371 Messages 0 to 111 (table A) | DEFM "COFFEE/TOKEN" ; Message 71
+M72 | 36865 | 44425 | 39782 | 43371 Messages 0 to 111 (table A) | DEFM "CRATES" ; Message 72
+M73 | 36871 | 44431 | 39788 | 43371 Messages 0 to 111 (table A) | DEFM "DROID/PROBE" ; Message 73
+M74 | 36882 | 44442 | 39799 | 43371 Messages 0 to 111 (table A) | DEFM "MEDI-/PROBE" ; Message 74
+M75 | 36893 | 44453 | 39810 | 43371 Messages 0 to 111 (table A) | DEFM "DROID/KEY" ; Message 75
+M76 | 36902 | 44462 | 39819 | 43371 Messages 0 to 111 (table A) | DEFM "LAWN/MOWER" ; Message 76
+M77 | 36912 | 44472 | 39829 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/PACK-1" ; Message 77
+M78 | 36924 | 44484 | 39841 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/PACK-2" ; Message 78
+M79 | 36936 | 44496 | 39853 | 43371 Messages 0 to 111 (table A) | DEFM "PISTOL/CLIP" ; Message 79
+M80 | 36947 | 44507 | 39864 | 43371 Messages 0 to 111 (table A) | DEFM "RIFLE/CLIP" ; Message 80
+M81 | 36957 | 44517 | 39874 | 43371 Messages 0 to 111 (table A) | DEFM "KEY" ; Message 81
+M82 | 36960 | 44520 | 39877 | 43371 Messages 0 to 111 (table A) | DEFM "LASER/PACK-3" ; Message 82
+M83 | 36972 | 44532 | 39889 | 43371 Messages 0 to 111 (table A) | DEFM "COFFEE" ; Message 83
+M84 | 36978 | 44538 | 39895 | 43371 Messages 0 to 111 (table A) | DEFM "LEEDER/KRENON" ; Message 84
+M85 | 36991 | 44551 | 39908 | 43371 Messages 0 to 111 (table A) | DEFM "LEON/TROTSKY" ; Message 85
+M86 | 37003 | 44563 | 39920 | 43371 Messages 0 to 111 (table A) | DEFM "BILLY/BRAGG" ; Message 86
+M87 | 37014 | 44574 | 39931 | 43371 Messages 0 to 111 (table A) | DEFM "ELANE/FREUYH" ; Message 87
+M88 | 37026 | 44586 | 39943 | 43371 Messages 0 to 111 (table A) | DEFM "JIM/DIGRIZ" ; Message 88
+M89 | 37036 | 44596 | 39953 | 43371 Messages 0 to 111 (table A) | DEFM "JILL" ; Message 89
+M90 | 37040 | 44600 | 39957 | 43371 Messages 0 to 111 (table A) | DEFM "KURT/LEVINE" ; Message 90
+M91 | 37051 | 44611 | 39968 | 43371 Messages 0 to 111 (table A) | DEFM "JOEY" ; Message 91
+M92 | 37055 | 44615 | 39972 | 43371 Messages 0 to 111 (table A) | DEFM "TOPPER/HENLEY" ; Message 92
+M93 | 37068 | 44628 | 39985 | 43371 Messages 0 to 111 (table A) | DEFM "OBIWAN/KENOBI" ; Message 93
+M94 | 37081 | 44641 | 39998 | 43371 Messages 0 to 111 (table A) | DEFM "JASPER/PRUNE" ; Message 94
+M95 | 37093 | 44653 | 40010 | 43371 Messages 0 to 111 (table A) | DEFM "NELSON/SMITH" ; Message 95
+M96 | 37105 | 44665 | 40022 | 43371 Messages 0 to 111 (table A) | DEFM "ZEERA/CAMAY" ; Message 96
+M97 | 37116 | 44676 | 40033 | 43371 Messages 0 to 111 (table A) | DEFM "SLARTY/BARTFAST" ; Message 97
+M98 | 37131 | 44691 | 40048 | 43371 Messages 0 to 111 (table A) | DEFM "DON/CALONI" ; Message 98
+M99 | 37141 | 44701 | 40058 | 43371 Messages 0 to 111 (table A) | DEFM "RITA/RUMPOLE" ; Message 99
+M100 | 37153 | 44713 | 40070 | 43371 Messages 0 to 111 (table A) | DEFM "NED/NARKEY" ; Message 100
+M101 | 37163 | 44723 | 40080 | 43371 Messages 0 to 111 (table A) | DEFM "ZAC/DOLITTLE" ; Message 101
+M102 | 37175 | 44735 | 40092 | 43371 Messages 0 to 111 (table A) | DEFM "LUKE/SOLO" ; Message 102
+M103 | 37184 | 44744 | 40101 | 43371 Messages 0 to 111 (table A) | DEFM "RATFACE/FLANIGAN" ; Message 103
+M104 | 37200 | 44760 | 40117 | 43371 Messages 0 to 111 (table A) | DEFM "BASIL/MCNEE" ; Message 104
+M105 | 37211 | 44771 | 40128 | 43371 Messages 0 to 111 (table A) | DEFM "SHONA/SPARK" ; Message 105
+M106 | 37222 | 44782 | 40139 | 43371 Messages 0 to 111 (table A) | DEFM "DICK/TURVEY" ; Message 106
+M107 | 37233 | 44793 | 40150 | 43371 Messages 0 to 111 (table A) | DEFM "CRIMSON/PLUCK" ; Message 107
+M108 | 37246 | 44806 | 40163 | 43371 Messages 0 to 111 (table A) | DEFM "STIKE/VOMIT" ; Message 108
+M109 | 37257 | 44817 | 40174 | 43371 Messages 0 to 111 (table A) | DEFM "SID/VICIOUS" ; Message 109
+M110 | 37268 | - | 40185 | -
+M111 | 37271 | - | 40188 | -
+M112 | 37275 | - | 40192 | -
+M113 | 37279 | - | 40196 | -
+M114 | 37283 | - | 40200 | -
+M115 | 37289 | - | 40206 | -
+M116 | 37294 | - | 40211 | -
+M117 | 37297 | - | 40214 | -
+M118 | 37301 | - | 40218 | -
+M119 | 37305 | - | 40222 | -
+M120 | 37309 | - | 40226 | -
+M121 | 37312 | - | 40229 | -
+M122 | 37316 | - | 40233 | -
+NAMDAT | 37320 | 44876 | 40237 | 44876 Name table | DEFB 0 ; Map code 0: message 0 ((blank))
+QQ_OBJ | 37466 | 45022 | 40383 | 44876 Name table | DEFB 56 ; Map code 146: message 56 (LASER / GUN)
+QQ_CHR | 37520 | 45076 | 40437 | 44876 Name table | DEFB 84 ; Map code 200: message 84 (LEEDER / KRENON)
+PUTDAT | 37575 | 45132 | 40492 | 45132 Unit graphics table | DEFW 60207 ; With nothing in use: #HTML(<img class="tile" src="../images/units/human_00.png" alt="">)
+B_ATTR | 37949 | 33470 | 28790 | 33464 Screen variables | DEFB 65 ; Border attribute
+CHARS | 23606 | 23606 | 23606 | -
+UNITS | 46600 | 46600 | 46600 | 46600 Unit records | DEFB 0,0,12,8,155,0 ; Type 0, ammunition in use 0, value 12, size 8, leaves DEAD BODY (155), movement
+OBJECT | 61950 | 61950 | 61950 | 61950 Object type records | DEFB 3,255,255,24,4,167,8,16 ; Object 146 (LASER GUN): flags 3, drop-off/size 255, range 255, accuracy
+TERAIN | 62440 | 62440 | 62440 | 62440 Terrain records | DEFB 2,2,2,2,0,0 ; Map code 0 (floor): costs 2/2/2, class 2, toughness 0, value 0 (these six bytes
+LOCOBJ | 63900 | 63900 | 63900 | 63900 Object table | DEFB 161,16,18,0,0 ; COFFEE TOKEN at row 16, column 18, on floor, ammunition 0
+MAP | 50000 | 50000 | 50000 | 50000 Map | DEFB 0,0,0,0,0,57,58,0 ; 
+P_DATA | 37953 | 33474 | 28794 | 33464 Screen variables | DEFW 16384 ; Screen address of the first pixel line of each character row (0-23)
+FPRINT | 38001 | 33522 | 28842 | 33522 Print a character | PUSH HL ; Save HL, DE and AF
+PR_LOO | 38039 | 33560 | 28880 | 33522 Print a character | LD A,(HL) ; A=byte of the character
+B_DATA | 38063 | 33584 | 28904 | 33584 Border graphics | DEFB 115,115,115,115,115,115,115,115 ; 
+BP_L1 | 38151 | 33672 | 28992 | 33648 Draw the border around the map window | PUSH BC ; Save the counter
+BP_L2 | 38181 | 33702 | 29022 | 33648 Draw the border around the map window | PUSH BC ; Save the counter
+LOO_1 | 38321 | 33842 | 29162 | 33828 Get the map address of a cell | ADD HL,DE ; Add the row 16 more times (HL=80*row)
+OUTL | 38343 | 33864 | 29184 | 33852 Draw the map window | PUSH BC ; Save the counter
+INL | 38357 | 33878 | 29198 | 33852 Draw the map window | PUSH BC ; Save the counter
+P2SCRN | 38393 | 33914 | 29234 | 33914 Draw the map window a column at a time | LD DE,(33464) ; DE=window origin
+OUTL2 | 38405 | 33926 | 29246 | 33914 Draw the map window a column at a time | PUSH BC ; Save the counter
+INL2 | 38419 | 33940 | 29260 | 33914 Draw the map window a column at a time | PUSH BC ; Save the counter
+C1_DAT | 38460 | 33981 | 29301 | 33981 Cursor graphic | DEFB 0,127,127,127,127,120,120,120 ; 
+K_STAT | 38492 | 34013 | 29333 | 34013 Cursor variables | DEFB 1 ; Information shown flag (1 while the cursor cell's information is on the panel)
+CURDAT | 38495 | 34016 | 29336 | 34013 Cursor variables | DEFW 33981 ; Address of the cursor graphic
+CURTEM | 38497 | 34018 | 29338 | 34013 Cursor variables | DEFW 0 ; Previous cursor position
+COUNT | 38500 | 34021 | 29341 | 34013 Cursor variables | DEFW 1 ; Cursor flash timer
+CURTYP | 38502 | 34023 | 29343 | 34013 Cursor variables | DEFB 0 ; Cursor flash phase
+CURLOO | 38507 | 34028 | 29348 | 34024 Read the keyboard once and handle the cursor | LD HL,(34021) ; HL=cursor flash timer
+CONT13 | 38554 | 34075 | 29395 | 34024 Read the keyboard once and handle the cursor | CALL 654 ; Scan the keyboard (ROM KEY-SCAN)
+UNDO | 38540 | 34061 | 29381 | 34024 Read the keyboard once and handle the cursor | CALL 34584 ; Draw the map tile under the cursor
+P_CURS | 39035 | 34556 | 29876 | 34556 Draw the cursor | LD A,(33023) ; A=fire mode flag
+UNPRIN | 39063 | 34584 | 29904 | 34584 Draw the map tile under the cursor | LD A,(33023) ; A=fire mode flag
+PRE_K | 38672 | 34193 | 29513 | 34193 Move the cursor if a direction key is pressed | CALL 34209 ; Move the cursor
+KS_CHK | 38591 | 34112 | 29432 | 34112 Keep the cursor cell information up to date | LD A,(34191) ; A='cursor moved' flag
+BAKKY | 38586 | 34107 | 29427 | 34024 Read the keyboard once and handle the cursor | POP HL ; Restore the registers
+PRESSD | 38635 | 34156 | 29476 | 34112 Keep the cursor cell information up to date | LD A,(34013) ; A=information shown flag
+QUARK | 38649 | 34170 | 29490 | 34112 Keep the cursor cell information up to date | LD B,160 ; B=160
+LOO_6 | 38651 | 34172 | 29492 | 34112 Keep the cursor cell information up to date | CALL 34183 ; Pause
+NOGGY | 38656 | 34177 | 29497 | 34112 Keep the cursor cell information up to date | LD A,0 ; A=0
+LOO_4 | 38665 | 34186 | 29506 | 34183 Pause briefly | DJNZ 34186 ; Count down
+LR_SCR | 38669 | 34190 | 29510 | 34190 Cursor movement flags | DEFB 0 ; 'Window scrolled sideways' flag
+REPRIN | 38981 | 34502 | 29822 | 34502 Update the screen after a cursor move | LD A,(34365) ; A='window scrolled' flag
+NOT_R | 38722 | 34243 | 29563 | 34209 Move the cursor for a direction key | CP 38 ; Is it A (key 38)?
+RIGHT | 38847 | 34368 | 29688 | 34368 Move the cursor right | LD HL,(34014) ; HL=cursor position
+NOT_L | 38735 | 34256 | 29576 | 34209 Move the cursor for a direction key | CP 29 ; Is it W (key 29)?
+LEFT | 38883 | 34404 | 29724 | 34404 Move the cursor left | LD HL,(34014) ; HL=cursor position
+NOT_U | 38748 | 34269 | 29589 | 34209 Move the cursor for a direction key | CP 23 ; Is it X (key 23)?
+UP | 38919 | 34440 | 29760 | 34440 Move the cursor up | LD HL,(34014) ; HL=cursor position
+NOT_D | 38761 | 34282 | 29602 | 34209 Move the cursor for a direction key | CP 21 ; Is it E (key 21)?
+DOWN | 38950 | 34471 | 29791 | 34471 Move the cursor down | LD HL,(34014) ; HL=cursor position
+NOT_UR | 38782 | 34303 | 29623 | 34209 Move the cursor for a direction key | CP 37 ; Is it Q (key 37)?
+NOT_UL | 38803 | 34324 | 29644 | 34209 Move the cursor for a direction key | CP 31 ; Is it Z (key 31)?
+NOT_DL | 38824 | 34345 | 29665 | 34209 Move the cursor for a direction key | CP 15 ; Is it C (key 15)?
+NO_RSC | 38878 | 34399 | 29719 | 34368 Move the cursor right | INC H ; Move the cursor one column right
+NO_LSC | 38914 | 34435 | 29755 | 34404 Move the cursor left | DEC H ; Move the cursor one column left
+NO_USC | 38945 | 34466 | 29786 | 34440 Move the cursor up | DEC L ; Move the cursor one row up
+NO_DSC | 38976 | 34497 | 29817 | 34471 Move the cursor down | INC L ; Move the cursor one row down
+NOT_SC | 39012 | 34533 | 29853 | 34502 Update the screen after a cursor move | CALL 34556 ; Draw the cursor
+NORMAL | 39005 | 34526 | 29846 | 34502 Update the screen after a cursor move | CALL 33852 ; Draw the window
+UP2 | 39077 | 34598 | 29918 | 34584 Draw the map tile under the cursor | LD (33466),HL ; Make it the tile position
+LOO_11 | 39029 | 34550 | 29870 | 34502 Update the screen after a cursor move | CALL 34183 ; Pause
+MPRINT | 39331 | 34852 | 30172 | 34852 Print a message from table A | LD DE,42923 ; DE=table A
+CHR_DO | 39177 | 34698 | 30018 | 34662 Show what is under the cursor | LD HL,6153 ; Print position: row 9, column 24 (beside 'UNIT:')
+OBJ_DO | 39224 | 34745 | 30065 | 34662 Show what is under the cursor | CALL 35811 ; Collect the objects in the cell
+NOT_OB | 39217 | 34738 | 30058 | 34662 Show what is under the cursor | LD HL,6145 ; Print position: row 1, column 24 (beside 'MAP:')
+MESPOS | 39326 | 34847 | 30167 | 34847 Message printing variables | DEFW 0 ; Message text pointer
+MESLEN | 39328 | 34849 | 30169 | 34847 Message printing variables | DEFB 0 ; Message length
+CONT7 | 39339 | 34860 | 30180 | 34852 Print a message from table A | LD HL,48944 ; Point CHARS at the game's font (48944 is 256 bytes before #R49200, so character 32 is the first
+MDATA2 | 42644 | 40667 | 35977 | 40667 Message table B | DEFW 34930 ; Message 0: "YOU / CANT / MOVE / THERE!"
+LOO_7 | 39370 | 34891 | 30211 | 34852 Print a message from table A | PUSH BC ; Save the counter
+NONEW | 39395 | 34916 | 30236 | 34852 Print a message from table A | CALL 33522 ; Print the character
+LOOBAK | 39405 | 34926 | 30246 | 34852 Print a message from table A | POP BC ; Restore the counter
+R0 | 39409 | 34930 | 30250 | 34930 Messages 0 to 30 (table B) | DEFM "YOU/CANT/MOVE/THERE!" ; Message 0
+R1 | 39429 | 34950 | 30270 | 34930 Messages 0 to 30 (table B) | DEFM "NOT/ENOUGH/ACTION/POINTS  " ; Message 1
+R2 | 39455 | 34976 | 30296 | 34930 Messages 0 to 30 (table B) | DEFM "NO/COMBAT,/YOU/ARE/MOVING/PAST/A/FRIENDLY/UNIT" ; Message 2
+R3 | 39501 | 35022 | 30342 | 34930 Messages 0 to 30 (table B) | DEFM "YOU/ARE/TOO/LARGE/TO/SQUEEZE/PAST" ; Message 3
+R4 | 39534 | 35055 | 30375 | 34930 Messages 0 to 30 (table B) | DEFM "S=SELECT/0=END   /  TURN  /N=NEXT  /  UNIT  /" ; Message 4
+R5 | 39596 | 35117 | 30437 | 34930 Messages 0 to 30 (table B) | DEFM "        /        /MORALE: /        /STAMINA:/" ; Message 5
+R6 | 39694 | 35215 | 30535 | 34930 Messages 0 to 30 (table B) | DEFM "        /        /K=CANCEL/I=INFO  /F=FIRE  /" ; Message 6
+R7 | 39810 | 35331 | 30651 | 34930 Messages 0 to 30 (table B) | DEFM "PANICKED" ; Message 7
+R8 | 39818 | 35339 | 30659 | 34930 Messages 0 to 30 (table B) | DEFM "SCARED" ; Message 8
+R9 | 39824 | 35345 | 30665 | 34930 Messages 0 to 30 (table B) | DEFM "AFRAID" ; Message 9
+R10 | 39830 | 35351 | 30671 | 34930 Messages 0 to 30 (table B) | DEFM "NERVOUS" ; Message 10
+R11 | 39837 | 35358 | 30678 | 34930 Messages 0 to 30 (table B) | DEFM "OK" ; Message 11
+R12 | 39839 | 35360 | 30680 | 34930 Messages 0 to 30 (table B) | DEFM "GREAT" ; Message 12
+R13 | 39844 | 35365 | 30685 | 34930 Messages 0 to 30 (table B) | DEFM "FEEBLE" ; Message 13
+R14 | 39850 | 35371 | 30691 | 34930 Messages 0 to 30 (table B) | DEFM "WEAK" ; Message 14
+R15 | 39854 | 35375 | 30695 | 34930 Messages 0 to 30 (table B) | DEFM "TIRED" ; Message 15
+R16 | 39859 | 35380 | 30700 | 34930 Messages 0 to 30 (table B) | DEFM "TIRING" ; Message 16
+R17 | 39865 | 35386 | 30706 | 34930 Messages 0 to 30 (table B) | DEFM "OK" ; Message 17
+R18 | 39867 | 35388 | 30708 | 34930 Messages 0 to 30 (table B) | DEFM "GREAT" ; Message 18
+R19 | 39872 | 35393 | 30713 | 34930 Messages 0 to 30 (table B) | DEFM "OBJECT  /IN USE: /        /        /Ammo:   /" ; Message 19
+R20 | 39926 | 35447 | 30767 | 34930 Messages 0 to 30 (table B) | DEFM "Which do/you want/to use? /Press1-4/0=None  /" ; Message 20
+R21 | 39980 | 35501 | 30821 | 34930 Messages 0 to 30 (table B) | DEFM "(1)     /        /        /(2)     /        /" ; Message 21
+R22 | 40087 | 35608 | 30928 | 34930 Messages 0 to 30 (table B) | DEFM "NO/ROOM/TO/DROP/OBJECT" ; Message 22
+R23 | 40109 | 35630 | 30950 | 34930 Messages 0 to 30 (table B) | DEFM "( ):    " ; Message 23
+R24 | 40117 | 35638 | 30958 | 34930 Messages 0 to 30 (table B) | DEFM "Press1- /K=Return" ; Message 24
+R25 | 40134 | 35655 | 30975 | 34930 Messages 0 to 30 (table B) | DEFM "YOU/ALREADY/CARRY/FOUR/THINGS" ; Message 25

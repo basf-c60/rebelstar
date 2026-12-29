@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 25811</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25752.html">25752</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25811">Map</a></td>
+<td class="next">
+Next: <a href="26250.html">26250</a>
+</td>
+</tr>
+</table>
+<div class="description">25811: Play one Operative's turn</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="25621.html">25621</a>. The unit first looks for enemies it can see (<a href="27111.html">27111</a>).
+</div>
+<div class="paragraph">
+If it can see none, it chooses a zone to head for. Every zone is scored by the Raiders in it (<a href="26813.html">26813</a>), each score is weighted by how close the zone is to the unit's own zone (<a href="26966.html">26966</a>), and the zone with the best score wins. If no zone scores anything the unit does nothing. Otherwise it walks towards the waypoint that leads to the chosen zone (<a href="25305.html">25305</a>), or, once it is in that zone, towards the nearest Raider in it (<a href="27311.html">27311</a>), one step at a time (<a href="26258.html">26258</a>), until it runs out of action points, sees an enemy, or is blocked.
+</div>
+<div class="paragraph">
+If it can see an enemy (<a href="25811.html#26016">26016</a>), it fires a snap shot at a random visible enemy whenever it has at least 3 more action points than the shot costs. Otherwise it takes cover: it steps to the neighbouring cell from which the fewest enemies can be seen (<a href="27475.html">27475</a>), and keeps doing so until no enemy is in sight or it runs out of action points. If it is already in the best cell, it fires as long as it can afford the bare cost of a shot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25811"></span>25811</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Find the enemies the unit can see</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25814"></span>25814</td>
+<td class="instruction">LD A,(27030)</td>
+<td class="comment-1" rowspan="1">A=first entry of the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25817"></span>25817</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the list empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25819"></span>25819</td>
+<td class="instruction">JP NZ,<a href="25811.html#26016">26016</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25822"></span>25822</td>
+<td class="instruction">CALL <a href="26813.html">26813</a></td>
+<td class="comment-1" rowspan="1">Score the zones by the Raiders in them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25825"></span>25825</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25829"></span>25829</td>
+<td class="instruction">CALL <a href="25252.html">25252</a></td>
+<td class="comment-1" rowspan="1">A=unit's zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25832"></span>25832</td>
+<td class="instruction">LD (26962),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25835"></span>25835</td>
+<td class="instruction">LD B,40</td>
+<td class="comment-1" rowspan="1">B=40 (zones)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25837"></span>25837</td>
+<td class="instruction">LD HL,26771</td>
+<td class="comment-1" rowspan="1">Point at the zone scores</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25840"></span>25840</td>
+<td class="instruction">LD (25398),HL</td>
+<td class="comment-1" rowspan="1">Set the pointer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25843"></span>25843</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25844"></span>25844</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="1">A=zone number (0-39)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25846"></span>25846</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">A=zone number (0-39)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25847"></span>25847</td>
+<td class="instruction">LD (26963),A</td>
+<td class="comment-1" rowspan="1">Store it as the zone being scored</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25850"></span>25850</td>
+<td class="instruction">CALL <a href="26966.html">26966</a></td>
+<td class="comment-1" rowspan="1">A=closeness factor for this zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25853"></span>25853</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=closeness factor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25854"></span>25854</td>
+<td class="instruction">LD HL,(25398)</td>
+<td class="comment-1" rowspan="1">HL=pointer to the zone's score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25857"></span>25857</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=zone's score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25858"></span>25858</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25860"></span>25860</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">A=score*closeness factor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25861"></span>25861</td>
+<td class="instruction">DJNZ <a href="25811.html#25860">25860</a></td>
+<td class="comment-1" rowspan="1">Loop back until B is zero</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25863"></span>25863</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the weighted score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25864"></span>25864</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25865"></span>25865</td>
+<td class="instruction">LD (25398),HL</td>
+<td class="comment-1" rowspan="1">Store the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25868"></span>25868</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25869"></span>25869</td>
+<td class="instruction">DJNZ <a href="25811.html#25843">25843</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 40 zones</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25871"></span>25871</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25873"></span>25873</td>
+<td class="instruction">LD (25304),A</td>
+<td class="comment-1" rowspan="1">Target zone 0 by default</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25876"></span>25876</td>
+<td class="instruction">LD (25398),A</td>
+<td class="comment-1" rowspan="1">Best score so far 0 (<a href="25396.html#25398">25398</a> is used as a work byte)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25879"></span>25879</td>
+<td class="instruction">LD B,40</td>
+<td class="comment-1" rowspan="1">B=40</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25881"></span>25881</td>
+<td class="instruction">LD HL,26771</td>
+<td class="comment-1" rowspan="1">Point at the weighted scores</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25884"></span>25884</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=weighted score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25885"></span>25885</td>
+<td class="instruction">LD A,(25398)</td>
+<td class="comment-1" rowspan="1">A=best score so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25888"></span>25888</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is this score better?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25889"></span>25889</td>
+<td class="instruction">JR NC,<a href="25811.html#25901">25901</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25891"></span>25891</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=this score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25892"></span>25892</td>
+<td class="instruction">LD (25398),A</td>
+<td class="comment-1" rowspan="1">Make it the best score so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25895"></span>25895</td>
+<td class="instruction">LD A,40</td>
+<td class="comment-1" rowspan="2">A=zone number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25897"></span>25897</td>
+<td class="instruction">SUB B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25898"></span>25898</td>
+<td class="instruction">LD (25304),A</td>
+<td class="comment-1" rowspan="1">Make it the target zone</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25901"></span>25901</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25902"></span>25902</td>
+<td class="instruction">DJNZ <a href="25811.html#25884">25884</a></td>
+<td class="comment-1" rowspan="1">Loop back for all 40 zones</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25904"></span>25904</td>
+<td class="instruction">LD A,(25398)</td>
+<td class="comment-1" rowspan="1">A=best score</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25907"></span>25907</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25908"></span>25908</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so (no Raiders worth chasing)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25909"></span>25909</td>
+<td class="instruction">LD DE,(35804)</td>
+<td class="comment-1" rowspan="1">DE=unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25913"></span>25913</td>
+<td class="instruction">CALL <a href="25252.html">25252</a></td>
+<td class="comment-1" rowspan="1">A=unit's zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25916"></span>25916</td>
+<td class="instruction">LD (25303),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25919"></span>25919</td>
+<td class="instruction">LD HL,25304</td>
+<td class="comment-1" rowspan="1">HL=target zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25922"></span>25922</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the unit already in the target zone?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25923"></span>25923</td>
+<td class="instruction">JR Z,<a href="25811.html#25977">25977</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25925"></span>25925</td>
+<td class="instruction">CALL <a href="25305.html">25305</a></td>
+<td class="comment-1" rowspan="1">Find the waypoint that leads to the target zone</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25928"></span>25928</td>
+<td class="instruction">CALL <a href="26258.html">26258</a></td>
+<td class="comment-1" rowspan="1">Take one step towards the waypoint</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25931"></span>25931</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the unit could not move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25932"></span>25932</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is the unit out of action points or dead?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25934"></span>25934</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25935"></span>25935</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Look for visible enemies again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25938"></span>25938</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25942"></span>25942</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25945"></span>25945</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25947"></span>25947</td>
+<td class="instruction">JR NC,<a href="25811.html#25957">25957</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25949"></span>25949</td>
+<td class="instruction">LD A,(27030)</td>
+<td class="comment-1" rowspan="1">A=first entry of the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25952"></span>25952</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25954"></span>25954</td>
+<td class="instruction">JP NZ,<a href="25811.html#26016">26016</a></td>
+<td class="comment-1" rowspan="1">Jump if not (an enemy is in sight)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25957"></span>25957</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">HL=unit's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25960"></span>25960</td>
+<td class="instruction">LD DE,(25301)</td>
+<td class="comment-1" rowspan="1">DE=waypoint</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25964"></span>25964</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="7">Has the unit reached the waypoint?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25965"></span>25965</td>
+<td class="instruction">SBC HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25967"></span>25967</td>
+<td class="instruction">LD A,H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25968"></span>25968</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25969"></span>25969</td>
+<td class="instruction">JR NZ,<a href="25811.html#25928">25928</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="25971"></span>25971</td>
+<td class="instruction">LD A,L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25972"></span>25972</td>
+<td class="instruction">OR A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25973"></span>25973</td>
+<td class="instruction">JR NZ,<a href="25811.html#25928">25928</a></td>
+<td class="comment-1" rowspan="1">Jump back to take another step if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25975"></span>25975</td>
+<td class="instruction">JR <a href="25811.html#25909">25909</a></td>
+<td class="comment-1" rowspan="1">Jump back to find the next waypoint</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25977"></span>25977</td>
+<td class="instruction">CALL <a href="27311.html">27311</a></td>
+<td class="comment-1" rowspan="1">Find the nearest Raider in the target zone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25980"></span>25980</td>
+<td class="instruction">LD HL,(27030)</td>
+<td class="comment-1" rowspan="1">HL=Raider's position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25983"></span>25983</td>
+<td class="instruction">LD (25301),HL</td>
+<td class="comment-1" rowspan="1">Make it the waypoint</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25986"></span>25986</td>
+<td class="instruction">CALL <a href="26258.html">26258</a></td>
+<td class="comment-1" rowspan="1">Take one step towards it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25989"></span>25989</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the unit could not move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25990"></span>25990</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is the unit out of action points or dead?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25992"></span>25992</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25993"></span>25993</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Look for visible enemies</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25996"></span>25996</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26000"></span>26000</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26003"></span>26003</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26005"></span>26005</td>
+<td class="instruction">JR NC,<a href="25811.html#25986">25986</a></td>
+<td class="comment-1" rowspan="1">Jump back if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26007"></span>26007</td>
+<td class="instruction">LD A,(27030)</td>
+<td class="comment-1" rowspan="1">A=first entry of the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26010"></span>26010</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26012"></span>26012</td>
+<td class="instruction">JR NZ,<a href="25811.html#26016">26016</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26014"></span>26014</td>
+<td class="instruction">JR <a href="25811.html#25986">25986</a></td>
+<td class="comment-1" rowspan="1">Jump back to take another step</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26016"></span>
+<div class="comments">
+<div class="paragraph">
+An enemy is in sight.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="26016"></span>26016</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26020"></span>26020</td>
+<td class="instruction">LD A,(IX+19)</td>
+<td class="comment-1" rowspan="1">A=unit's object in use</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26023"></span>26023</td>
+<td class="instruction">CALL <a href="34811.html">34811</a></td>
+<td class="comment-1" rowspan="1">Point IX at its object record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26026"></span>26026</td>
+<td class="instruction">LD (33032),IX</td>
+<td class="comment-1" rowspan="1">Store the address of the weapon's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26030"></span>26030</td>
+<td class="instruction">LD IY,(37802)</td>
+<td class="comment-1" rowspan="1">IY=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26034"></span>26034</td>
+<td class="instruction">LD A,(IY+6)</td>
+<td class="comment-1" rowspan="1">A=unit's maximum action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26037"></span>26037</td>
+<td class="instruction">LD B,(IX+7)</td>
+<td class="comment-1" rowspan="1">B=weapon's snap shot rate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26040"></span>26040</td>
+<td class="instruction">CALL <a href="31370.html">31370</a></td>
+<td class="comment-1" rowspan="1">C=snap shot cost (8*maximum action points/snap shot rate)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26043"></span>26043</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="4">A=snap shot cost plus a margin of 3 action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26044"></span>26044</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26045"></span>26045</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26046"></span>26046</td>
+<td class="instruction">INC A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26047"></span>26047</td>
+<td class="instruction">LD (26251),A</td>
+<td class="comment-1" rowspan="1">Store the cost plus margin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26050"></span>26050</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26054"></span>26054</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26057"></span>26057</td>
+<td class="instruction">LD HL,26251</td>
+<td class="comment-1" rowspan="1">HL=cost plus margin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26060"></span>26060</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Has the unit enough action points to fire?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26061"></span>26061</td>
+<td class="instruction">JR C,<a href="25811.html#26175">26175</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-2"><span id="26063"></span>26063</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">Save the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26066"></span>26066</td>
+<td class="instruction">LD (26252),HL</td>
+<td class="comment-1" rowspan="1">Set saved cursor position to cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26069"></span>26069</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">Save the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26072"></span>26072</td>
+<td class="instruction">LD (26254),HL</td>
+<td class="comment-1" rowspan="1">Set saved window origin to window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26075"></span>26075</td>
+<td class="instruction">LD HL,(35804)</td>
+<td class="comment-1" rowspan="1">Save the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26078"></span>26078</td>
+<td class="instruction">LD (26256),HL</td>
+<td class="comment-1" rowspan="1">Set saved target cell to target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26081"></span>26081</td>
+<td class="instruction">CALL <a href="39100.html">39100</a></td>
+<td class="comment-1" rowspan="1">Enter fire mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26084"></span>26084</td>
+<td class="instruction">CALL <a href="31304.html">31304</a></td>
+<td class="comment-1" rowspan="1">A=random number below the number of visible enemies</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26087"></span>26087</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">A=2*A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26089"></span>26089</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=offset of the enemy in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26091"></span>26091</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26092"></span>26092</td>
+<td class="instruction">LD HL,27030</td>
+<td class="comment-1" rowspan="1">Point at the visible enemy list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26095"></span>26095</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the chosen enemy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26096"></span>26096</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=enemy's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26097"></span>26097</td>
+<td class="instruction">LD (33464),A</td>
+<td class="comment-1" rowspan="1">Put it in the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26100"></span>26100</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26101"></span>26101</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=enemy's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26102"></span>26102</td>
+<td class="instruction">LD (33465),A</td>
+<td class="comment-1" rowspan="1">Put it in the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26105"></span>26105</td>
+<td class="instruction">LD HL,2056</td>
+<td class="comment-1" rowspan="1">Cursor position (row 8, column 8): the target, as pixel coordinates in the window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26108"></span>26108</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Set the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26111"></span>26111</td>
+<td class="instruction">CALL <a href="33087.html">33087</a></td>
+<td class="comment-1" rowspan="1">Show the fire panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26114"></span>26114</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Signal that the computer is firing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26116"></span>26116</td>
+<td class="instruction">LD (39974),A</td>
+<td class="comment-1" rowspan="1">Set 'computer is firing' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26119"></span>26119</td>
+<td class="instruction">CALL <a href="39348.html">39348</a></td>
+<td class="comment-1" rowspan="1">Fire a snap shot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26122"></span>26122</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Clear the 'computer is firing' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26124"></span>26124</td>
+<td class="instruction">LD (39974),A</td>
+<td class="comment-1" rowspan="1">Set 'computer is firing' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26127"></span>26127</td>
+<td class="instruction">LD HL,(26252)</td>
+<td class="comment-1" rowspan="1">Restore the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26130"></span>26130</td>
+<td class="instruction">LD (34014),HL</td>
+<td class="comment-1" rowspan="1">Set cursor position to saved cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26133"></span>26133</td>
+<td class="instruction">LD HL,(26254)</td>
+<td class="comment-1" rowspan="1">Restore the window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26136"></span>26136</td>
+<td class="instruction">LD (33464),HL</td>
+<td class="comment-1" rowspan="1">Set window origin to saved window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26139"></span>26139</td>
+<td class="instruction">LD HL,(26256)</td>
+<td class="comment-1" rowspan="1">Restore the target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26142"></span>26142</td>
+<td class="instruction">LD (35804),HL</td>
+<td class="comment-1" rowspan="1">Set target cell to saved target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26145"></span>26145</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26147"></span>26147</td>
+<td class="instruction">LD (33023),A</td>
+<td class="comment-1" rowspan="1">Leave fire mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26150"></span>26150</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="4">Restore the normal cursor limits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26152"></span>26152</td>
+<td class="instruction">LD (34366),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26155"></span>26155</td>
+<td class="instruction">LD A,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26157"></span>26157</td>
+<td class="instruction">LD (34367),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26160"></span>26160</td>
+<td class="instruction">LD HL,54000</td>
+<td class="comment-1" rowspan="1">Use the normal tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26163"></span>26163</td>
+<td class="instruction">LD (30618),HL</td>
+<td class="comment-1" rowspan="1">Set the tile graphic table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26166"></span>26166</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26169"></span>26169</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26172"></span>26172</td>
+<td class="instruction">JP <a href="25811.html#25811">25811</a></td>
+<td class="comment-1" rowspan="1">Start the unit's turn again (it may fire again)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="26175"></span>26175</td>
+<td class="instruction">CALL <a href="27475.html">27475</a></td>
+<td class="comment-1" rowspan="1">Look for a better cell nearby</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26178"></span>26178</td>
+<td class="instruction">LD A,(27474)</td>
+<td class="comment-1" rowspan="1">A=1 if the unit is already in the best cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26181"></span>26181</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is the unit already in the best cell?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26182"></span>26182</td>
+<td class="instruction">JR Z,<a href="25811.html#26204">26204</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26184"></span>26184</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26188"></span>26188</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26191"></span>26191</td>
+<td class="instruction">ADD A,3</td>
+<td class="comment-1" rowspan="1">Add 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26193"></span>26193</td>
+<td class="instruction">LD HL,26251</td>
+<td class="comment-1" rowspan="1">HL=cost plus margin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26196"></span>26196</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Can the unit afford a shot without the margin?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26197"></span>26197</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if not (its turn is over)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26198"></span>26198</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Look for visible enemies again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26201"></span>26201</td>
+<td class="instruction">JP <a href="25811.html#26063">26063</a></td>
+<td class="comment-1" rowspan="1">Jump back to fire</td>
+</tr>
+<tr>
+<td class="address-2"><span id="26204"></span>26204</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26206"></span>26206</td>
+<td class="instruction">LD (26250),A</td>
+<td class="comment-1" rowspan="1">Signal 'aim for the best neighbour'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26209"></span>26209</td>
+<td class="instruction">LD HL,(25420)</td>
+<td class="comment-1" rowspan="1">HL=best cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26212"></span>26212</td>
+<td class="instruction">LD (25301),HL</td>
+<td class="comment-1" rowspan="1">Make it the waypoint</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26215"></span>26215</td>
+<td class="instruction">CALL <a href="26258.html">26258</a></td>
+<td class="comment-1" rowspan="1">Take one step towards it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26218"></span>26218</td>
+<td class="instruction">LD HL,26250</td>
+<td class="comment-1" rowspan="1">Clear the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26221"></span>26221</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">Set AI 'aim for the best neighbour' flag to 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26223"></span>26223</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if the unit could not move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26224"></span>26224</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is the unit out of action points or dead?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26226"></span>26226</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26227"></span>26227</td>
+<td class="instruction">CALL <a href="27111.html">27111</a></td>
+<td class="comment-1" rowspan="1">Look for visible enemies</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26230"></span>26230</td>
+<td class="instruction">LD A,(27030)</td>
+<td class="comment-1" rowspan="1">A=first entry of the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26233"></span>26233</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26235"></span>26235</td>
+<td class="instruction">JR NZ,<a href="25811.html#26175">26175</a></td>
+<td class="comment-1" rowspan="1">Jump back if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26237"></span>26237</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26241"></span>26241</td>
+<td class="instruction">LD A,(IX+20)</td>
+<td class="comment-1" rowspan="1">A=map code under the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26244"></span>26244</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is the unit standing on another unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26246"></span>26246</td>
+<td class="instruction">CALL NC,<a href="36194.html">36194</a></td>
+<td class="comment-1" rowspan="1">If so, put it back where it started this move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26249"></span>26249</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25752.html">25752</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25811">Map</a></td>
+<td class="next">
+Next: <a href="26250.html">26250</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

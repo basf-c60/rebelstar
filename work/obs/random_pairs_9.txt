@@ -1,0 +1,5 @@
+# Experiment random_pairs: two consecutive calls of the random routine with range 9: 40000 pairs from random starts.
+chi-square against independence 79.8 with 64 degrees of freedom (mean expected 64, the 99.9% limit is about 99)
+correlation between the first and second number -0.0056
+chance that both numbers are equal 0.1100 (independent numbers with these single counts: 0.1114)
+mean first 3.906, mean second 3.896

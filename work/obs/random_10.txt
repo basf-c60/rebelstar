@@ -1,0 +1,12 @@
+# Random number routine 31304 with range 10: counts over all 32768 starting states
+# (R register 0-127 x pool byte + FRAMES 0-255). Runs that tried 255 times and fell back to 5: 0
+0 3474 10.60%
+1 3484 10.63%
+2 3356 10.24%
+3 3390 10.35%
+4 3407 10.40%
+5 3414 10.42%
+6 2885 8.80%
+7 3207 9.79%
+8 3026 9.23%
+9 3125 9.54%

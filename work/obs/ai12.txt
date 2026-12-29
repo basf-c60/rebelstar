@@ -1,0 +1,11 @@
+# Experiment ai12: What the computer's units can see (the routine at 27111, called directly): range, and which cells block the line.
+## Range: Sentry droid at (28,2) and a Raider on the same row, open floor in rows 26-29
+  seen at distances [5, 10, 20, 30, 40, 50, 60, 70, 77] of 5, 10, 20, 30, 40, 50, 60, 70, 77
+  diagonal-ish line (26,2) to (29,77): True
+## Blockers: one cell between the droid at (28,10) and the Raider at (28,14), middle cell (28,12) set to each terrain code
+  codes that let the droid see through: 30 ; codes that block: 109
+  codes where the result differs from the terrain record sight byte (code, name, sight byte, seen): []
+## Objects in the middle cell (146-174): seen = 29 of 29 object codes
+## unit 221 standing in the middle cell: seen = False
+## unit 201 standing in the middle cell: seen = False
+## unit 230 standing in the middle cell: seen = False

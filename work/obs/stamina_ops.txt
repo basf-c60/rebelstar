@@ -1,0 +1,14 @@
+# Experiment stamina_ops: Operatives' stamina: at the start of the Operatives' turn (the computer player routine at 25621) the stamina of one unit of each kind is read,
+after the Raiders' turn has ended with stamina 100 and 'points spent' set by hand.
+unit 220 (unit 220, max AP 12, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 0 -> 101 (formula 101)
+unit 220 (unit 220, max AP 12, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 6 -> 98 (formula 98)
+unit 220 (unit 220, max AP 12, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 12 -> 95 (formula 95)
+unit 230 (unit 230, max AP 18, divisors 4/1) found on map True, reached start of Operatives turn True: stamina 100, spent 0 -> 136 (formula 136)
+unit 230 (unit 230, max AP 18, divisors 4/1) found on map True, reached start of Operatives turn True: stamina 100, spent 6 -> 121 (formula 121)
+unit 230 (unit 230, max AP 18, divisors 4/1) found on map True, reached start of Operatives turn True: stamina 100, spent 12 -> 106 (formula 106)
+unit 240 (unit 240, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 0 -> 101 (formula 101)
+unit 240 (unit 240, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 6 -> 98 (formula 98)
+unit 240 (unit 240, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 12 -> 95 (formula 95)
+unit 245 (unit 245, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 0 -> 101 (formula 101)
+unit 245 (unit 245, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 6 -> 98 (formula 98)
+unit 245 (unit 245, max AP 24, divisors 4/255) found on map True, reached start of Operatives turn True: stamina 100, spent 12 -> 95 (formula 95)

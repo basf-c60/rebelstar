@@ -1,0 +1,6 @@
+# Experiment two_droid_fight: 2 Players game: the changed droid records (SERVO DROID = android type, MINER DROID = master type) in melee.
+Leon Trotsky (201, light sabre, Raiders' turn) hits each kind of droid in the next cell, armour left as it is in the record, constitution set to 250 so that none dies.
+Sabre: damage row 1, 14 against droids (two rolls 0-14 added) less the droid's armour, so the largest possible is 28 - armour.
+droid unit codes by type byte: {'sentry droid': [223, 238, 239], 'patrol droid': [226, 244, 245], 'miner droid': [235], 'servo droid': [241, 242, 243]}
+servo droid (unit 241): armour 0, max constitution 250; 10 of 40 sabre blows did damage; largest 28 (limit 28); damages [3, 6, 6, 9, 10, 14, 14, 15, 16, 28]
+miner droid (unit 235): armour 5, max constitution 250; 9 of 40 sabre blows did damage; largest 23 (limit 23); damages [1, 1, 4, 5, 9, 9, 10, 11, 23]

@@ -1,0 +1,6 @@
+# Experiment ai23: Which of three (and four) visible Raiders does the computer aim at? The target cell of each shot is read from the saved cursor position (33035-33038)
+after the shot, so a shot that misses is counted by the Raider it was aimed at.  Android 230 at (28,12), one snap shot (7 action points);
+three Raiders at (26,16), (28,18), (30,16) (map order: first, second, third), then four at (24,16), (26,18), (28,20), (30,18).
+Expected from the random number routine (see the random numbers page): 32.3 / 35.3 / 32.4 for three, 23.7 / 24.7 / 25.6 / 26.0 for four.
+three Raiders in sight, 1200 snap shots: aimed at the first, second, ... [382, 408, 410] = [31.8, 34.0, 34.2] per cent; target not one of the Raiders 0
+four Raiders in sight, 1200 snap shots: aimed at the first, second, ... [296, 300, 303, 301] = [24.7, 25.0, 25.2, 25.1] per cent; target not one of the Raiders 0

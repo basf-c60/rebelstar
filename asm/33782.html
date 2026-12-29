@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33782</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33648.html">33648</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33782">Map</a></td>
+<td class="next">
+Next: <a href="33828.html">33828</a>
+</td>
+</tr>
+</table>
+<div class="description">33782: Draw a tile in the map window</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Prints characters 0 to 3 of the graphics that CHARS points at as a 2x2 block at a tile position in the map window (tile row r, column c is at character row 2r+1, column 2c+1, inside the border).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R33466</td>
+<td class="register-desc">Tile position (row, column)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33782"></span>33782</td>
+<td class="instruction">LD HL,(33466)</td>
+<td class="comment-1" rowspan="1">HL=tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33785"></span>33785</td>
+<td class="instruction">SLA H</td>
+<td class="comment-1" rowspan="1">H=2*column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33787"></span>33787</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Add 1 for the border</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33788"></span>33788</td>
+<td class="instruction">SLA L</td>
+<td class="comment-1" rowspan="1">L=2*row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33790"></span>33790</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Add 1 for the border</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33791"></span>33791</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33794"></span>33794</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Character 0 (top left)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33796"></span>33796</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33799"></span>33799</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">One column right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33800"></span>33800</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33803"></span>33803</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Character 1 (top right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33805"></span>33805</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33808"></span>33808</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1">One column left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33809"></span>33809</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">One row down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33810"></span>33810</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33813"></span>33813</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">Character 2 (bottom left)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33815"></span>33815</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33818"></span>33818</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">One column right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33819"></span>33819</td>
+<td class="instruction">LD (33468),HL</td>
+<td class="comment-1" rowspan="1">Set the print position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33822"></span>33822</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">Character 3 (bottom right)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33824"></span>33824</td>
+<td class="instruction">CALL <a href="33522.html">33522</a></td>
+<td class="comment-1" rowspan="1">Print it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33827"></span>33827</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33648.html">33648</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33782">Map</a></td>
+<td class="next">
+Next: <a href="33828.html">33828</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

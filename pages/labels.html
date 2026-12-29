@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Gollop's own names</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Labels">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Gollop's own names</h1>
+<div class="intro">194 of the names Julian Gollop gave to routines, loops, variables and tables, recovered from a leftover on the 2 Players tape, and what each of them stands for. The same leftover holds part of an older build of the game, from before it had its sound effects.</div>
+
+<h2 id="short">In short</h2>
+<ul>
+<li>When the 2 Players game was saved, part of the memory between its tables and its unit records still held the output of the assembler: the end of an older build of the program, and straight after it the assembler's symbol table.</li>
+<li>Every one of the 194 labels left in the table can be placed. They name things in the finished 2 Players game, and all but 15 of them in the 1 Player game too.</li>
+<li>They cover the tables, the drawing, cursor and message routines, and the texts. The labels of the computer player, the combat routines and the turn loop are not among them.</li>
+<li>In the listing of this site the labels are shown in square brackets, for example [PR_LOO] at <a href="../asm/33522.html#33560">33560</a>, or in the description of the routine or table they name.</li>
+</ul>
+
+<h2 id="names">The names</h2>
+<p>The addresses are worked out by <code>tools/twosyms.py</code>; how, and how it was checked, is <a href="#how">below</a>. The column 'Probably short for' is a reading of the name in the light of what the code does, no more. No label is longer than six letters, because the assembler kept only six: <code>UNPRIN</code> and <code>REPRIN</code> were probably longer in the source.</p>
+<h3>Tables</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>UNITS</code></td><td>units</td><td>Unit records</td><td><a href="../asm/46600.html">46600</a></td><td><code>46600</code></td><td><code>46600</code></td></tr>
+<tr><td><code>OBJECT</code></td><td>objects</td><td>Object type records</td><td><a href="../asm/61950.html">61950</a></td><td><code>61950</code></td><td><code>61950</code></td></tr>
+<tr><td><code>TERAIN</code></td><td>terrain</td><td>Terrain records</td><td><a href="../asm/62440.html">62440</a></td><td><code>62440</code></td><td><code>62440</code></td></tr>
+<tr><td><code>LOCOBJ</code></td><td>location of objects</td><td>Object table</td><td><a href="../asm/63900.html">63900</a></td><td><code>63900</code></td><td><code>63900</code></td></tr>
+<tr><td><code>MAP</code></td><td>map</td><td>Map</td><td><a href="../asm/50000.html">50000</a></td><td><code>50000</code></td><td><code>50000</code></td></tr>
+<tr><td><code>NAMDAT</code></td><td>name data</td><td>Name table</td><td><a href="../asm/44876.html">44876</a></td><td><code>40237</code></td><td><code>37320</code></td></tr>
+<tr><td><code>QQ_OBJ</code></td><td>the objects' part of the table</td><td>Name table: map code 146, LASER / GUN</td><td><a href="../asm/44876.html#45022">45022</a></td><td><code>40383</code></td><td><code>37466</code></td></tr>
+<tr><td><code>QQ_CHR</code></td><td>the characters' part of the table</td><td>Name table: map code 200, LEEDER / KRENON</td><td><a href="../asm/44876.html#45076">45076</a></td><td><code>40437</code></td><td><code>37520</code></td></tr>
+<tr><td><code>PUTDAT</code></td><td>data for putting units on the map</td><td>Unit graphics table</td><td><a href="../asm/45132.html">45132</a></td><td><code>40492</code></td><td><code>37575</code></td></tr>
+<tr><td><code>MDATA2</code></td><td>message data 2</td><td>Message table B</td><td><a href="../asm/40667.html">40667</a></td><td><code>35977</code></td><td><code>42644</code></td></tr>
+<tr><td><code>P_DATA</code></td><td>print data</td><td>Screen variables: screen address of the first pixel line of each character row (0-23)</td><td><a href="../asm/33464.html#33474">33474</a></td><td><code>28794</code></td><td><code>37953</code></td></tr>
+<tr><td><code>B_DATA</code></td><td>border data</td><td>Border graphics</td><td><a href="../asm/33584.html">33584</a></td><td><code>28904</code></td><td><code>38063</code></td></tr>
+<tr><td><code>C1_DAT</code></td><td>cursor 1 data</td><td>Cursor graphic</td><td><a href="../asm/33981.html">33981</a></td><td><code>29301</code></td><td><code>38460</code></td></tr>
+<tr><td><code>CHARS</code></td><td>the ROM's own name for this system variable</td><td>Address of the character set, less 256</td><td>23606</td><td><code>23606</code></td><td><code>23606</code></td></tr>
+</table>
+<h3>Printing and drawing</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>FPRINT</code></td><td>fast print, or font print</td><td>Print a character</td><td><a href="../asm/33522.html">33522</a></td><td><code>28842</code></td><td><code>38001</code></td></tr>
+<tr><td><code>PR_LOO</code></td><td>print loop</td><td>Print a character: A=byte of the character</td><td><a href="../asm/33522.html#33560">33560</a></td><td><code>28880</code></td><td><code>38039</code></td></tr>
+<tr><td><code>B_ATTR</code></td><td>border attribute</td><td>Screen variables: border attribute</td><td><a href="../asm/33464.html#33470">33470</a></td><td><code>28790</code></td><td><code>37949</code></td></tr>
+<tr><td><code>BP_L1</code></td><td>border print, loop 1</td><td>Draw the border around the map window: save the counter</td><td><a href="../asm/33648.html#33672">33672</a></td><td><code>28992</code></td><td><code>38151</code></td></tr>
+<tr><td><code>BP_L2</code></td><td>border print, loop 2</td><td>Draw the border around the map window: save the counter</td><td><a href="../asm/33648.html#33702">33702</a></td><td><code>29022</code></td><td><code>38181</code></td></tr>
+<tr><td><code>LOO_1</code></td><td>loop 1</td><td>Get the map address of a cell: add the row 16 more times (HL=80*row)</td><td><a href="../asm/33828.html#33842">33842</a></td><td><code>29162</code></td><td><code>38321</code></td></tr>
+<tr><td><code>OUTL</code></td><td>outer loop</td><td>Draw the map window: save the counter</td><td><a href="../asm/33852.html#33864">33864</a></td><td><code>29184</code></td><td><code>38343</code></td></tr>
+<tr><td><code>INL</code></td><td>inner loop</td><td>Draw the map window: save the counter</td><td><a href="../asm/33852.html#33878">33878</a></td><td><code>29198</code></td><td><code>38357</code></td></tr>
+<tr><td><code>P2SCRN</code></td><td>print to screen, or the second routine that prints the screen</td><td>Draw the map window a column at a time</td><td><a href="../asm/33914.html">33914</a></td><td><code>29234</code></td><td><code>38393</code></td></tr>
+<tr><td><code>OUTL2</code></td><td>outer loop 2</td><td>Draw the map window a column at a time: save the counter</td><td><a href="../asm/33914.html#33926">33926</a></td><td><code>29246</code></td><td><code>38405</code></td></tr>
+<tr><td><code>INL2</code></td><td>inner loop 2</td><td>Draw the map window a column at a time: save the counter</td><td><a href="../asm/33914.html#33940">33940</a></td><td><code>29260</code></td><td><code>38419</code></td></tr>
+</table>
+<h3>The cursor</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>CURLOO</code></td><td>cursor loop</td><td>Read the keyboard once and handle the cursor: HL=cursor flash timer</td><td><a href="../asm/34024.html#34028">34028</a></td><td><code>29348</code></td><td><code>38507</code></td></tr>
+<tr><td><code>UNDO</code></td><td>undo (the cursor)</td><td>Read the keyboard once and handle the cursor: draw the map tile under the cursor</td><td><a href="../asm/34024.html#34061">34061</a></td><td><code>29381</code></td><td><code>38540</code></td></tr>
+<tr><td><code>CONT13</code></td><td>continue 13</td><td>Read the keyboard once and handle the cursor: scan the keyboard (ROM KEY-SCAN)</td><td><a href="../asm/34024.html#34075">34075</a></td><td><code>29395</code></td><td><code>38554</code></td></tr>
+<tr><td><code>BAKKY</code></td><td>back</td><td>Read the keyboard once and handle the cursor: restore the registers</td><td><a href="../asm/34024.html#34107">34107</a></td><td><code>29427</code></td><td><code>38586</code></td></tr>
+<tr><td><code>P_CURS</code></td><td>print cursor</td><td>Draw the cursor</td><td><a href="../asm/34556.html">34556</a></td><td><code>29876</code></td><td><code>39035</code></td></tr>
+<tr><td><code>UNPRIN</code></td><td>unprint</td><td>Draw the map tile under the cursor</td><td><a href="../asm/34584.html">34584</a></td><td><code>29904</code></td><td><code>39063</code></td></tr>
+<tr><td><code>UP2</code></td><td>up 2</td><td>Draw the map tile under the cursor: make it the tile position</td><td><a href="../asm/34584.html#34598">34598</a></td><td><code>29918</code></td><td><code>39077</code></td></tr>
+<tr><td><code>CURDAT</code></td><td>cursor data</td><td>Cursor variables: address of the cursor graphic</td><td><a href="../asm/34013.html#34016">34016</a></td><td><code>29336</code></td><td><code>38495</code></td></tr>
+<tr><td><code>CURTEM</code></td><td>cursor, temporary</td><td>Cursor variables: previous cursor position</td><td><a href="../asm/34013.html#34018">34018</a></td><td><code>29338</code></td><td><code>38497</code></td></tr>
+<tr><td><code>COUNT</code></td><td>count</td><td>Cursor variables: cursor flash timer</td><td><a href="../asm/34013.html#34021">34021</a></td><td><code>29341</code></td><td><code>38500</code></td></tr>
+<tr><td><code>CURTYP</code></td><td>cursor type</td><td>Cursor variables: cursor flash phase</td><td><a href="../asm/34013.html#34023">34023</a></td><td><code>29343</code></td><td><code>38502</code></td></tr>
+</table>
+<h3>Moving the cursor and scrolling</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>PRE_K</code></td><td>press key</td><td>Move the cursor if a direction key is pressed</td><td><a href="../asm/34193.html">34193</a></td><td><code>29513</code></td><td><code>38672</code></td></tr>
+<tr><td><code>NOT_R</code></td><td>not right</td><td>Move the cursor for a direction key: is it A (key 38)?</td><td><a href="../asm/34209.html#34243">34243</a></td><td><code>29563</code></td><td><code>38722</code></td></tr>
+<tr><td><code>NOT_L</code></td><td>not left</td><td>Move the cursor for a direction key: is it W (key 29)?</td><td><a href="../asm/34209.html#34256">34256</a></td><td><code>29576</code></td><td><code>38735</code></td></tr>
+<tr><td><code>NOT_U</code></td><td>not up</td><td>Move the cursor for a direction key: is it X (key 23)?</td><td><a href="../asm/34209.html#34269">34269</a></td><td><code>29589</code></td><td><code>38748</code></td></tr>
+<tr><td><code>NOT_D</code></td><td>not down</td><td>Move the cursor for a direction key: is it E (key 21)?</td><td><a href="../asm/34209.html#34282">34282</a></td><td><code>29602</code></td><td><code>38761</code></td></tr>
+<tr><td><code>NOT_UR</code></td><td>not up and right</td><td>Move the cursor for a direction key: is it Q (key 37)?</td><td><a href="../asm/34209.html#34303">34303</a></td><td><code>29623</code></td><td><code>38782</code></td></tr>
+<tr><td><code>NOT_UL</code></td><td>not up and left</td><td>Move the cursor for a direction key: is it Z (key 31)?</td><td><a href="../asm/34209.html#34324">34324</a></td><td><code>29644</code></td><td><code>38803</code></td></tr>
+<tr><td><code>NOT_DL</code></td><td>not down and left</td><td>Move the cursor for a direction key: is it C (key 15)?</td><td><a href="../asm/34209.html#34345">34345</a></td><td><code>29665</code></td><td><code>38824</code></td></tr>
+<tr><td><code>RIGHT</code></td><td>right</td><td>Move the cursor right</td><td><a href="../asm/34368.html">34368</a></td><td><code>29688</code></td><td><code>38847</code></td></tr>
+<tr><td><code>NO_RSC</code></td><td>no right scroll</td><td>Move the cursor right: move the cursor one column right</td><td><a href="../asm/34368.html#34399">34399</a></td><td><code>29719</code></td><td><code>38878</code></td></tr>
+<tr><td><code>LEFT</code></td><td>left</td><td>Move the cursor left</td><td><a href="../asm/34404.html">34404</a></td><td><code>29724</code></td><td><code>38883</code></td></tr>
+<tr><td><code>NO_LSC</code></td><td>no left scroll</td><td>Move the cursor left: move the cursor one column left</td><td><a href="../asm/34404.html#34435">34435</a></td><td><code>29755</code></td><td><code>38914</code></td></tr>
+<tr><td><code>UP</code></td><td>up</td><td>Move the cursor up</td><td><a href="../asm/34440.html">34440</a></td><td><code>29760</code></td><td><code>38919</code></td></tr>
+<tr><td><code>NO_USC</code></td><td>no up scroll</td><td>Move the cursor up: move the cursor one row up</td><td><a href="../asm/34440.html#34466">34466</a></td><td><code>29786</code></td><td><code>38945</code></td></tr>
+<tr><td><code>DOWN</code></td><td>down</td><td>Move the cursor down</td><td><a href="../asm/34471.html">34471</a></td><td><code>29791</code></td><td><code>38950</code></td></tr>
+<tr><td><code>NO_DSC</code></td><td>no down scroll</td><td>Move the cursor down: move the cursor one row down</td><td><a href="../asm/34471.html#34497">34497</a></td><td><code>29817</code></td><td><code>38976</code></td></tr>
+<tr><td><code>LR_SCR</code></td><td>left/right scroll</td><td>Cursor movement flags</td><td><a href="../asm/34190.html">34190</a></td><td><code>29510</code></td><td><code>38669</code></td></tr>
+<tr><td><code>REPRIN</code></td><td>reprint</td><td>Update the screen after a cursor move</td><td><a href="../asm/34502.html">34502</a></td><td><code>29822</code></td><td><code>38981</code></td></tr>
+<tr><td><code>NORMAL</code></td><td>normal</td><td>Update the screen after a cursor move: draw the window</td><td><a href="../asm/34502.html#34526">34526</a></td><td><code>29846</code></td><td><code>39005</code></td></tr>
+<tr><td><code>NOT_SC</code></td><td>not scrolled</td><td>Update the screen after a cursor move: draw the cursor</td><td><a href="../asm/34502.html#34533">34533</a></td><td><code>29853</code></td><td><code>39012</code></td></tr>
+<tr><td><code>LOO_11</code></td><td>loop 11</td><td>Update the screen after a cursor move: pause</td><td><a href="../asm/34502.html#34550">34550</a></td><td><code>29870</code></td><td><code>39029</code></td></tr>
+</table>
+<h3>Showing what is under the cursor</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>K_STAT</code></td><td>key state</td><td>Cursor variables</td><td><a href="../asm/34013.html">34013</a></td><td><code>29333</code></td><td><code>38492</code></td></tr>
+<tr><td><code>KS_CHK</code></td><td>key state check</td><td>Keep the cursor cell information up to date</td><td><a href="../asm/34112.html">34112</a></td><td><code>29432</code></td><td><code>38591</code></td></tr>
+<tr><td><code>PRESSD</code></td><td>pressed</td><td>Keep the cursor cell information up to date: A=information shown flag</td><td><a href="../asm/34112.html#34156">34156</a></td><td><code>29476</code></td><td><code>38635</code></td></tr>
+<tr><td><code>QUARK</code></td><td>-</td><td>Keep the cursor cell information up to date: B=160</td><td><a href="../asm/34112.html#34170">34170</a></td><td><code>29490</code></td><td><code>38649</code></td></tr>
+<tr><td><code>LOO_6</code></td><td>loop 6</td><td>Keep the cursor cell information up to date: pause</td><td><a href="../asm/34112.html#34172">34172</a></td><td><code>29492</code></td><td><code>38651</code></td></tr>
+<tr><td><code>NOGGY</code></td><td>-</td><td>Keep the cursor cell information up to date: A=0</td><td><a href="../asm/34112.html#34177">34177</a></td><td><code>29497</code></td><td><code>38656</code></td></tr>
+<tr><td><code>LOO_4</code></td><td>loop 4</td><td>Pause briefly: count down</td><td><a href="../asm/34183.html#34186">34186</a></td><td><code>29506</code></td><td><code>38665</code></td></tr>
+<tr><td><code>CHR_DO</code></td><td>do a character</td><td>Show what is under the cursor: print position: row 9, column 24 (beside 'UNIT:')</td><td><a href="../asm/34662.html#34698">34698</a></td><td><code>30018</code></td><td><code>39177</code></td></tr>
+<tr><td><code>NOT_OB</code></td><td>not an object</td><td>Show what is under the cursor: print position: row 1, column 24 (beside 'MAP:')</td><td><a href="../asm/34662.html#34738">34738</a></td><td><code>30058</code></td><td><code>39217</code></td></tr>
+<tr><td><code>OBJ_DO</code></td><td>do an object</td><td>Show what is under the cursor: collect the objects in the cell</td><td><a href="../asm/34662.html#34745">34745</a></td><td><code>30065</code></td><td><code>39224</code></td></tr>
+</table>
+<h3>Printing messages</h3>
+<table class="data">
+<tr><th>Label</th><th>Probably short for</th><th>What stands there</th><th>1 Player</th><th>2 Players</th><th>Value in the table</th></tr>
+<tr><td><code>MPRINT</code></td><td>message print</td><td>Print a message from table A</td><td><a href="../asm/34852.html">34852</a></td><td><code>30172</code></td><td><code>39331</code></td></tr>
+<tr><td><code>CONT7</code></td><td>continue 7</td><td>Print a message from table A: point CHARS at the game's font</td><td><a href="../asm/34852.html#34860">34860</a></td><td><code>30180</code></td><td><code>39339</code></td></tr>
+<tr><td><code>LOO_7</code></td><td>loop 7</td><td>Print a message from table A: save the counter</td><td><a href="../asm/34852.html#34891">34891</a></td><td><code>30211</code></td><td><code>39370</code></td></tr>
+<tr><td><code>NONEW</code></td><td>no new line</td><td>Print a message from table A: print the character</td><td><a href="../asm/34852.html#34916">34916</a></td><td><code>30236</code></td><td><code>39395</code></td></tr>
+<tr><td><code>LOOBAK</code></td><td>loop back</td><td>Print a message from table A: restore the counter</td><td><a href="../asm/34852.html#34926">34926</a></td><td><code>30246</code></td><td><code>39405</code></td></tr>
+<tr><td><code>MESPOS</code></td><td>message position</td><td>Message printing variables</td><td><a href="../asm/34847.html">34847</a></td><td><code>30167</code></td><td><code>39326</code></td></tr>
+<tr><td><code>MESLEN</code></td><td>message length</td><td>Message printing variables: message length</td><td><a href="../asm/34847.html#34849">34849</a></td><td><code>30169</code></td><td><code>39328</code></td></tr>
+</table>
+<h3>Texts</h3>
+<table class="data">
+<tr><th>Labels</th><th>What they are</th><th>Values in the table</th><th>1 Player</th><th>2 Players</th></tr>
+<tr><td><code>M29</code> to <code>M122</code></td><td>Messages 29 to 122 of table A: names of terrain, objects and units, and the side panel texts</td><td>36109 to 37316</td><td><a href="../asm/43371.html#43672">43672</a> on</td><td>39026 to 40233</td></tr>
+<tr><td><code>R0</code> to <code>R25</code></td><td>Messages 0 to 25 of table B: what the game says to the player</td><td>39409 to 40134</td><td><a href="../asm/34930.html">34930</a> on</td><td>30250 to 30975</td></tr>
+</table>
+<p>The texts of 15 of the <code>M</code> labels are only in the 2 Players game: M67 SERVO DROID, M68 MINER DROID, M110 TIM, M111 FRED, M112 BURT, M113 BILL, M114 SMITHY, M115 HARRY, M116 TOM, M117 DICK, M118 JOHN, M119 MIKE, M120 SAL, M121 JANE, M122 ERIC.</p>
+<p>Some things the names show:</p>
+<ul>
+<li>He called a unit a character: <code>QQ_CHR</code> is where the names of the units begin and <code>CHR_DO</code> shows the unit under the cursor.</li>
+<li>Loops and places to jump to were numbered: <code>LOO_1</code>, <code>LOO_4</code>, <code>LOO_6</code>, <code>LOO_7</code>, <code>LOO_11</code>, <code>CONT7</code>, <code>CONT13</code>. The numbers in between are not in the surviving part.</li>
+<li><code>QUARK</code> and <code>NOGGY</code> do not seem to stand for anything. Nothing in the finished game jumps to <code>NOGGY</code>.</li>
+<li><code>MDATA2</code> implies a first table of messages with a similar name; its own label is lost.</li>
+</ul>
+
+<h2 id="how">How the table was read</h2>
+<p>The table runs from 44474 to 46599 in the 2 Players image. Each record holds two pointers, a byte that is always 1, the name with bit 7 set on its last letter, and the value. The pointers lead to the names of two other records, one earlier and one later in the alphabet, so the table is a binary tree. That is how the manual of HiSoft's GENS3 assembler for the Spectrum describes its symbol table (section 2.4): a binary tree with two pointers a record, 8 to 13 bytes each, only six letters of a name kept, and names entered in the order in which they first appear. The records here are 8 to 13 bytes long, so the assembler was probably GENS3 or a relative of it.</p>
+<p>Checks (log two_symbols.txt):</p>
+<ul>
+<li><b>The tree.</b> 135 pointers lead to another surviving record, and every one of them leads to the correct side of the alphabet.</li>
+<li><b>The place.</b> Of the 63 labels for code and variables, 61 fall on an address that some instruction of the 1 Player game names, if 4,479 is taken from their values. The next best number gives 12. The other two are <code>C1_DAT</code>, which is named in a table, and <code>NOGGY</code>.</li>
+<li><b>The sense.</b> <code>UP</code>, <code>DOWN</code>, <code>LEFT</code> and <code>RIGHT</code> fall on the four routines that move the cursor that way (<a href="../asm/34440.html">34440</a>, <a href="../asm/34471.html">34471</a>, <a href="../asm/34404.html">34404</a> and <a href="../asm/34368.html">34368</a>), and each of the seven labels from <code>NOT_R</code> to <code>NOT_DL</code> on the place where the program goes on if the key for that direction is not pressed (<a href="../asm/34209.html">34209</a>).</li>
+<li><b>The order.</b> Reading the 1 Player listing from the screen variables to the end of the messages, and noting each of 90 labels where it is first defined or used, gives the order of the table without one exception.</li>
+<li><b>The texts.</b> All 94 <code>M</code> labels lie 2,917 bytes below the message of the same number in the 2 Players game, and the <code>R</code> labels are the first 26 entries of the older build's own message table.</li>
+<li><b>The name table.</b> <code>QQ_OBJ</code> is 146 bytes after <code>NAMDAT</code> and <code>QQ_CHR</code> 200 bytes: 146 is the first object code and 200 the first unit code.</li>
+</ul>
+<p><b>What is lost.</b> The end of the program has been written over the beginning of the table, up to the pointers of <code>M29</code>. At the other end the unit records begin where the next record would have been, and 28 pointers lead further on, up to 48461. At the average length of a record that is room for roughly 170 more labels. The first five of them were <code>R26</code> to <code>R30</code>: the pointers of <code>R25</code> and <code>R3</code> lead to two records exactly four such records apart. Of the others only the place in the alphabet is known (the log lists them).</p>
+
+<h2 id="older">The older build</h2>
+<p>From 40861 to 44473 the 2 Players image holds the end of the program as it was when that table was made, still at the address it was assembled for. It was compared instruction by instruction with both finished games (log two_oldbuild.txt). It is not a second copy but an earlier version: 1,349 of its 1,356 instructions are in the finished games in the same order, and the rest show what was changed afterwards.</p>
+<ul>
+<li><b>There were no sound effects.</b> The finished games call the sound routine 8 times in this part of the program; the older build calls it nowhere.</li>
+<li><b>Coffee took a pause.</b> Where the finished games play the sound of drinking (<a href="../asm/42321.html#42454">42454</a>), the older build waits: 255 times round a loop with four calls of the pause routine.</li>
+<li><b>The offer of coffee</b> (<a href="../asm/42321.html">42321</a>) did not redraw the map window first, and the display of a unit's details did not wait for the key that closes it to be let go (<a href="../asm/42086.html#42308">42308</a>).</li>
+<li><b>One jump had to be made longer</b> (<a href="../asm/41744.html#41852">41852</a>, <code>JR</code> to <code>JP</code>), because the added calls moved its target out of reach.</li>
+<li>All 47 lengths in message table B and the five texts that can be compared are the same.</li>
+</ul>
+<p>The 8 calls that were added:</p>
+<table class="data">
+<tr><th>At</th><th>Routine</th><th>Sound</th></tr>
+<tr><td><a href="../asm/36635.html#36918">36918</a></td><td>Change the object in use</td><td>Make the 'object changed' sound (<a href="../asm/42483.html#42615">42615</a>)</td></tr>
+<tr><td><a href="../asm/37174.html#37308">37308</a></td><td>Drop the object in use</td><td>Make the 'object dropped' sound (<a href="../asm/42483.html#42563">42563</a>)</td></tr>
+<tr><td><a href="../asm/37965.html#38118">38118</a></td><td>Pick up an object</td><td>Make the 'object picked up' sound (<a href="../asm/42483.html#42573">42573</a>)</td></tr>
+<tr><td><a href="../asm/41744.html#41884">41884</a></td><td>Use a special object or move</td><td>Make the 'droid switched on' sound (<a href="../asm/42483.html#42637">42637</a>)</td></tr>
+<tr><td><a href="../asm/41744.html#41914">41914</a></td><td>Use a special object or move</td><td>Make the mowing sound (<a href="../asm/42483.html#42647">42647</a>)</td></tr>
+<tr><td><a href="../asm/41744.html#41980">41980</a></td><td>Use a special object or move</td><td>Make the coffee machine sound (<a href="../asm/42483.html#42671">42671</a>)</td></tr>
+<tr><td><a href="../asm/42000.html#42045">42045</a></td><td>Heal or repair a unit with a probe</td><td>Make the healing sound (<a href="../asm/42483.html#42621">42621</a>)</td></tr>
+<tr><td><a href="../asm/42321.html#42457">42457</a></td><td>Offer the selected unit a drink of coffee</td><td>Make the drinking sound (<a href="../asm/42483.html#42659">42659</a>)</td></tr>
+</table>
+<p>The surviving part also calls routines and uses variables in the first half of the program, which is lost. Their addresses then and now show how much was added between them. In all, the first half is 420 bytes longer in the finished 2 Players game:</p>
+<table class="data">
+<tr><th>Between (1 Player addresses)</th><th>2 Players addresses</th><th>Bytes added</th></tr>
+<tr><td><a href="../asm/30606.html#30618">30618</a> to <a href="../asm/30853.html">30853</a></td><td><code>25674</code> to <code>26173</code></td><td>+12</td></tr>
+<tr><td><a href="../asm/30853.html">30853</a> to <a href="../asm/31155.html">31155</a></td><td><code>26173</code> to <code>26475</code></td><td>+12</td></tr>
+<tr><td><a href="../asm/31304.html">31304</a> to <a href="../asm/31370.html">31370</a></td><td><code>26624</code> to <code>26690</code></td><td>+4</td></tr>
+<tr><td><a href="../asm/31388.html#31389">31389</a> to <a href="../asm/32112.html">32112</a></td><td><code>26709</code> to <code>27432</code></td><td>+73</td></tr>
+<tr><td><a href="../asm/32169.html">32169</a> to <a href="../asm/32498.html">32498</a></td><td><code>27489</code> to <code>27818</code></td><td>+5</td></tr>
+<tr><td><a href="../asm/32498.html">32498</a> to <a href="../asm/32899.html#32905">32905</a></td><td><code>27818</code> to <code>28225</code></td><td>&minus;13</td></tr>
+<tr><td><a href="../asm/33087.html">33087</a> to <a href="../asm/38583.html">38583</a></td><td><code>28407</code> to <code>33903</code></td><td>+2</td></tr>
+<tr><td><a href="../asm/39348.html">39348</a> to <a href="../asm/40319.html">40319</a></td><td><code>34668</code> to <code>35629</code></td><td>+325</td></tr>
+</table>
+<p>As far as these addresses show, the two halves lay one after the other in the older build. In the finished games most of the second half stands inside the first, before the combat routines, and the texts of table A and the name and picture tables come after both.</p>
+
+<h2 id="draft">The unfinished routine</h2>
+<p>Both finished games hold 16 bytes of code that nothing uses (<a href="../asm/42467.html">42467</a>). The older build has the same instructions and then goes on for longer:</p>
+<table class="data">
+<tr><th>Address</th><th>Instruction</th><th>What it refers to</th></tr>
+<tr><td><code>44423</code></td><td><code>CALL 40400</code></td><td>Set the target cell from the cursor (<a href="../asm/35921.html">35921</a> in the 1 Player game)</td></tr>
+<tr><td><code>44426</code></td><td><code>JP 30537</code></td><td>Into the middle of the unit selection routine</td></tr>
+<tr><td><code>44429</code></td><td><code>LD HL,(40283)</code></td><td>The target cell: row (<a href="../asm/35757.html#35804">35804</a> in the 1 Player game)</td></tr>
+<tr><td><code>44432</code></td><td><code>LD (44432),HL</code></td><td>Its own address</td></tr>
+<tr><td><code>44435</code></td><td><code>CALL 44438</code></td><td>The next instruction</td></tr>
+<tr><td><code>44438</code></td><td><code>LD HL,0</code></td><td></td></tr>
+<tr><td><code>44441</code></td><td><code>LD (31790),HL</code></td><td>Column where the line starts (<a href="../asm/32112.html">32112</a> in the 1 Player game)</td></tr>
+<tr><td><code>44444</code></td><td><code>LD (31792),HL</code></td><td>Row where the line starts (<a href="../asm/32112.html#32114">32114</a> in the 1 Player game)</td></tr>
+<tr><td><code>44447</code></td><td><code>LD (31794),HL</code></td><td>Column where the line ends (<a href="../asm/32112.html#32116">32116</a> in the 1 Player game)</td></tr>
+<tr><td><code>44450</code></td><td><code>LD (31796),HL</code></td><td>Row where the line ends (<a href="../asm/32112.html#32118">32118</a> in the 1 Player game)</td></tr>
+<tr><td><code>44453</code></td><td><code>LD (44453),HL</code></td><td>Its own address</td></tr>
+<tr><td><code>44456</code></td><td><code>LD A,(40283)</code></td><td>The target cell: row (<a href="../asm/35757.html#35804">35804</a> in the 1 Player game)</td></tr>
+<tr><td><code>44459</code></td><td><code>LD (31792),A</code></td><td>Row where the line starts (<a href="../asm/32112.html#32114">32114</a> in the 1 Player game)</td></tr>
+<tr><td><code>44462</code></td><td><code>LD (31800),A</code></td><td>Current row (<a href="../asm/32112.html#32122">32122</a> in the 1 Player game)</td></tr>
+<tr><td><code>44465</code></td><td><code>LD A,(40284)</code></td><td>The target cell: column (<a href="../asm/35757.html#35805">35805</a> in the 1 Player game)</td></tr>
+<tr><td><code>44468</code></td><td><code>LD (31790),A</code></td><td>Column where the line starts (<a href="../asm/32112.html">32112</a> in the 1 Player game)</td></tr>
+<tr><td><code>44471</code></td><td><code>LD (31798),A</code></td><td>Current column (<a href="../asm/32112.html#32120">32120</a> in the 1 Player game)</td></tr>
+</table>
+<p>It breaks off there, in the middle, where the surviving part of the symbol table begins. The part from 44438 on clears the variables that hold the start and the end of a line, and starts the line at the target cell. Two finished routines begin in the same way: the one that sets opportunity fire (<a href="../asm/41132.html">41132</a>) and the one with which the computer's Operatives look for Raiders (<a href="../asm/27111.html">27111</a>). So it looks like the beginning of one more routine that follows a line across the map. Opportunity fire is already complete in the older build, so it may have been the first attempt at the computer player's sight, but that is a guess. Two of its instructions store HL at their own address, as if the variable had not been given a place yet.</p>
+<p>In the finished games the routine has been cut down to a single <code>RET</code>: <code>CALL 31241; JP 26074; LD HL,(31124); LD (37786),HL; CALL 37792; RET</code>.</p>
+
+<h2 id="scrap">A scrap of a third version</h2>
+<p>In both images 20 bytes of code stand at 48820, after the unit records (<a href="../asm/48800.html">48800</a>). They are part of the routine that works out stamina at the start of a turn (<a href="../asm/24956.html#25105">25105</a>), assembled for yet another layout of the program:</p>
+<table class="data">
+<tr><th>At 48821</th><th>At 25105 in the 1 Player game</th></tr>
+<tr><td><code>LD A,(IX+34)</code></td><td><code>LD A,(IX+34)</code></td></tr>
+<tr><td><code>LD B,(IX+35)</code></td><td><code>LD B,(IX+35)</code></td></tr>
+<tr><td><code>CALL 62962</code></td><td><code>CALL 36612</code></td></tr>
+<tr><td><code>LD A,C</code></td><td><code>LD A,C</code></td></tr>
+<tr><td><code>NEG</code></td><td><code>NEG</code></td></tr>
+<tr><td><code>LD (40140),A</code></td><td><code>LD (40319),A</code></td></tr>
+<tr><td><code>LD A,(40138)</code></td><td><code>LD A,(36056)</code></td></tr>
+</table>
+<p>The division routine was at 62962 then, where the terrain records are now.</p>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

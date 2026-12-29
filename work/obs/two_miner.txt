@@ -1,0 +1,52 @@
+# Experiment two_miner: 2 Players game: what can the MINER DROID (unit 235) do? Weapon skill 255, unarmed damage row 9 (0 against everything), nothing carried, flags 1 (a droid,
+but it may pick up, drop and change objects). The SERVO DROID (unit 241: weapon skill 0, unarmed damage row 13, flags 1) does the same things as a control.
+## The records
+MINER DROID (235): action points 12, constitution 170, armour 5, size 20, weapon skill 255, strength 120, unarmed damage row 9: [0, 0, 0] against humans, droids and terrain; flags 00000001; found at (24, 11)
+SERVO DROID (241): action points 18, constitution 40, armour 0, size 8, weapon skill 0, strength 24, unarmed damage row 13: [10, 7, 5] against humans, droids and terrain; flags 00000001; found at (32, 11)
+## Fire mode (key F) with each weapon in use and 9 rounds in it
+MINER DROID: LASER GUN: nothing happens; LASER PISTOL: nothing happens; PISTOL: nothing happens; AUTO-RIFLE: nothing happens; BLAST TORCH: nothing happens; PHOTON: nothing happens
+SERVO DROID: LASER GUN: fire mode; LASER PISTOL: fire mode; PISTOL: fire mode; AUTO-RIFLE: fire mode; BLAST TORCH: fire mode; PHOTON: fire mode
+## Melee: 60 blows each at a Raider in the next cell, whose armour is set to 0 and constitution to 250
+MINER DROID against BILLY BRAGG, holding nothing: chance [18], action points [2], 0 of 60 blows did damage, largest 0
+MINER DROID against BILLY BRAGG, holding LASER GUN: chance [23], action points [2], 20 of 60 blows did damage, largest 10
+MINER DROID against BILLY BRAGG, holding AUTO-RIFLE: chance [26], action points [2], 15 of 60 blows did damage, largest 8
+MINER DROID against BILLY BRAGG, holding LIGHT SABRE: chance [19], action points [2], 14 of 60 blows did damage, largest 39
+MINER DROID against COMBAT DROID, holding nothing: chance [18], action points [2], 0 of 60 blows did damage, largest 0
+MINER DROID against COMBAT DROID, holding LASER GUN: chance [23], action points [2], 20 of 60 blows did damage, largest 7
+MINER DROID against COMBAT DROID, holding AUTO-RIFLE: chance [26], action points [2], 14 of 60 blows did damage, largest 7
+MINER DROID against COMBAT DROID, holding LIGHT SABRE: chance [19], action points [2], 14 of 60 blows did damage, largest 24
+SERVO DROID against BILLY BRAGG, holding nothing: chance [20], action points [3], 18 of 60 blows did damage, largest 19
+SERVO DROID against BILLY BRAGG, holding LASER GUN: chance [24], action points [3], 12 of 60 blows did damage, largest 10
+SERVO DROID against BILLY BRAGG, holding AUTO-RIFLE: chance [27], action points [3], 15 of 60 blows did damage, largest 10
+SERVO DROID against BILLY BRAGG, holding LIGHT SABRE: chance [20], action points [3], 11 of 60 blows did damage, largest 29
+SERVO DROID against COMBAT DROID, holding nothing: chance [20], action points [3], 18 of 60 blows did damage, largest 12
+SERVO DROID against COMBAT DROID, holding LASER GUN: chance [24], action points [3], 12 of 60 blows did damage, largest 7
+SERVO DROID against COMBAT DROID, holding AUTO-RIFLE: chance [27], action points [3], 15 of 60 blows did damage, largest 7
+SERVO DROID against COMBAT DROID, holding LIGHT SABRE: chance [20], action points [3], 11 of 60 blows did damage, largest 23
+## Blows at terrain: 60 each at a defence laser (toughness 7) and a security door (toughness 40)
+MINER DROID holding nothing against terrain 42 (toughness 7): destroyed 0 of 60 times, action points [2]
+MINER DROID holding LIGHT SABRE against terrain 42 (toughness 7): destroyed 58 of 60 times, action points [2]
+MINER DROID holding nothing against terrain 66 (toughness 40): destroyed 0 of 60 times, action points [2]
+MINER DROID holding LIGHT SABRE against terrain 66 (toughness 40): destroyed 0 of 60 times, action points [2]
+SERVO DROID holding nothing against terrain 42 (toughness 7): destroyed 17 of 60 times, action points [3]
+SERVO DROID holding LIGHT SABRE against terrain 42 (toughness 7): destroyed 54 of 60 times, action points [3]
+SERVO DROID holding nothing against terrain 66 (toughness 40): destroyed 0 of 60 times, action points [3]
+SERVO DROID holding LIGHT SABRE against terrain 66 (toughness 40): destroyed 0 of 60 times, action points [3]
+## Picking up what lies on the map: the droid is put beside an object, walks onto it and presses P, then 1
+AUTO-RIFLE at (18, 38): walked to (18, 38) for 3; after P and 1 it carries ['AUTO-RIFLE'], in use AUTO-RIFLE, action points 9 -> 6
+LASER PACK-2 at (19, 37): walked to (19, 37) for 2; after P and 1 it carries ['LASER PACK-2'], in use LASER PACK-2, action points 10 -> 7
+CRATES at (33, 35): walked to (33, 35) for 8; after P and 1 it carries ['CRATES'], in use CRATES, action points 4 -> 1
+COFFEE TOKEN at (19, 52): walked to (18, 52) for 0; after P and 1 it carries [], in use nothing, action points 12 -> 12
+MEDI-PROBE at (5, 73): walked to (5, 72) for 0; after P and 1 it carries [], in use nothing, action points 12 -> 12
+DROID KEY at (19, 32): walked to (19, 32) for 2; after P and 1 it carries ['DROID KEY'], in use DROID KEY, action points 10 -> 7
+## Keys: a security door with the KEY in use; a switched-off droid with the DROID KEY in use
+KEY at the door (7,43): map code 67 -> 140, action points 12 -> 9
+DROID KEY on Sentry droid 239: flags 00011111 -> 00001111, action points 12 -> 10
+## Squeezing past: a friendly unit steps into the droid in a corridor one cell wide, then on
+CRIMSON PLUCK (size 8) into MINER DROID (size 20): from (15, 4) to (15, 4)
+PATROL DROID (size 3) into MINER DROID (size 20): from (15, 4) to (15, 4)
+CRIMSON PLUCK (size 8) into SERVO DROID (size 8): from (15, 4) to (15, 6)
+PATROL DROID (size 3) into SERVO DROID (size 8): from (15, 4) to (15, 6)
+## Killed while carrying an AUTO-RIFLE and a KEY (constitution set to 1, blows from Leon Trotsky with a LIGHT SABRE)
+MINER DROID: dead True, left in the cell: ['MINER DROID', 'AUTO-RIFLE', 'KEY']
+SENTRY DROID: dead True, left in the cell: ['SENTRY DROID']

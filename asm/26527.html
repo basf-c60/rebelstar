@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Data at 26527</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26258.html">26258</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#26527">Map</a></td>
+<td class="next">
+Next: <a href="26813.html">26813</a>
+</td>
+</tr>
+</table>
+<div class="description">26527: AI zone scoring data</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="25811.html">25811</a> and <a href="26813.html">26813</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26527"></span>26527</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Saved target cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26529"></span>26529</td>
+<td class="instruction">DEFW <a href="26527.html#26531">26531</a></td>
+<td class="comment-1" rowspan="1">Address of the AI group's zone weights</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="26531"></span>
+<div class="comments">
+<div class="paragraph">
+Zone weights for each AI group (byte 17 of an Operative's record holds 200 plus its group number). Each group has one byte for each of the 40 zones: how much a Raider in that zone attracts the group's units. There is no table for group 0 (it would overlap the code before this block).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26531"></span>26531</td>
+<td class="instruction">DEFB 3,0,2,3,3,3,2,1</td>
+<td class="comment-1" rowspan="5">Group 1 (the Sentry droids 220 to 222, the Androids 230 to 233, the Master droid 250 and the Patrol droid 240)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26539"></span>26539</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26547"></span>26547</td>
+<td class="instruction">DEFB 5,5,5,5,5,5,3,5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26555"></span>26555</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26563"></span>26563</td>
+<td class="instruction">DEFB 1,1,0,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26571"></span>26571</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="5">Group 2 (the Sentry droids 224 and 225, the Androids 235 and 236, the Master droid 251 and the Patrol droid 244)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26579"></span>26579</td>
+<td class="instruction">DEFB 0,0,0,0,0,1,1,3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26587"></span>26587</td>
+<td class="instruction">DEFB 4,5,5,5,5,5,3,5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26595"></span>26595</td>
+<td class="instruction">DEFB 3,2,2,3,2,4,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26603"></span>26603</td>
+<td class="instruction">DEFB 1,2,1,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26611"></span>26611</td>
+<td class="instruction">DEFB 1,3,4,1,1,1,4,4</td>
+<td class="comment-1" rowspan="5">Group 3 (the Sentry droid 223, the Android 234 and the Patrol droid 243)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26619"></span>26619</td>
+<td class="instruction">DEFB 4,4,4,4,4,3,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26627"></span>26627</td>
+<td class="instruction">DEFB 4,5,5,5,5,5,3,5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26635"></span>26635</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26643"></span>26643</td>
+<td class="instruction">DEFB 1,1,0,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26651"></span>26651</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,2,1</td>
+<td class="comment-1" rowspan="5">Group 4 (the Sentry droids 226 and 227, the Androids 237 and 238, the Master droid 252 and the Patrol droids 241, 242 and 245 to 249)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26659"></span>26659</td>
+<td class="instruction">DEFB 1,1,1,1,1,1,1,2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26667"></span>26667</td>
+<td class="instruction">DEFB 4,5,5,5,5,5,4,5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26675"></span>26675</td>
+<td class="instruction">DEFB 3,2,2,3,2,3,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26683"></span>26683</td>
+<td class="instruction">DEFB 1,2,1,1,1,1,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26691"></span>26691</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="5">Group 5 (the Sentry droids 228 and 229, the Android 239 and the Master droids 253 and 254)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26699"></span>26699</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26707"></span>26707</td>
+<td class="instruction">DEFB 1,3,2,3,5,3,0,2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26715"></span>26715</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26723"></span>26723</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26731"></span>26731</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="5">Unused: a sixth table that no unit uses</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26739"></span>26739</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26747"></span>26747</td>
+<td class="instruction">DEFB 4,5,5,5,5,5,2,5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26755"></span>26755</td>
+<td class="instruction">DEFB 3,2,2,3,2,3,1,1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26763"></span>26763</td>
+<td class="instruction">DEFB 1,1,0,1,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26771"></span>26771</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="5">Zone scores worked out by <a href="26813.html">26813</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="26779"></span>26779</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26787"></span>26787</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26795"></span>26795</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26803"></span>26803</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="26811"></span>26811</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Saved target cell</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="26258.html">26258</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#26527">Map</a></td>
+<td class="next">
+Next: <a href="26813.html">26813</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

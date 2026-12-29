@@ -1,0 +1,48 @@
+# Experiment recheck1: Rechecks made in the release review (December 2026), for claims whose logs did not show them directly.
+1. DROID KEY: after the Raiders' combat droid (208) is switched off, does S on it select it? The current-unit variable (35806) is set before the bit 4 test, so the test here is
+   whether a move key then moves the droid, with the same done for the droid switched on as a control.
+2. 'NO AMMO TO LOAD': the panel is read every frame for 60 frames after L is pressed with no clip, and the frames on which the message is on the panel are listed.
+3. The name shown for each Operative: the panel's first line for every unit from 220 to 254 against byte 0 (type) of its record.
+## 1. DROID KEY: selecting the droid and pressing a move key (D = east, a free cell east of it)
+switched off=False: flags 00001111, panel after S ['COMBAT', 'DROID', 'MORALE:'], droid (20, 10) -> (21, 9), AP 20 -> 17
+switched off=True: flags 00011111, panel after S ['MAP:', 'WALL', ''], droid (20, 10) -> (20, 10), AP 20 -> 20
+
+## 2. NO AMMO TO LOAD: frames after L on which the message is on the panel
+frames (0 = first frame with L held, released after frame 8) showing AMMO: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+
+## 3. Panel names of units 220-254
+220 type sentry droid | name SENTRY DROID
+221 type sentry droid | name SENTRY DROID
+222 type sentry droid | name SENTRY DROID
+223 type sentry droid | name SENTRY DROID
+224 type sentry droid | name SENTRY DROID
+225 type sentry droid | name SENTRY DROID
+226 type sentry droid | name SENTRY DROID
+227 type sentry droid | name SENTRY DROID
+228 type sentry droid | name SENTRY DROID
+229 type sentry droid | name ANDROID
+230 type android | name ANDROID
+231 type android | name ANDROID
+232 type android | name ANDROID
+233 type android | name ANDROID
+234 type android | name ANDROID
+235 type android | name ANDROID
+236 type android | name ANDROID
+237 type android | name ANDROID
+238 type android | name ANDROID
+239 type android | name ANDROID
+240 type patrol droid | name ANDROID
+241 type patrol droid | name PATROL DROID
+242 type patrol droid | name PATROL DROID
+243 type patrol droid | name PATROL DROID
+244 type patrol droid | name PATROL DROID
+245 type patrol droid | name PATROL DROID
+246 type patrol droid | name PATROL DROID
+247 type patrol droid | name PATROL DROID
+248 type patrol droid | name PATROL DROID
+249 type patrol droid | name PATROL DROID
+250 type master droid | name MASTER DROID
+251 type master droid | name MASTER DROID
+252 type master droid | name MASTER DROID
+253 type master droid | name MASTER DROID
+254 type master droid | name MASTER DROID

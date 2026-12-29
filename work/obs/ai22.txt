@@ -1,0 +1,18 @@
+# Experiment ai22: Cover in two more geometries (the droid at (28,12) sees a Raider at (28,18); unit 230, 18 maximum action points, snap cost 4, so it fires freely from 7 action points):
+(a) a wall at (29,13)-(29,15) hides the cell below the droid: both (29,11) and (29,12) hide it; the direction table (-1,-1), (-1,0), (-1,1), (0,-1), (0,1), (1,-1), (1,0), (1,1)
+    puts (1,-1) = (29,11) before (1,0) = (29,12), so a droid with 3 to 6 points should step to (29,11);
+(b) walls both above and below: the tie goes to the earlier cell in the table, (27,11);
+(c) a wall at (27,13)-(27,15) with the Raider at (28,18) but the droid at (28,13) instead: which cell it steps to, as the prediction by the same rule.
+## (a) wall below
+  wall (29,13)-(29,15), AP 3: route [(28, 12), (29, 11)]
+  wall (29,13)-(29,15), AP 5: route [(28, 12), (29, 11)]
+  wall (29,13)-(29,15), AP 6: route [(28, 12), (29, 11)]
+  wall (29,13)-(29,15), AP 9: route [(28, 12), (29, 11)]
+## (b) walls above and below
+  walls (27,13)-(27,15) and (29,13)-(29,15), AP 3: route [(28, 12), (27, 11)]
+  walls (27,13)-(27,15) and (29,13)-(29,15), AP 5: route [(28, 12), (27, 11)]
+  walls (27,13)-(27,15) and (29,13)-(29,15), AP 6: route [(28, 12), (27, 11)]
+## (c) droid at (28,13), wall above at (27,14)-(27,16)
+  droid at (28,13), wall (27,14)-(27,16), AP 3: route [(28, 13), (27, 12)]
+  droid at (28,13), wall (27,14)-(27,16), AP 5: route [(28, 13), (27, 12)]
+  droid at (28,13), wall (27,14)-(27,16), AP 6: route [(28, 13), (27, 12)]

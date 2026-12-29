@@ -1,0 +1,43 @@
+# Experiment two_games: Complete 2 Players games, from the banner of the first turn to the win or the loss, with a script for each side and every order given through the game's own keys (tools/commander2.py; no byte is
+changed except the cursor and window positions and, before the program starts, the frame counter and the R register, so that the units land in different cells in every game). The plans are described in tools/plans2.py:
+ Raiders     advance (everybody walks to the computer and shoots at whoever comes into sight), race (four of them do not stop to shoot), lasers (first the three defence lasers, so that the late Raiders
+             land, then the computer);
+ Operatives  stand (nobody walks; opportunity fire), guard (armoury, DROID KEY, posts round the computer), hunt (everybody goes for the nearest Raider).
+A game ends when the game itself says so. A hang is reported if the game does not come back to the keyboard within 1 minute of game time.
+advance against stand: Raiders won 28, Operatives won 2 (1 with no Raider left, 1 at turn 80), hung 0, of 30 complete games
+advance against stand: turns of the Raiders' wins [8, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 17, 18, 19, 19, 20, 20]; turns of their losses [21, 80]
+advance against stand: at the end on average 11.9 Raiders and 18.1 Operatives on the map; late Raiders landed 0.0; doors blasted 9.2, cut 1.3, opened with a KEY by Raiders 0.1; droids woken 0.0
+advance against guard: Raiders won 18, Operatives won 12 (10 with no Raider left, 2 at turn 80), hung 0, of 30 complete games
+advance against guard: turns of the Raiders' wins [8, 9, 10, 10, 10, 10, 11, 11, 11, 11, 13, 13, 14, 15, 20, 22, 22, 25]; turns of their losses [15, 17, 17, 19, 22, 23, 23, 23, 28, 32, 80, 80]
+advance against guard: at the end on average 4.7 Raiders and 12.4 Operatives on the map; late Raiders landed 0.0; doors blasted 9.5, cut 1.3, opened with a KEY by Raiders 0.5; droids woken 1.2
+advance against hunt: Raiders won 12, Operatives won 18 (17 with no Raider left, 1 at turn 80), hung 0, of 30 complete games
+advance against hunt: turns of the Raiders' wins [11, 11, 13, 14, 15, 18, 19, 20, 21, 24, 26, 28]; turns of their losses [14, 14, 15, 16, 16, 17, 17, 17, 18, 19, 19, 21, 21, 22, 23, 31, 35, 80]
+advance against hunt: at the end on average 2.6 Raiders and 10.6 Operatives on the map; late Raiders landed 0.0; doors blasted 8.5, cut 1.6, opened with a KEY by Raiders 0.5; droids woken 0.0
+race against stand: Raiders won 29, Operatives won 1 (0 with no Raider left, 1 at turn 80), hung 0, of 30 complete games
+race against stand: turns of the Raiders' wins [9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 15, 15, 18, 18, 20, 21, 23, 26, 27]; turns of their losses [80]
+race against stand: at the end on average 10.4 Raiders and 18.3 Operatives on the map; late Raiders landed 0.0; doors blasted 9.1, cut 1.3, opened with a KEY by Raiders 0.0; droids woken 0.0
+race against guard: Raiders won 18, Operatives won 12 (11 with no Raider left, 1 at turn 80), hung 0, of 30 complete games
+race against guard: turns of the Raiders' wins [10, 10, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 13, 15, 17, 20, 26]; turns of their losses [20, 20, 21, 22, 23, 24, 24, 25, 27, 41, 78, 80]
+race against guard: at the end on average 4.2 Raiders and 13.7 Operatives on the map; late Raiders landed 0.0; doors blasted 9.5, cut 1.5, opened with a KEY by Raiders 0.4; droids woken 1.2
+race against hunt: Raiders won 19, Operatives won 11 (11 with no Raider left, 0 at turn 80), hung 0, of 30 complete games
+race against hunt: turns of the Raiders' wins [11, 11, 13, 14, 15, 16, 18, 18, 18, 18, 19, 19, 19, 19, 20, 20, 22, 24, 26]; turns of their losses [10, 13, 14, 17, 19, 19, 19, 22, 24, 26, 27]
+race against hunt: at the end on average 2.9 Raiders and 11.1 Operatives on the map; late Raiders landed 0.0; doors blasted 8.5, cut 1.3, opened with a KEY by Raiders 0.5; droids woken 0.0
+lasers against stand: Raiders won 24, Operatives won 6 (0 with no Raider left, 6 at turn 80), hung 0, of 30 complete games
+lasers against stand: turns of the Raiders' wins [19, 19, 19, 20, 22, 24, 24, 25, 26, 27, 28, 28, 31, 31, 32, 32, 34, 35, 36, 38, 40, 43, 43, 43]; turns of their losses [80, 80, 80, 80, 80, 80]
+lasers against stand: at the end on average 8.7 Raiders and 15.5 Operatives on the map; late Raiders landed 4.1; doors blasted 8.2, cut 1.8, opened with a KEY by Raiders 0.3; droids woken 0.0
+lasers against guard: Raiders won 5, Operatives won 25 (21 with no Raider left, 4 at turn 80), hung 0, of 30 complete games
+lasers against guard: turns of the Raiders' wins [25, 29, 29, 39, 53]; turns of their losses [18, 19, 20, 22, 23, 23, 23, 24, 25, 25, 25, 26, 26, 27, 27, 28, 28, 31, 32, 39, 48, 80, 80, 80, 80]
+lasers against guard: at the end on average 0.7 Raiders and 13.9 Operatives on the map; late Raiders landed 0.5; doors blasted 7.6, cut 2.1, opened with a KEY by Raiders 0.2; droids woken 1.0
+lasers against hunt: Raiders won 6, Operatives won 24 (20 with no Raider left, 4 at turn 80), hung 0, of 30 complete games
+lasers against hunt: turns of the Raiders' wins [25, 27, 32, 32, 39, 45]; turns of their losses [16, 20, 20, 21, 21, 22, 23, 23, 24, 25, 25, 26, 26, 26, 27, 27, 28, 31, 34, 37, 80, 80, 80, 80]
+lasers against hunt: at the end on average 1.5 Raiders and 12.8 Operatives on the map; late Raiders landed 1.1; doors blasted 6.4, cut 2.1, opened with a KEY by Raiders 0.4; droids woken 0.0
+all games: 270 played, 818781 keys pressed, 37796 shots fired in the shooters' own turns, 55698 times opportunity fire set, Raiders won 159, Operatives won 111
+how the computer was broken in the 159 games the Raiders won: {'aimed at it by a combat droid': 99, 'aimed at it by a human Raider': 53, 'stray shot of an Operative': 5, 'stray shot of a human Raider': 2}
+quickest win: turn 8; quickest loss: turn 10
+lasers, games in which none of the late Raiders landed: 68, of which the Raiders won 15
+lasers, games in which some of the late Raiders landed: 2, of which the Raiders won 2
+lasers, games in which all eight of the late Raiders landed: 20, of which the Raiders won 18
+lasers against stand: all three lasers destroyed and all eight late Raiders landed in 14 of 30 games
+lasers against guard: all three lasers destroyed and all eight late Raiders landed in 2 of 30 games
+lasers against hunt: all three lasers destroyed and all eight late Raiders landed in 4 of 30 games
+games lost at turn 80: 20; Raiders left in them [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 12, 13]

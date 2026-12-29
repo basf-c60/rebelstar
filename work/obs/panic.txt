@@ -1,0 +1,13 @@
+# Experiment panic: Do panicked units drop their objects, refuse orders or change behaviour? Every Raider is put at morale 0 (PANICKED), all
+Operatives are removed so that nobody is shot, and the game plays several turns. The inventories are compared before and after;
+then a PANICKED unit is ordered to pick up, move and fire.
+Raiders on the map: 17 ; all set to morale 0
+panel of unit 201: LEON / TROTSKY / MORALE: / PANICKED / STAMINA: / GREAT / ACTION / POINTS: / 19 / PROTEC: / 0 / K=CANCEL / I=INFO / F=FIRE / MODE / M=DROP / OBJECT / O=CHANGE / OBJECT / P=PICKUP / OBJECT / L=LOAD
+  turn 1: the Operatives turn routine finished: True
+  turn 2: the Operatives turn routine finished: True
+  turn 3: the Operatives turn routine finished: True
+  turn 4: the Operatives turn routine finished: True
+the Operatives turn routine (25621) ran: True ; the turn counter byte 30645 area: 5 205
+after 4 end-of-turn presses: units whose object in use or inventory changed: []
+objects lying on the cells under the units (unit byte 20) changed: []
+unit 201 at morale 0: moved with D from (31, 0) to (31, 1) AP 19 -> 17

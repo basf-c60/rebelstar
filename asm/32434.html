@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32434</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32341.html">32341</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32434">Map</a></td>
+<td class="next">
+Next: <a href="32498.html">32498</a>
+</td>
+</tr>
+</table>
+<div class="description">32434: Take one step along a line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="27111.html">27111</a> and <a href="32341.html">32341</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32434"></span>32434</td>
+<td class="instruction">CALL <a href="32146.html">32146</a></td>
+<td class="comment-1" rowspan="1">Update the error term</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32437"></span>32437</td>
+<td class="instruction">JR NC,<a href="32434.html#32468">32468</a></td>
+<td class="comment-1" rowspan="1">Jump if this is a diagonal step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32439"></span>32439</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=current row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32442"></span>32442</td>
+<td class="instruction">LD HL,32132</td>
+<td class="comment-1" rowspan="1">Add the straight row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32445"></span>32445</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=A+row step for a straight step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32446"></span>32446</td>
+<td class="instruction">LD (32122),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32449"></span>32449</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=current column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32452"></span>32452</td>
+<td class="instruction">LD HL,32134</td>
+<td class="comment-1" rowspan="1">Add the straight column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32455"></span>32455</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=A+column step for a straight step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32456"></span>32456</td>
+<td class="instruction">LD (32120),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32459"></span>32459</td>
+<td class="instruction">LD HL,(32144)</td>
+<td class="comment-1" rowspan="4">Add 2 to the distance travelled</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32462"></span>32462</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32463"></span>32463</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32464"></span>32464</td>
+<td class="instruction">LD (32144),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32467"></span>32467</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32468"></span>32468</td>
+<td class="instruction">LD A,(32122)</td>
+<td class="comment-1" rowspan="1">A=current row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32471"></span>32471</td>
+<td class="instruction">LD HL,32128</td>
+<td class="comment-1" rowspan="1">Add the diagonal row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32474"></span>32474</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=A+row step for a diagonal step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32475"></span>32475</td>
+<td class="instruction">LD (32122),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32478"></span>32478</td>
+<td class="instruction">LD A,(32120)</td>
+<td class="comment-1" rowspan="1">A=current column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32481"></span>32481</td>
+<td class="instruction">LD HL,32130</td>
+<td class="comment-1" rowspan="1">Add the diagonal column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32484"></span>32484</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=A+column step for a diagonal step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32485"></span>32485</td>
+<td class="instruction">LD (32120),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32488"></span>32488</td>
+<td class="instruction">LD HL,(32144)</td>
+<td class="comment-1" rowspan="5">Add 3 to the distance travelled</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32491"></span>32491</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32492"></span>32492</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32493"></span>32493</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32494"></span>32494</td>
+<td class="instruction">LD (32144),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32497"></span>32497</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32341.html">32341</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32434">Map</a></td>
+<td class="next">
+Next: <a href="32498.html">32498</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

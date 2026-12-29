@@ -1,0 +1,13 @@
+# Experiment oppfire_ap: Opportunity fire and the firer's action points. As ai16 (Leon Trotsky sets opportunity fire along row 28 to (28,50); a Sentry droid with sight switched off walks
+along the row through six cells of the line), but Leon's action points are set to 9, 19 or 30 before the computer's turn (snap shot cost 9). The block text of #R41493 said the
+firer loses all its action points after one shot; the code only zeroes them when it cannot afford the shot (or is dead or empty). Logged: shots fired (ammunition used) and
+Leon's action points at the end of the computer's turn.
+Leon AP 9 (snap cost 9), seed 0: shots fired 1, Leon AP at the end 0, droid con 250->229
+Leon AP 9 (snap cost 9), seed 1: shots fired 1, Leon AP at the end 0, droid con 250->223
+Leon AP 9 (snap cost 9), seed 2: shots fired 1, Leon AP at the end 0, droid con 250->239
+Leon AP 19 (snap cost 9), seed 0: shots fired 2, Leon AP at the end 0, droid con 250->231
+Leon AP 19 (snap cost 9), seed 1: shots fired 2, Leon AP at the end 0, droid con 250->220
+Leon AP 19 (snap cost 9), seed 2: shots fired 2, Leon AP at the end 0, droid con 250->202
+Leon AP 30 (snap cost 9), seed 0: shots fired 3, Leon AP at the end 3, droid con 250->250
+Leon AP 30 (snap cost 9), seed 1: shots fired 3, Leon AP at the end 3, droid con 250->214
+Leon AP 30 (snap cost 9), seed 2: shots fired 3, Leon AP at the end 3, droid con 250->236

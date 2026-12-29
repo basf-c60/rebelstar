@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 33426</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33384.html">33384</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33426">Map</a></td>
+<td class="next">
+Next: <a href="33464.html">33464</a>
+</td>
+</tr>
+</table>
+<div class="description">33426: Check whether the fire-mode cursor is on the firer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="39196.html">39196</a>, <a href="39330.html">39330</a> and <a href="39348.html">39348</a>. A unit cannot aim at itself.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Map code of the cell under the cursor</td>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if it is the current unit</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="33426"></span>33426</td>
+<td class="instruction">LD A,(34014)</td>
+<td class="comment-1" rowspan="1">A=pixel row of the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33429"></span>33429</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="4">A=row/16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33431"></span>33431</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33433"></span>33433</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33435"></span>33435</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33437"></span>33437</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=cursor cell row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33438"></span>33438</td>
+<td class="instruction">LD A,(34015)</td>
+<td class="comment-1" rowspan="1">A=pixel column of the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33441"></span>33441</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="4">A=column/16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33443"></span>33443</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33445"></span>33445</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33447"></span>33447</td>
+<td class="instruction">SRL A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33449"></span>33449</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=cursor cell column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33450"></span>33450</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33453"></span>33453</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the cursor cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33454"></span>33454</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33455"></span>33455</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33458"></span>33458</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33459"></span>33459</td>
+<td class="instruction">LD HL,35806</td>
+<td class="comment-1" rowspan="1">HL=current unit's code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33462"></span>33462</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is it the current unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="33463"></span>33463</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="33384.html">33384</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#33426">Map</a></td>
+<td class="next">
+Next: <a href="33464.html">33464</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

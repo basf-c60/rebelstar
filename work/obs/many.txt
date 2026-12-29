@@ -1,0 +1,23 @@
+# Experiment many: Cells holding many objects: the pickup menu, the ten-entry limit when choosing the object shown in the cell,
+and a full object table.
+obstruction (byte 10) of the objects: {'LASER GUN': 1, 'LASER PISTOL': 1, 'LASER HEAD': 3, 'PISTOL': 1, 'AUTO- RIFLE': 1, 'ZEEKER': 0, 'BLAST TORCH': 2, 'LIGHT SABRE': 0, 'PHOTON': 2, 'DEAD BODY': 4, 'SENTRY DROID': 5, 'ANDROID': 4, 'MASTER DROID': 7, 'PATROL DROID': 2, 'COMBAT DROID': 6, 'COFFEE TOKEN': 0, 'CRATES': 6, 'DROID PROBE': 0, 'MEDI- PROBE': 0, 'DROID KEY': 0, 'LAWN MOWER': 1, 'LASER PACK-1': 0, 'LASER PACK-2': 0, 'PISTOL CLIP': 0, 'RIFLE CLIP': 0, 'KEY': 0, 'LASER PACK-3': 0, 'COFFEE': 0}
+largest obstruction: MASTER DROID (158) = 7; smallest = 0
+  big object is number 1 of 12 in the table: collected 12, the cell would show MASTER DROID (158); correct: MASTER DROID
+  big object is number 5 of 12 in the table: collected 12, the cell would show MASTER DROID (158); correct: MASTER DROID
+  big object is number 10 of 12 in the table: collected 12, the cell would show MASTER DROID (158); correct: MASTER DROID
+  big object is number 11 of 12 in the table: collected 12, the cell would show ZEEKER (151); correct: MASTER DROID
+  big object is number 12 of 12 in the table: collected 12, the cell would show ZEEKER (151); correct: MASTER DROID
+25 objects in the cell: collected 20; table entries free afterwards: 168
+object table at the start: 7 of 200 entries in use
+  0 objects on the floor, unit carried 4: after the unit died (dead) the cell holds 1 objects: ['SENTRY DROID']; map code shown 156
+  0 objects on the floor, unit carried 4: after the unit died (alive) the cell holds 0 objects: []; map code shown 220
+  0 objects on the floor, unit carried 4: after the unit died (dead) the cell holds 1 objects: ['SENTRY DROID']; map code shown 156
+  9 objects on the floor, unit carried 4: after the unit died (dead) the cell holds 10 objects: ['PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'SENTRY DROID']; map code shown 156
+  9 objects on the floor, unit carried 4: after the unit died (alive) the cell holds 9 objects: ['PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP']; map code shown 220
+  9 objects on the floor, unit carried 4: after the unit died (dead) the cell holds 10 objects: ['PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'SENTRY DROID']; map code shown 156
+  human 202 killed with 0 objects on the floor and 4 carried: unit alive False, the cell now holds 5 objects ['DEAD BODY', 'LASER GUN', 'LASER PISTOL', 'LASER HEAD', 'PISTOL'], shown code 0, table entries free 188
+  human 202 killed with 6 objects on the floor and 4 carried: unit alive False, the cell now holds 11 objects ['PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'DEAD BODY', 'LASER GUN', 'LASER PISTOL', 'LASER HEAD', 'PISTOL'], shown code 0, table entries free 182
+  human 202 killed with 9 objects on the floor and 4 carried: unit alive False, the cell now holds 14 objects ['PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'PISTOL CLIP', 'DEAD BODY', 'LASER GUN', 'LASER PISTOL', 'LASER HEAD', 'PISTOL'], shown code 0, table entries free 179
+  table full (200 used): Leon presses M to drop; panel: LEON / TROTSKY / MORALE: / GREAT / STAMINA: / GREAT / ACTION / POINTS: / 15 / PROTEC: / 0 / K=CANCEL / I=INFO / F=FIRE /
+    carries ['LIGHT SABRE', 'LASER PACK-1'] (before ['LASER GUN', 'LIGHT SABRE', 'LASER PACK-1']); objects in his cell: []; in use nothing
+  table full (200 used): human 202 killed carrying 4 objects: alive False; objects in the cell []

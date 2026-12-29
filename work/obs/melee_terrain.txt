@@ -1,0 +1,8 @@
+# Experiment melee_terrain: Melee against terrain: Leon Trotsky (201) with a LIGHT SABRE in use (melee damage row 1: base damage 20 against terrain damage class 2) moves into a piece of destructible
+terrain in the next cell (east), 150 blows for each of four kinds, each blow from a fresh start with a different random pool and timer.
+The page says melee destroys terrain if two random numbers from 0 to the base damage add up to at least the toughness (shots use one less on each number); the log gives the
+fraction destroyed and what rolls from 0 to 20 and from 0 to 19 predict.
+terrain code 42, toughness 7: 134 of 150 blows destroyed it; predicted with rolls 0-20: 140, rolls 0-19: 140; with the real odds of the random routine (log random_21.txt) for rolls 0-20: 138
+terrain code 44, toughness 10: 124 of 150 blows destroyed it; predicted with rolls 0-20: 131, rolls 0-19: 129; with the real odds of the random routine (log random_21.txt) for rolls 0-20: 127
+terrain code 105, toughness 12: 116 of 150 blows destroyed it; predicted with rolls 0-20: 123, rolls 0-19: 121; with the real odds of the random routine (log random_21.txt) for rolls 0-20: 118
+terrain code 43, toughness 18: 91 of 150 blows destroyed it; predicted with rolls 0-20: 92, rolls 0-19: 86; with the real odds of the random routine (log random_21.txt) for rolls 0-20: 87

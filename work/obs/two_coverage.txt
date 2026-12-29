@@ -1,0 +1,6 @@
+# Experiment two_coverage: 2 Players game: which parts of the image are executed in a play session (selecting, firing, opportunity fire, info, ending turns)?
+The block at 41031-44500 holds a second copy of 25 object routines; none of it should run.
+distinct instruction addresses executed: 3020
+by thousand (address: count): 25000: 186, 26000: 296, 27000: 312, 28000: 265, 29000: 311, 30000: 114, 31000: 249, 32000: 75, 33000: 68, 34000: 205, 35000: 223, 36000: 82, 37000: 94, 38000: 77
+executed between 41000 and 44600: 0
+executed between 25000 and 41000: 2557

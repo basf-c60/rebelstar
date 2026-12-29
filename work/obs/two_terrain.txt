@@ -1,0 +1,32 @@
+terrain records that differ: 31 of 146; bytes that differ: only byte 6 (the line of sight flag) in every case; 1 Player has 31 records with the flag set, 2 Players has 0
+  0 None: byte 6: 1 -> 0
+  38 DROID BAY: byte 6: 1 -> 0
+  39 DROID BAY: byte 6: 1 -> 0
+  40 DROID MEND: byte 6: 1 -> 0
+  50 LOO: byte 6: 1 -> 0
+  56 SMALL CRATER: byte 6: 1 -> 0
+  57 LARGE CRATER: byte 6: 1 -> 0
+  58 LARGE CRATER: byte 6: 1 -> 0
+  59 LARGE CRATER: byte 6: 1 -> 0
+  60 LARGE CRATER: byte 6: 1 -> 0
+  68 DESK: byte 6: 1 -> 0
+  69 DESK: byte 6: 1 -> 0
+  70 CHAIR: byte 6: 1 -> 0
+  71 CHAIR: byte 6: 1 -> 0
+  72 CHAIR: byte 6: 1 -> 0
+  73 CHAIR: byte 6: 1 -> 0
+  74 WORK BENCH: byte 6: 1 -> 0
+  76 CHAIRS: byte 6: 1 -> 0
+  90 CONVEYOR BELT: byte 6: 1 -> 0
+  94 CONVEYOR BELT: byte 6: 1 -> 0
+  101 PILE OF RUBBLE: byte 6: 1 -> 0
+  120 FOUNTAIN: byte 6: 1 -> 0
+  121 FLOWER: byte 6: 1 -> 0
+  122 FLOWER: byte 6: 1 -> 0
+  123 FLOWER: byte 6: 1 -> 0
+  124 GRASS: byte 6: 1 -> 0
+  129 BED: byte 6: 1 -> 0
+  130 BED: byte 6: 1 -> 0
+  132 BATH: byte 6: 1 -> 0
+  133 TABLE: byte 6: 1 -> 0
+  137 MEDI- BE: byte 6: 1 -> 0

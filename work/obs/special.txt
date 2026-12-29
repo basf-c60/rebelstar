@@ -1,0 +1,47 @@
+# Experiment special: The special objects (MEDI-PROBE, DROID PROBE, DROID KEY, LAWN MOWER,
+COFFEE TOKEN and COFFEE) and the KEY and security doors. Units are moved to
+the right places by hand, and objects are put in use by hand, so each test
+shows one rule.
+## MEDI-PROBE on a wounded Raider (needs all action points)
+medic after: ELANE FREUYH (203): AP 0/18, con 26/26, morale 250/250, stamina 175/175, in use MEDI- PROBE x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, MEDI- PROBE x0, under 0, flags 00000000, pos (20, 11)
+patient after: LEEDER KRENON (200): AP 22/22, con 17/36, morale 250/250, stamina 250/250, in use nothing x0, carries PHOTON x18, LIGHT SABRE x0, under 15, flags 00000000, pos (20, 10)
+constitution gained in 12 tries: [7, 2, 1, 5, 8, 5, 6, 5, 4, 2, 2, 7]
+with one action point short: ELANE FREUYH (203): AP 17/18, con 26/26, morale 250/250, stamina 175/175, in use MEDI- PROBE x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, MEDI- PROBE x0, under 0, flags 00000000, pos (20, 11) | patient con 10
+
+## MEDI-PROBE into the friendly combat droid
+medic: ELANE FREUYH (203): AP 18/18, con 26/26, morale 250/250, stamina 175/175, in use MEDI- PROBE x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, MEDI- PROBE x0, under 0, flags 00000000, pos (20, 11)
+droid: COMBAT DROID (208): AP 20/20, con 20/50, morale 255/255, stamina 190/190, in use BLAST TORCH x4, carries BLAST TORCH x4, under 15, flags 00001111, pos (20, 10)
+
+## DROID PROBE on the damaged combat droid
+constitution gained: [2, 3, 2, 2, 4, 0, 3, 0] | medic AP after last try: 0
+
+## DROID KEY on the friendly combat droid, twice
+after first use: droid flags 00011111 medic AP 14
+selecting the switched-off droid: current unit = 208
+after second use: droid flags 00001111 medic AP 10
+
+## DROID KEY on an enemy Sentry droid, then the Operatives' turn
+switched off=False: enemy flags 00001111, enemy pos (5, 25), AP 12
+  after the Operatives' turn: enemy pos (5, 25), AP spent last turn 0, turn 2
+switched off=True: enemy flags 00011111, enemy pos (5, 25), AP 12
+  after the Operatives' turn: enemy pos (5, 25), AP spent last turn 0, turn 2
+
+## LAWN MOWER on grass
+before: under 124 GRASS AP 18
+after one step right: cell (16,64) = 0 | medic at (16, 65) under 124 AP 16
+
+## COFFEE TOKEN into the coffee machine at row 17, column 50
+before: ELANE FREUYH (203): AP 18/18, con 26/26, morale 250/250, stamina 175/175, in use COFFEE TOKEN x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, COFFEE TOKEN x0, under 135, flags 00000000, pos (17, 49)
+after: ELANE FREUYH (203): AP 12/18, con 26/26, morale 250/250, stamina 175/175, in use COFFEE x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, COFFEE x0, under 135, flags 00000000, pos (17, 49)
+
+## Drinking the COFFEE (all action points, morale and stamina lowered first)
+panel: DO / YOU / WANT / TO / DRINK / THE / COFFEE? / (Press / Y=Yes, / N=No)
+answer N: ELANE FREUYH (203): AP 18/18, con 26/26, morale 100/250, stamina 100/175, in use COFFEE x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, COFFEE x0, under 0, flags 00000000, pos (34, 2)
+panel: DO / YOU / WANT / TO / DRINK / THE / COFFEE? / (Press / Y=Yes, / N=No)
+answer Y: ELANE FREUYH (203): AP 0/18, con 26/26, morale 117/250, stamina 108/175, in use nothing x0, carries LASER GUN x6, LIGHT SABRE x0, MEDI- PROBE x0, under 0, flags 00000000, pos (34, 2)
+
+## KEY and the security door at row 19, column 40
+door cell before: 66 SECURITY DOOR | AP 18
+door cell after D: 141 OPEN DOOR | medic at (19, 39) AP 13
+door cell after D again: 66 SECURITY DOOR | medic at (19, 39) AP 8
+without the key: door cell 66 | medic at (19, 39) AP 15

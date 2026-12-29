@@ -1,0 +1,7 @@
+# Experiment patrol_hits: Do shots pass a patrol droid more often? In fire mode most units are drawn as a disc filling the cell, but a patrol droid is only a small dot. Leon Trotsky (laser gun,
+chance 32) fires aimed shots at a Sentry droid (220) and, with the same 60 random pools and timers, at a patrol droid (240), at 4 and at 10 cells in a cleared row of floor.
+Both targets have armour 0 and constitution 250. A shot counts as a hit if it did damage.
+4 cells, target 220 (sentry droid): 55 of 60 aimed shots did damage
+4 cells, target 240 (patrol droid): 29 of 60 aimed shots did damage
+10 cells, target 220 (sentry droid): 25 of 60 aimed shots did damage
+10 cells, target 240 (patrol droid): 18 of 60 aimed shots did damage

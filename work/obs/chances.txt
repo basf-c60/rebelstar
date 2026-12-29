@@ -1,0 +1,5 @@
+# Experiment chances: The highest chance to hit any unit can have: base accuracy (object byte 3) + multiplier (byte 4) x weapon skill (unit byte 16) read for every unit and weapon.
+unit record bytes of Leon Trotsky (201): [0, 0, 12, 8, 155, 0, 19, 19, 32, 32, 10, 230, 230, 0, 0, 11, 2, 20, 0, 0, 0, 146, 6, 153, 0, 167, 0, 0, 0, 0, 25, 0, 180, 180, 0, 2, 1, 11, 3, 0, 0]
+top chances (aimed, any unit with any weapon): [(85, 254, 'BLAST TORCH', 0), (85, 253, 'BLAST TORCH', 0), (85, 252, 'BLAST TORCH', 0), (85, 251, 'BLAST TORCH', 0), (85, 250, 'BLAST TORCH', 0), (85, 249, 'BLAST TORCH', 0)]
+top chances for weapons units really carry at the start: [(85, 219, 'BLAST TORCH', 0), (85, 214, 'BLAST TORCH', 0), (85, 209, 'BLAST TORCH', 0), (85, 208, 'BLAST TORCH', 0), (55, 254, 'PISTOL', 0), (55, 253, 'PISTOL', 0), (55, 252, 'PISTOL', 0), (55, 251, 'PISTOL', 0)]
+units with a chance of 72 or more: [(85, 219, 'BLAST TORCH', 0), (85, 214, 'BLAST TORCH', 0), (85, 209, 'BLAST TORCH', 0), (85, 208, 'BLAST TORCH', 0)]

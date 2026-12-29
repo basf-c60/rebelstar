@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 30694</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30646.html">30646</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30694">Map</a></td>
+<td class="next">
+Next: <a href="30853.html">30853</a>
+</td>
+</tr>
+</table>
+<div class="description">30694: Select and control the unit under the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="30646.html">30646</a> when S is pressed. Nothing happens unless the cursor is on a unit of the player's side with action points left, which has not set opportunity fire this turn (bit 7 of its flags) and has not been deactivated by a droid key (bit 4).
+</div>
+<div class="paragraph">
+The selected unit's panel is shown and the unit is controlled by <a href="38483.html">38483</a> until it has no action points left, is killed, or the player presses K. While the unit is selected it flashes: it is drawn for a while and then blanked out for a while.
+</div>
+<div class="paragraph">
+If the unit holds a cup of coffee and has all its action points, the player is first asked whether it should drink it (<a href="42321.html">42321</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30694"></span>30694</td>
+<td class="instruction">LD A,(34661)</td>
+<td class="comment-1" rowspan="1">A=map code under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30697"></span>30697</td>
+<td class="instruction">CP 200</td>
+<td class="comment-1" rowspan="1">Is it a unit?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30699"></span>30699</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30700"></span>30700</td>
+<td class="instruction">CALL <a href="36059.html">36059</a></td>
+<td class="comment-1" rowspan="1">Is it a unit of the current side with action points left?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30703"></span>30703</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30704"></span>30704</td>
+<td class="instruction">LD A,(34661)</td>
+<td class="comment-1" rowspan="1">A=unit code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30707"></span>30707</td>
+<td class="instruction">LD (35806),A</td>
+<td class="comment-1" rowspan="1">Make it the current unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30710"></span>30710</td>
+<td class="instruction">CALL <a href="34782.html">34782</a></td>
+<td class="comment-1" rowspan="1">Point IX at the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30713"></span>30713</td>
+<td class="instruction">LD (37802),IX</td>
+<td class="comment-1" rowspan="1">Store the address of its record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30717"></span>30717</td>
+<td class="instruction">BIT 7,(IX+39)</td>
+<td class="comment-1" rowspan="1">Has the unit set opportunity fire?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30721"></span>30721</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30722"></span>30722</td>
+<td class="instruction">BIT 4,(IX+39)</td>
+<td class="comment-1" rowspan="1">Has the unit been deactivated by a droid key?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30726"></span>30726</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30727"></span>30727</td>
+<td class="instruction">CALL <a href="36121.html">36121</a></td>
+<td class="comment-1" rowspan="1">Centre the map window on the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30730"></span>30730</td>
+<td class="instruction">LD HL,42729</td>
+<td class="comment-1" rowspan="1">Make the 'unit selected' sound (<a href="42483.html#42729">42729</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30733"></span>30733</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30736"></span>30736</td>
+<td class="instruction">CALL <a href="42321.html">42321</a></td>
+<td class="comment-1" rowspan="1">Offer the unit a drink if it holds a cup of coffee</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30739"></span>30739</td>
+<td class="instruction">CALL <a href="37888.html">37888</a></td>
+<td class="comment-1" rowspan="1">Check whether the unit is burdened</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30742"></span>30742</td>
+<td class="instruction">CALL <a href="38158.html">38158</a></td>
+<td class="comment-1" rowspan="1">Check whether the unit is wounded</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30745"></span>30745</td>
+<td class="instruction">CALL <a href="36390.html">36390</a></td>
+<td class="comment-1" rowspan="1">Show the unit's panel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30748"></span>30748</td>
+<td class="instruction">CALL <a href="36098.html">36098</a></td>
+<td class="comment-1" rowspan="1">Remember the cursor position and the unit's map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30751"></span>30751</td>
+<td class="instruction">CALL <a href="36259.html">36259</a></td>
+<td class="comment-1" rowspan="1">Remember the unit's position and action points</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30754"></span>30754</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30757"></span>30757</td>
+<td class="instruction">LD B,80</td>
+<td class="comment-1" rowspan="1">B=80 (delay loop: show the unit for a while)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30759"></span>30759</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30760"></span>30760</td>
+<td class="instruction">CALL <a href="38483.html">38483</a></td>
+<td class="comment-1" rowspan="1">Read a key and carry out the unit's action</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30763"></span>30763</td>
+<td class="instruction">CALL <a href="36098.html">36098</a></td>
+<td class="comment-1" rowspan="1">Remember the cursor position and the unit's map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30766"></span>30766</td>
+<td class="instruction">JR NZ,<a href="30694.html#30833">30833</a></td>
+<td class="comment-1" rowspan="1">Jump if the action ended the unit's control</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30768"></span>30768</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30772"></span>30772</td>
+<td class="instruction">BIT 7,(IX+39)</td>
+<td class="comment-1" rowspan="1">Has the unit set opportunity fire?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30776"></span>30776</td>
+<td class="instruction">JR NZ,<a href="30694.html#30833">30833</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30778"></span>30778</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="1">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30781"></span>30781</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30782"></span>30782</td>
+<td class="instruction">DJNZ <a href="30694.html#30759">30759</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30784"></span>30784</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0 (black ink on black paper)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30786"></span>30786</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30789"></span>30789</td>
+<td class="instruction">LD HL,55535</td>
+<td class="comment-1" rowspan="2">Point CHARS at the blank floor tile (<a href="55535.html">55535</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30792"></span>30792</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30795"></span>30795</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30798"></span>30798</td>
+<td class="instruction">LD (33466),HL</td>
+<td class="comment-1" rowspan="1">Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30801"></span>30801</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Blank out the unit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30804"></span>30804</td>
+<td class="instruction">LD B,40</td>
+<td class="comment-1" rowspan="1">B=40 (delay loop: keep it blank for a while)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30806"></span>30806</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30807"></span>30807</td>
+<td class="instruction">CALL <a href="38483.html">38483</a></td>
+<td class="comment-1" rowspan="1">Read a key and carry out the unit's action</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30810"></span>30810</td>
+<td class="instruction">CALL <a href="36098.html">36098</a></td>
+<td class="comment-1" rowspan="1">Remember the cursor position and the unit's map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30813"></span>30813</td>
+<td class="instruction">JR NZ,<a href="30694.html#30833">30833</a></td>
+<td class="comment-1" rowspan="1">Jump if the action ended the unit's control</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30815"></span>30815</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30819"></span>30819</td>
+<td class="instruction">BIT 7,(IX+39)</td>
+<td class="comment-1" rowspan="1">Has the unit set opportunity fire?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30823"></span>30823</td>
+<td class="instruction">JR NZ,<a href="30694.html#30833">30833</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30825"></span>30825</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="1">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30828"></span>30828</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30829"></span>30829</td>
+<td class="instruction">DJNZ <a href="30694.html#30806">30806</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30831"></span>30831</td>
+<td class="instruction">JR <a href="30694.html#30754">30754</a></td>
+<td class="comment-1" rowspan="1">Jump back to show the unit again</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30833"></span>30833</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30834"></span>30834</td>
+<td class="instruction">LD IX,(37802)</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30838"></span>30838</td>
+<td class="instruction">LD A,(IX+7)</td>
+<td class="comment-1" rowspan="1">A=unit's action points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30841"></span>30841</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is there just 1 left?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30843"></span>30843</td>
+<td class="instruction">JR NZ,<a href="30694.html#30850">30850</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30845"></span>30845</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="30847"></span>30847</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Throw away the last action point (nothing costs only 1)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="30850"></span>30850</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window, and continue into <a href="30853.html">30853</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="30646.html">30646</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#30694">Map</a></td>
+<td class="next">
+Next: <a href="30853.html">30853</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

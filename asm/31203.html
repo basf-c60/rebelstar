@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31203</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31179.html">31179</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31203">Map</a></td>
+<td class="next">
+Next: <a href="31223.html">31223</a>
+</td>
+</tr>
+</table>
+<div class="description">31203: Unused border flash routine</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Nothing calls this routine. It would set the border to the colour in A, wait about a quarter of a second and set the border back to black. See <a href="../reference/trivia.html#leftovers">the trivia page</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Border colour</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31203"></span>31203</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL, DE and BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31204"></span>31204</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31205"></span>31205</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the loop counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31206"></span>31206</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Set the border colour</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31208"></span>31208</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31210"></span>31210</td>
+<td class="instruction">CALL <a href="34183.html">34183</a></td>
+<td class="comment-1" rowspan="1">Pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31213"></span>31213</td>
+<td class="instruction">DJNZ <a href="31203.html#31210">31210</a></td>
+<td class="comment-1" rowspan="1">Loop back 255 times</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31215"></span>31215</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31217"></span>31217</td>
+<td class="instruction">OUT (254),A</td>
+<td class="comment-1" rowspan="1">Set the border to black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31219"></span>31219</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC, DE and HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31220"></span>31220</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31221"></span>31221</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31222"></span>31222</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31179.html">31179</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31203">Map</a></td>
+<td class="next">
+Next: <a href="31223.html">31223</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

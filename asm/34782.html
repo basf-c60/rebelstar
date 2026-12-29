@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 34782</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34767.html">34767</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34782">Map</a></td>
+<td class="next">
+Next: <a href="34811.html">34811</a>
+</td>
+</tr>
+</table>
+<div class="description">34782: Point IX at a unit's record</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. The unit records start at <a href="46600.html">46600</a> and are 40 bytes long.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Unit code (200-254)</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the unit's record (46600+40*(code-200))</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="34782"></span>34782</td>
+<td class="instruction">SUB 200</td>
+<td class="comment-1" rowspan="1">A=unit number (0-54)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34784"></span>34784</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="7">HL=32*unit number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34786"></span>34786</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34787"></span>34787</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34788"></span>34788</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34789"></span>34789</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34790"></span>34790</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34791"></span>34791</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34792"></span>34792</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="2">DE=unit number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34794"></span>34794</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34795"></span>34795</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="8">HL=40*unit number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34796"></span>34796</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34797"></span>34797</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34798"></span>34798</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34799"></span>34799</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34800"></span>34800</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34801"></span>34801</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34802"></span>34802</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34803"></span>34803</td>
+<td class="instruction">LD IX,46600</td>
+<td class="comment-1" rowspan="1">IX=46600</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34807"></span>34807</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34808"></span>34808</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">IX=address of the unit's record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34810"></span>34810</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34767.html">34767</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34782">Map</a></td>
+<td class="next">
+Next: <a href="34811.html">34811</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

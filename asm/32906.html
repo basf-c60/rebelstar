@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 32906</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32899.html">32899</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32906">Map</a></td>
+<td class="next">
+Next: <a href="32978.html">32978</a>
+</td>
+</tr>
+</table>
+<div class="description">32906: Flash the fire-mode cursor box</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="34556.html">34556</a> and <a href="34584.html">34584</a> (when the game is in fire mode they come here instead of drawing the normal cursor). The box is drawn by inverting pixels, so drawing it twice in the same place rubs it out. When the cursor has moved, the old box is rubbed out first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32906"></span>32906</td>
+<td class="instruction">LD A,(34365)</td>
+<td class="comment-1" rowspan="1">A='window scrolled' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32909"></span>32909</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the window scrolled?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32910"></span>32910</td>
+<td class="instruction">JR NZ,<a href="32906.html#32963">32963</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32912"></span>32912</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32914"></span>32914</td>
+<td class="instruction">LD HL,32905</td>
+<td class="comment-1" rowspan="1">HL=flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32917"></span>32917</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Flip it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32918"></span>32918</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32919"></span>32919</td>
+<td class="instruction">LD A,(34191)</td>
+<td class="comment-1" rowspan="1">A='cursor moved' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32922"></span>32922</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Has the cursor moved?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32923"></span>32923</td>
+<td class="instruction">JR Z,<a href="32906.html#32931">32931</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32925"></span>32925</td>
+<td class="instruction">LD A,(32905)</td>
+<td class="comment-1" rowspan="1">A=flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32928"></span>32928</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32929"></span>32929</td>
+<td class="instruction">JR Z,<a href="32906.html#32947">32947</a></td>
+<td class="comment-1" rowspan="1">Jump if so (rub out the old box first)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32931"></span>32931</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32934"></span>32934</td>
+<td class="instruction">LD (32901),HL</td>
+<td class="comment-1" rowspan="1">Make it the box position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32937"></span>32937</td>
+<td class="instruction">CALL <a href="32978.html">32978</a></td>
+<td class="comment-1" rowspan="1">Invert the box</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32940"></span>32940</td>
+<td class="instruction">LD HL,(34014)</td>
+<td class="comment-1" rowspan="1">HL=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32943"></span>32943</td>
+<td class="instruction">LD (32903),HL</td>
+<td class="comment-1" rowspan="1">Remember it as the previous box position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32946"></span>32946</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32947"></span>32947</td>
+<td class="instruction">LD HL,(32903)</td>
+<td class="comment-1" rowspan="1">HL=previous box position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32950"></span>32950</td>
+<td class="instruction">LD (32901),HL</td>
+<td class="comment-1" rowspan="1">Make it the box position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32953"></span>32953</td>
+<td class="instruction">CALL <a href="32978.html">32978</a></td>
+<td class="comment-1" rowspan="1">Invert the box (rubbing out the old one)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32956"></span>32956</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32958"></span>32958</td>
+<td class="instruction">LD (32905),A</td>
+<td class="comment-1" rowspan="1">Set the flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32961"></span>32961</td>
+<td class="instruction">JR <a href="32906.html#32931">32931</a></td>
+<td class="comment-1" rowspan="1">Jump back to draw the new box</td>
+</tr>
+<tr>
+<td class="address-2"><span id="32963"></span>32963</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window (which rubs out the box)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32966"></span>32966</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32968"></span>32968</td>
+<td class="instruction">LD (32905),A</td>
+<td class="comment-1" rowspan="1">Set the flash phase</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32971"></span>32971</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32973"></span>32973</td>
+<td class="instruction">LD (34365),A</td>
+<td class="comment-1" rowspan="1">Clear the 'window scrolled' flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="32976"></span>32976</td>
+<td class="instruction">JR <a href="32906.html#32931">32931</a></td>
+<td class="comment-1" rowspan="1">Jump back to draw the box</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="32899.html">32899</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#32906">Map</a></td>
+<td class="next">
+Next: <a href="32978.html">32978</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

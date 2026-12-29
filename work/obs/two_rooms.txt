@@ -1,0 +1,25 @@
+# What each room of the 2 Players map holds. Writes work/obs/two_rooms.txt.
+# A room here is a connected block of cells (4-way) that let the view through (sight byte 6 of the terrain record, read from the 1 Player image because the 2 Players records have a different byte 6 -- see the log header -- is not 0), found by flood fill on the 2 Players map; walls have sight 0 and every kind of door (open, closed or sliding) is counted as a boundary, so rooms are the spaces between doors. For each room with at least 6 cells: the box it fits in, the cells, the kinds of terrain in it, the objects lying in it at the
+# start and The log gives contents, which is all that can be read from the data; the purpose of a room is an inference.
+room rows 0-49, columns 0-79: 1135 cells; terrain {'LARGE CRATER': 127, 'SMALL CRATER': 57, 'PILE OF RUBBLE': 4}; objects {}
+room rows 3-46, columns 10-76: 1061 cells; terrain {'PILE OF RUBBLE': 11, 'CONVEYOR BELT': 11, 'DROID BAY': 4, 'DESK': 2, 'WORK BENCH': 2, 'CHAIR': 2, 'DROID MEND': 2}; objects {'COFFEE TOKEN': 2, 'CRATES': 7}
+room rows 5-11, columns 54-55: 14 cells; terrain {}; objects {}
+room rows 5-11, columns 57-67: 43 cells; terrain {}; objects {}
+room rows 5-7, columns 69-73: 14 cells; terrain {'MEDI- BE': 2, 'DESK': 1}; objects {'COFFEE TOKEN': 1}
+room rows 7-9, columns 6-8: 9 cells; terrain {}; objects {}
+room rows 8-19, columns 29-43: 33 cells; terrain {}; objects {}
+room rows 8-11, columns 45-50: 19 cells; terrain {'DESK': 1, 'CHAIR': 4}; objects {}
+room rows 9-11, columns 69-73: 13 cells; terrain {'DESK': 2}; objects {}
+room rows 10-15, columns 35-41: 37 cells; terrain {'DESK': 2}; objects {}
+room rows 15-19, columns 45-48: 20 cells; terrain {'BED': 6}; objects {}
+room rows 15-19, columns 55-58: 20 cells; terrain {'BED': 6}; objects {}
+room rows 15-27, columns 60-72: 139 cells; terrain {'GRASS': 110, 'FLOWER': 28, 'FOUNTAIN': 1}; objects {}
+room rows 16-19, columns 31-33: 12 cells; terrain {'CHAIR': 3, 'DESK': 2}; objects {'COFFEE TOKEN': 1, 'DROID KEY': 1}
+room rows 17-19, columns 41-43: 6 cells; terrain {'CHAIR': 1}; objects {}
+room rows 17-19, columns 50-53: 10 cells; terrain {'CHAIR': 3, 'TABLE': 1}; objects {'COFFEE TOKEN': 1}
+room rows 18-19, columns 35-39: 10 cells; terrain {}; objects {'AUTO-RIFLE': 5, 'LASER PACK-2': 1, 'PISTOL CLIP': 3, 'RIFLE CLIP': 7}
+room rows 21-25, columns 29-34: 30 cells; terrain {'CHAIRS': 18}; objects {}
+room rows 23-25, columns 36-40: 11 cells; terrain {'DESK': 2, 'CHAIR': 1}; objects {'COFFEE TOKEN': 1}
+room rows 28-32, columns 4-9: 30 cells; terrain {}; objects {}
+room rows 29-42, columns 64-73: 93 cells; terrain {}; objects {}
+room rows 31-34, columns 54-57: 14 cells; terrain {}; objects {}

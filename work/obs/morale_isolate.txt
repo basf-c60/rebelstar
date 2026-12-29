@@ -1,0 +1,13 @@
+# Experiment morale_isolate: Does anything in the game read morale, apart from the panels that print it and the sums that change it?
+Those places are patched so that they take the same time and do the same thing whatever the morale is: the two panel reads give a constant (36451, 42188), the loss after a hit is
+skipped (31483 returns), the adjusting routine returns at once for morale (40321, offset 11) and the melee-against-terrain gain is skipped (39069). Then the same game is played
+twice from the same memory, registers and key presses, once with the morale of all 55 units at 0 and once at 255, and the whole of RAM and every register are compared after every
+order and turn. The rest of the game is unpatched, so any other instruction that read morale would make the two games come apart. A control does the same with byte 33 (stamina), which the game
+is known to read. Each game: nine units of each side are put close together and given four orders each every turn (melee, snap and aimed shots and opportunity fire at the nearest enemy, moves, pick up,
+drop, change, load, information), then the other side has its turn. Nothing is touched until the game is back in its own control loop. Both tapes are played.
+1 Player: patched at {'panel word': [36451], 'information screen': [42188], 'loss after a hit': [31492], 'terrain gain': [39069], 'adjusting routine': [40321]}
+1 Player, morale 0 against 255: 20 of 20 games identical throughout (1276 comparisons of all RAM and registers); in the morale 0 games: 1216 orders, 60 finished turns, 252 deaths, 10273 points of damage; 5077 different instruction addresses run; games cut short: []
+1 Player, control, stamina 0 against 255: 0 of 4 games identical
+2 Players: patched at {'panel word': [31771, 40930], 'information screen': [37498, 44140], 'loss after a hit': [26812], 'terrain gain': [34389], 'adjusting routine': [35631]}
+2 Players, morale 0 against 255: 20 of 20 games identical throughout (3200 comparisons of all RAM and registers); in the morale 0 games: 3084 orders, 116 finished turns, 150 deaths, 6027 points of damage; 4403 different instruction addresses run; games cut short: ['did not come back to the control loop']
+2 Players, control, stamina 0 against 255: 0 of 4 games identical

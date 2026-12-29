@@ -1,0 +1,48 @@
+# Experiment morale_ledger: Every event that changes morale, measured on all 55 unit records before and after (1 Player game).
+1. A unit is hit and survives: 40 random hits on each of the 55 units (the damage routine 31394 called directly, armour 0, random constitution left), against the rule
+   loss = 16 x (8 x damage / maximum constitution, rounded down), never below 0. Humans and droids counted separately.
+2. A unit dies: one of each kind killed by an enemy and by a friend, with every unit at morale 100 (maxima as in the game). Logged: the killer, the dead unit's side, the other side, and the
+   units that are dead or have not arrived yet. Then the same with everybody at the maximum, and at 1.
+3. Things that might be expected to change it but are not in the code: three whole turns without fighting, a medi-probe, picking up and dropping, being wounded.
+4. Coffee: a human Raider and a combat droid with a cup in use, 40 cups each for the human.
+## 1. Hit and survived
+human: 475 hits survived, morale loss as the rule says in 475; 165 hits did damage but cost no morale; largest loss 80
+droid: 1203 hits survived, morale loss as the rule says in 1203; 353 hits did damage but cost no morale; largest loss 112
+
+## 2. Deaths
+everyone at 100: human 202 (value 12) killed by sentry droid 220 (enemy): killer +15; rest of the dead unit's side [-3]; other side [3]; units not on the map [-3]
+everyone at 100: human 202 (value 12) killed by human 201 (own side): killer +9; rest of the dead unit's side [-3]; other side [3]; units not on the map [-3]
+everyone at 100: combat droid 208 (value 8) killed by sentry droid 220 (enemy): killer +10; rest of the dead unit's side [-2]; other side [2]; units not on the map [-2]
+everyone at 100: sentry droid 220 (value 8) killed by human 201 (enemy): killer +10; rest of the dead unit's side [-2]; other side [2]; units not on the map [2]
+everyone at 100: android 230 (value 12) killed by human 201 (enemy): killer +15; rest of the dead unit's side [-3]; other side [3]; units not on the map [3]
+everyone at 100: patrol droid 240 (value 8) killed by human 201 (enemy): killer +10; rest of the dead unit's side [-2]; other side [2]; units not on the map [2]
+everyone at 100: master droid 250 (value 24) killed by human 201 (enemy): killer +30; rest of the dead unit's side [-6]; other side [6]; units not on the map [6]
+everyone at 100: master droid 250 (value 24) killed by combat droid 208 (enemy): killer +30; rest of the dead unit's side [-6]; other side [6]; units not on the map [6]
+everyone at 100: sentry droid 220 (value 8) killed by android 230 (own side): killer +6; rest of the dead unit's side [-2]; other side [2]; units not on the map [2]
+everyone at maximum: human 202 (value 12) killed by sentry droid 220 (enemy): killer +0; rest of the dead unit's side [-3]; other side [0]; units not on the map [-3]
+everyone at maximum: human 202 (value 12) killed by human 201 (own side): killer -3; rest of the dead unit's side [-3]; other side [0]; units not on the map [-3]
+everyone at maximum: combat droid 208 (value 8) killed by sentry droid 220 (enemy): killer +0; rest of the dead unit's side [-2]; other side [0]; units not on the map [-2]
+everyone at maximum: sentry droid 220 (value 8) killed by human 201 (enemy): killer +0; rest of the dead unit's side [-2]; other side [0]; units not on the map [0]
+everyone at maximum: android 230 (value 12) killed by human 201 (enemy): killer +0; rest of the dead unit's side [-3]; other side [0]; units not on the map [0]
+everyone at maximum: patrol droid 240 (value 8) killed by human 201 (enemy): killer +0; rest of the dead unit's side [-2]; other side [0]; units not on the map [0]
+everyone at maximum: master droid 250 (value 24) killed by human 201 (enemy): killer +0; rest of the dead unit's side [-6]; other side [0]; units not on the map [0]
+everyone at maximum: master droid 250 (value 24) killed by combat droid 208 (enemy): killer +0; rest of the dead unit's side [-6]; other side [0]; units not on the map [0]
+everyone at maximum: sentry droid 220 (value 8) killed by android 230 (own side): killer -2; rest of the dead unit's side [-2]; other side [0]; units not on the map [0]
+everyone at 1: human 202 (value 12) killed by sentry droid 220 (enemy): killer +15; rest of the dead unit's side [-1]; other side [3]; units not on the map [-1]
+everyone at 1: human 202 (value 12) killed by human 201 (own side): killer +9; rest of the dead unit's side [-1]; other side [3]; units not on the map [-1]
+everyone at 1: combat droid 208 (value 8) killed by sentry droid 220 (enemy): killer +10; rest of the dead unit's side [-1]; other side [2]; units not on the map [-1]
+everyone at 1: sentry droid 220 (value 8) killed by human 201 (enemy): killer +10; rest of the dead unit's side [-1]; other side [2]; units not on the map [2]
+everyone at 1: android 230 (value 12) killed by human 201 (enemy): killer +15; rest of the dead unit's side [-1]; other side [3]; units not on the map [3]
+everyone at 1: patrol droid 240 (value 8) killed by human 201 (enemy): killer +10; rest of the dead unit's side [-1]; other side [2]; units not on the map [2]
+everyone at 1: master droid 250 (value 24) killed by human 201 (enemy): killer +30; rest of the dead unit's side [-1]; other side [6]; units not on the map [6]
+everyone at 1: master droid 250 (value 24) killed by combat droid 208 (enemy): killer +30; rest of the dead unit's side [-1]; other side [6]; units not on the map [6]
+everyone at 1: sentry droid 220 (value 8) killed by android 230 (own side): killer +6; rest of the dead unit's side [-1]; other side [2]; units not on the map [2]
+
+## 3. No change expected
+three whole turns with no fighting: morale changes [0]
+medi-probe: constitution of 202 10 -> 15; morale changes [0]
+
+## 4. Coffee
+LEON TROTSKY (201): asked [True], morale gains [0, 1, 1, 2, 2, 2, 4, 4, 4, 6, 6, 7, 8, 8, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 13, 13, 14, 15, 15, 15, 17, 18, 18, 18, 18, 19, 19, 19, 19, 19], stamina gains [0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9], action points left [0]
+COMBAT DROID (208): asked [True], morale gains [0, 8, 17], stamina gains [4, 6, 8], action points left [0]
+droids: can they pick up (bit 1 of the flags set means no)? [1] humans: [0]

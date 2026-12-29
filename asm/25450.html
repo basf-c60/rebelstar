@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 25450</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25396.html">25396</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25450">Map</a></td>
+<td class="next">
+Next: <a href="25534.html">25534</a>
+</td>
+</tr>
+</table>
+<div class="description">25450: List the eight neighbours of the AI unit by distance from the waypoint</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="26258.html">26258</a>. Fills the neighbour list at <a href="25396.html#25420">25420</a> with the eight cells around the unit, each with its distance (<a href="25356.html">25356</a>) from the waypoint at <a href="25301.html">25301</a>, and sorts the list so the nearest comes first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25450"></span>25450</td>
+<td class="instruction">LD HL,25420</td>
+<td class="comment-1" rowspan="1">Point at the neighbour list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25453"></span>25453</td>
+<td class="instruction">LD (25398),HL</td>
+<td class="comment-1" rowspan="1">Set the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25456"></span>25456</td>
+<td class="instruction">LD HL,25404</td>
+<td class="comment-1" rowspan="1">Point at the eight directions (not the 'no move' entry)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25459"></span>25459</td>
+<td class="instruction">LD (25400),HL</td>
+<td class="comment-1" rowspan="1">Set the direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25462"></span>25462</td>
+<td class="instruction">LD HL,(25301)</td>
+<td class="comment-1" rowspan="1">HL=waypoint (row, column)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25465"></span>25465</td>
+<td class="instruction">LD (25351),HL</td>
+<td class="comment-1" rowspan="1">Make it the first point for the distance calculation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25468"></span>25468</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 (neighbours)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="25470"></span>25470</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25471"></span>25471</td>
+<td class="instruction">LD HL,(25400)</td>
+<td class="comment-1" rowspan="1">HL=direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25474"></span>25474</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25475"></span>25475</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25476"></span>25476</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25477"></span>25477</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25478"></span>25478</td>
+<td class="instruction">LD (25400),HL</td>
+<td class="comment-1" rowspan="1">Store the direction pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25481"></span>25481</td>
+<td class="instruction">LD HL,(25398)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25484"></span>25484</td>
+<td class="instruction">LD A,(25396)</td>
+<td class="comment-1" rowspan="1">A=unit's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25487"></span>25487</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the row step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25488"></span>25488</td>
+<td class="instruction">LD (25353),A</td>
+<td class="comment-1" rowspan="1">Make it the second point's row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25491"></span>25491</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25492"></span>25492</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25493"></span>25493</td>
+<td class="instruction">LD A,(25397)</td>
+<td class="comment-1" rowspan="1">A=unit's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25496"></span>25496</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the column step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25497"></span>25497</td>
+<td class="instruction">LD (25354),A</td>
+<td class="comment-1" rowspan="1">Make it the second point's column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25500"></span>25500</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25501"></span>25501</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25502"></span>25502</td>
+<td class="instruction">LD (25398),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25505"></span>25505</td>
+<td class="instruction">CALL <a href="25356.html">25356</a></td>
+<td class="comment-1" rowspan="1">A=distance from the waypoint</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25508"></span>25508</td>
+<td class="instruction">LD HL,(25398)</td>
+<td class="comment-1" rowspan="1">HL=list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25511"></span>25511</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the distance in the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25512"></span>25512</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25513"></span>25513</td>
+<td class="instruction">LD (25398),HL</td>
+<td class="comment-1" rowspan="1">Store the list pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25516"></span>25516</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25517"></span>25517</td>
+<td class="instruction">DJNZ <a href="25450.html#25470">25470</a></td>
+<td class="comment-1" rowspan="1">Loop back for all eight neighbours</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25519"></span>25519</td>
+<td class="instruction">LD HL,25420</td>
+<td class="comment-1" rowspan="2">Sort the neighbour list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25522"></span>25522</td>
+<td class="instruction">LD (25534),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25525"></span>25525</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">There are 8 entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25527"></span>25527</td>
+<td class="instruction">LD (25538),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25530"></span>25530</td>
+<td class="instruction">CALL <a href="25539.html">25539</a></td>
+<td class="comment-1" rowspan="1">Sort them by distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="25533"></span>25533</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="25396.html">25396</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#25450">Map</a></td>
+<td class="next">
+Next: <a href="25534.html">25534</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

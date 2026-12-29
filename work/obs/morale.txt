@@ -1,0 +1,10 @@
+# Experiment morale: Does morale change anything? The same 30 random seeds are run with the firer's morale at 0 (PANICKED) and at its maximum, for
+a melee attack, an aimed shot and the number of action points a unit has when its turn begins. The results are compared exactly.
+melee (chance, AP cost, damage): 30 seeds, morale 0 against morale 230: identical in 25; different: [(0, (24, 3, 0), (24, 3, 3)), (4, (24, 3, 0), (24, 3, 2)), (7, (24, 3, 0), (24, 3, 2)), (10, (24, 3, 0), (24, 3, 1)), (27, (24, 3, 0), (24, 3, 4))]
+aimed shot (AP cost, ammunition, damage): 30 seeds, morale 0 against morale 230: identical in 30; different: []
+morale 0: Raider AP after a new turn began [0, 0], AP allowance 19
+morale 230: Raider AP after a new turn began [0, 0], AP allowance 19
+melee, morale 0: 17/150 attacks did damage
+melee, morale 230: 35/150 attacks did damage
+melee, morale 0: 17/150 attacks did damage
+melee, morale 230: 35/150 attacks did damage

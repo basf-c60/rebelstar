@@ -1,0 +1,15 @@
+# Experiment sabre_value: What is the LIGHT SABRE worth? Companion of weapon_value.py: 250 real blows for each case, by moving into a target in the next cell. Striker: Leon Trotsky (201, weapon skill 2, 20 action points),
+with the LIGHT SABRE and with bare hands, and the LIGHT SABRE again with skill 0, 4 and 7 against a Sentry droid. Targets as in weapon_value.py, constitution 250 so that all the damage is counted.
+For each blow the random pool, the R register and the frame counter are set at random. Logged: cost, blows a turn, share of the blows that did damage, mean damage a blow and a turn, and the
+average number of whole turns needed to kill the target from full constitution.
+LIGHT SABRE | Sentry droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 49 of 250 did damage, mean damage a blow 1.85, a turn 9.3, largest 23, turns to kill 6.3
+LIGHT SABRE | android | 1 cells | melee | skill own: cost 4, blows a turn 5, 54 of 250 did damage, mean damage a blow 3.03, a turn 15.1, largest 28, turns to kill 3.3
+LIGHT SABRE | patrol droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 62 of 250 did damage, mean damage a blow 3.31, a turn 16.5, largest 23, turns to kill 1.4
+LIGHT SABRE | master droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 38 of 250 did damage, mean damage a blow 1.24, a turn 6.2, largest 20, turns to kill 20.3
+bare hands | Sentry droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 0 of 250 did damage, mean damage a blow 0.00, a turn 0.0, largest 0, turns to kill 200.0
+bare hands | android | 1 cells | melee | skill own: cost 4, blows a turn 5, 55 of 250 did damage, mean damage a blow 0.44, a turn 2.2, largest 4, turns to kill 16.9
+bare hands | patrol droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 62 of 250 did damage, mean damage a blow 0.55, a turn 2.7, largest 4, turns to kill 3.6
+bare hands | master droid | 1 cells | melee | skill own: cost 4, blows a turn 5, 0 of 250 did damage, mean damage a blow 0.00, a turn 0.0, largest 0, turns to kill 200.0
+LIGHT SABRE | Sentry droid | 1 cells | melee | skill 0: cost 4, blows a turn 5, 45 of 250 did damage, mean damage a blow 2.07, a turn 10.3, largest 24, turns to kill 5.9
+LIGHT SABRE | Sentry droid | 1 cells | melee | skill 4: cost 4, blows a turn 5, 51 of 250 did damage, mean damage a blow 1.92, a turn 9.6, largest 22, turns to kill 6.2
+LIGHT SABRE | Sentry droid | 1 cells | melee | skill 7: cost 4, blows a turn 5, 49 of 250 did damage, mean damage a blow 2.08, a turn 10.4, largest 23, turns to kill 5.9

@@ -1,0 +1,4 @@
+# Experiment two_names: 2 Players game: units that start switched off (bit 4 of the flags), and the name the panel shows for the sentry droid 223.
+units on the map switched off at the start (flags bit 4): [223, 226, 239, 245] ; in the 1 Player game: none (read from the records)
+cursor on unit 223 (record type 1 = sentry droid, weapon LASER HEAD): panel MAP: / OBJECT: / UNIT: / RATFACE / FLANIGAN / OBJECT / IN USE: / LASER / HEAD / S=SELECT / 0=END / TURN / N=NE; name table says RATFACE FLANIGAN
+cursor on unit 238 (record type 1 = sentry droid, weapon LASER HEAD): panel MAP: / OBJECT: / UNIT: / SENTRYE / DROIDGAN / OBJECT / IN USE: / LASER / HEAD / S=SELECT / 0=END / TURN / N=NE; name table says SENTRY DROID

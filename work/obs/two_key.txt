@@ -1,0 +1,8 @@
+# Experiment two_key: 2 Players game: the KEY (object 171) carried by Operatives 231, 232 and 234 opens a security door (terrain 66 or 67); the DROID KEY (165)
+switches droids off and on; the dead Operative leaves a green DEAD BODY (174) and a dead Raider a red one (155).
+security doors with a free cell in front of them: 13 (first: [(7, 43, 67, 8, 43, 'W'), (7, 43, 67, 6, 43, 'X'), (7, 48, 67, 8, 48, 'W')])
+unit 231 FRED holding KEY in use, door at (7, 43) (code 67): door code after = 140, unit at (8, 43) (was (8, 43)), AP 17 -> 13
+unit 231 FRED holding nothing in use, door at (7, 43) (code 67): door code after = 67, unit at (8, 43) (was (8, 43)), AP 17 -> 14
+DROID KEY used by Leon on PATROL DROID (226): flags 00011111 -> 00001111, Leon AP 19 -> 15
+DROID KEY used by Leon on SENTRY DROID (238): flags 00001111 -> 00011111, Leon AP 19 -> 15
+bodies: object the record names as left when it dies (byte 4): Raiders {160, 155}, Operatives humans {174}

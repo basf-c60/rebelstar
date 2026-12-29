@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 40321</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40319.html">40319</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40321">Map</a></td>
+<td class="next">
+Next: <a href="40370.html">40370</a>
+</td>
+</tr>
+</table>
+<div class="description">40321: Adjust one of a unit's figures</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by many routines. Adds a signed amount to one of a unit's figures, keeping the result between 0 and the maximum stored in the byte before it. The offset in <a href="40319.html#40320">40320</a> is 8 for constitution, 11 for morale and 32 for stamina.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Address of the unit's record</td>
+</tr>
+<tr>
+<td class="register">#R40319</td>
+<td class="register-desc">Amount to add (-128 to 127)</td>
+</tr>
+<tr>
+<td class="register">#R40320</td>
+<td class="register-desc">Offset of the maximum</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40321"></span>40321</td>
+<td class="instruction">LD (36630),IX</td>
+<td class="comment-1" rowspan="1">Store the record address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40325"></span>40325</td>
+<td class="instruction">LD HL,(36630)</td>
+<td class="comment-1" rowspan="1">HL=same</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40328"></span>40328</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="3">DE=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40330"></span>40330</td>
+<td class="instruction">LD A,(40320)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40333"></span>40333</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40334"></span>40334</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point at the maximum</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40335"></span>40335</td>
+<td class="instruction">LD A,(40319)</td>
+<td class="comment-1" rowspan="1">A=amount</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40338"></span>40338</td>
+<td class="instruction">OR A</td>
+<td class="comment-1" rowspan="1">Is it negative?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40339"></span>40339</td>
+<td class="instruction">JP M,<a href="40321.html#40358">40358</a></td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40342"></span>40342</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point at the current value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40343"></span>40343</td>
+<td class="instruction">ADD A,(HL)</td>
+<td class="comment-1" rowspan="1">Add the amount</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40344"></span>40344</td>
+<td class="instruction">JR NC,<a href="40321.html#40350">40350</a></td>
+<td class="comment-1" rowspan="1">Jump unless the total went past 255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40346"></span>40346</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the maximum</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40347"></span>40347</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=maximum</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40348"></span>40348</td>
+<td class="instruction">JR <a href="40321.html#40355">40355</a></td>
+<td class="comment-1" rowspan="1">Jump forward</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40350"></span>40350</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the maximum</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40351"></span>40351</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Is the total more than the maximum?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40352"></span>40352</td>
+<td class="instruction">JR C,<a href="40321.html#40355">40355</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40354"></span>40354</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Otherwise use the maximum</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40355"></span>40355</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the current value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40356"></span>40356</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40357"></span>40357</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40358"></span>40358</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">A=amount to take away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40360"></span>40360</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the current value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40361"></span>40361</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=amount</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40362"></span>40362</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=current value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40363"></span>40363</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Take the amount away</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40364"></span>40364</td>
+<td class="instruction">JR NC,<a href="40321.html#40368">40368</a></td>
+<td class="comment-1" rowspan="1">Jump unless it went below 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40366"></span>40366</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">Otherwise use 0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="40368"></span>40368</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="40369"></span>40369</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40319.html">40319</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40321">Map</a></td>
+<td class="next">
+Next: <a href="40370.html">40370</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

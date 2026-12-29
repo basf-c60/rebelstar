@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Rebelstar: Routine at 31806</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../rebelstar.css" />
+<script type="text/javascript" src="../rebelstar.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Rebelstar: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31741.html">31741</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31806">Map</a></td>
+<td class="next">
+Next: <a href="31886.html">31886</a>
+</td>
+</tr>
+</table>
+<div class="description">31806: Draw an explosion</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="31394.html">31394</a>. The explosion is drawn at the cursor position, (damage+1)/2 times, so bigger hits flash longer. Each time the two frames are shown with a sound, and the map tile is put back.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">#R31393</td>
+<td class="register-desc">Damage</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31806"></span>31806</td>
+<td class="instruction">CALL <a href="33852.html">33852</a></td>
+<td class="comment-1" rowspan="1">Draw the map window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31809"></span>31809</td>
+<td class="instruction">LD DE,(34014)</td>
+<td class="comment-1" rowspan="1">DE=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31813"></span>31813</td>
+<td class="instruction">LD HL,(33464)</td>
+<td class="comment-1" rowspan="1">HL=window origin</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31816"></span>31816</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31817"></span>31817</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=cell under the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31818"></span>31818</td>
+<td class="instruction">CALL <a href="33828.html">33828</a></td>
+<td class="comment-1" rowspan="1">HL=its map address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31821"></span>31821</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=map code there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31822"></span>31822</td>
+<td class="instruction">LD (31805),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31825"></span>31825</td>
+<td class="instruction">LD A,(31393)</td>
+<td class="comment-1" rowspan="1">A=damage</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31828"></span>31828</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Add 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31829"></span>31829</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Halve it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31831"></span>31831</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=number of flashes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="31832"></span>31832</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31833"></span>31833</td>
+<td class="instruction">LD DE,(34014)</td>
+<td class="comment-1" rowspan="1">DE=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31837"></span>31837</td>
+<td class="instruction">LD (33466),DE</td>
+<td class="comment-1" rowspan="1">Make it the tile position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31841"></span>31841</td>
+<td class="instruction">LD HL,31741</td>
+<td class="comment-1" rowspan="2">Point CHARS at frame 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31844"></span>31844</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31847"></span>31847</td>
+<td class="instruction">LD A,70</td>
+<td class="comment-1" rowspan="1">Attribute: bright yellow ink on black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31849"></span>31849</td>
+<td class="instruction">LD (33471),A</td>
+<td class="comment-1" rowspan="1">Set the print attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31852"></span>31852</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Draw frame 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31855"></span>31855</td>
+<td class="instruction">LD HL,42505</td>
+<td class="comment-1" rowspan="1">Make the explosion sound (<a href="42483.html#42505">42505</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31858"></span>31858</td>
+<td class="instruction">CALL <a href="42767.html">42767</a></td>
+<td class="comment-1" rowspan="1">Play a sound effect</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31861"></span>31861</td>
+<td class="instruction">LD HL,31773</td>
+<td class="comment-1" rowspan="2">Point CHARS at frame 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31864"></span>31864</td>
+<td class="instruction">LD (23606),HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31867"></span>31867</td>
+<td class="instruction">CALL <a href="33782.html">33782</a></td>
+<td class="comment-1" rowspan="1">Draw frame 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31870"></span>31870</td>
+<td class="instruction">CALL <a href="42767.html#42770">42770</a></td>
+<td class="comment-1" rowspan="1">Play the sound again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31873"></span>31873</td>
+<td class="instruction">LD A,(31805)</td>
+<td class="comment-1" rowspan="1">A=map code under the explosion</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31876"></span>31876</td>
+<td class="instruction">CALL <a href="30620.html">30620</a></td>
+<td class="comment-1" rowspan="1">Draw the map tile again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31879"></span>31879</td>
+<td class="instruction">CALL <a href="42767.html#42770">42770</a></td>
+<td class="comment-1" rowspan="1">Play the sound again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31882"></span>31882</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31883"></span>31883</td>
+<td class="instruction">DJNZ <a href="31806.html#31832">31832</a></td>
+<td class="comment-1" rowspan="1">Loop back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="31885"></span>31885</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="31741.html">31741</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#31806">Map</a></td>
+<td class="next">
+Next: <a href="31886.html">31886</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">A commented disassembly of Rebelstar (1 player).</div>
+<div class="copyright">&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

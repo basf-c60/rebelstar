@@ -1,0 +1,451 @@
+; SkoolKit ref file for Rebelstar (1 player)
+;
+; Hand-written pages: the overview, bugs and trivia. The data and rules pages
+; are generated into rebelstar-*.ref by tools/pages.py, and the front-page
+; counts into rebelstar-counts.ref by tools/counts.py.
+
+[Config]
+HtmlWriterClass=skoolkit.skoolhtml.HtmlWriter
+
+[Game]
+Game=Rebelstar
+Logo=Rebelstar: annotated disassembly
+Copyright=&copy; 1986 Julian Gollop. Published by Firebird. Disassembly &copy; 2026.
+Release=A commented disassembly of Rebelstar (1 player).
+StyleSheet=skoolkit.css;rebelstar.css
+JavaScript=rebelstar.js
+LinkInternalOperands=1
+AddressAnchor={address}
+
+[Paths]
+Overview=pages/overview.html
+Objects=pages/objects.html
+Units=pages/units.html
+Terrain=pages/terrain.html
+Combat=pages/combat.html
+AI=pages/ai.html
+Random=pages/random.html
+Graphics=pages/graphics.html
+Strategy=pages/strategy.html
+Labels=pages/labels.html
+Two=pages/two.html
+TwoDiff=pages/twodiff.html
+TwoGames=pages/twogames.html
+Bugs=reference/bugs.html
+Trivia=reference/trivia.html
+
+[Titles]
+Overview=Overview
+Objects=Objects
+Units=Units
+Terrain=Terrain
+Combat=Combat
+AI=The computer player
+Random=Random numbers
+Graphics=Graphics
+Strategy=How to win
+Two=The 2 Players tape
+TwoDiff=Two player differences
+TwoGames=Two player games
+Labels=Gollop's own names
+Bugs=Bugs
+Trivia=Trivia
+
+[PageHeaders]
+Overview=Overview
+Objects=Objects
+Units=Units
+Terrain=Terrain
+Combat=Combat
+AI=The computer player
+Random=Random numbers
+Graphics=Graphics
+Strategy=How to win
+Two=The 2 Players tape
+TwoDiff=Two player differences
+TwoGames=Two player games
+Labels=Gollop's own names
+Bugs=Bugs
+Trivia=Trivia
+
+[Index]
+Game
+MemoryMaps
+Reference
+
+[Index:Game:The game and the code]
+Overview
+Objects
+Units
+Terrain
+Combat
+AI
+Strategy
+Random
+Graphics
+Two
+TwoDiff
+TwoGames
+Labels
+
+[Index:MemoryMaps:Browse the disassembly]
+RoutinesMap
+DataMap
+MessagesMap
+UnusedMap
+MemoryMap
+
+[Links]
+Objects=Objects: what they are, where they start and how they are used
+Units=Units: the Raiders and the Operatives
+Terrain=Terrain: costs, toughness and protection
+Combat=Combat: shots, melee and opportunity fire
+AI=The computer player: how it chooses and walks
+Strategy=How to win
+Random=Random numbers, and how uneven they are
+Graphics=Graphics: tiles, the map and the font
+Two=The 2 Players tape compared
+TwoDiff=Two player differences
+TwoGames=Two player games, played to the end
+Labels=Gollop's own names for his routines
+MemoryMap=Everything
+
+[Index:Reference:Reference]
+Bugs
+Trivia
+
+[Resources]
+rebelstar.css=.
+rebelstar.js=.
+images/*.png=images
+images/tiles/*.png=images/tiles
+images/fire/*.png=images/fire
+images/units/*.png=images/units
+images/two/*.png=images/two
+
+[Page:Overview]
+PageContent=#INCLUDE(OverviewContent)
+
+[Page:Bugs]
+SectionPrefix=Bug
+
+[Page:Trivia]
+SectionPrefix=Trivia
+
+[OverviewContent]
+<div class="intro">Rebelstar is a turn-based tactical game by Julian Gollop, published by Firebird in 1986 for the 48K Spectrum. A squad of Raiders lands on Moonbase Delta to destroy the ISAAC computer, defended by droids called the Operatives. This disassembly is of the one-player version, in which the computer plays the Operatives.</div>
+
+<h2 id="loading">Loading</h2>
+<p>The tape holds a BASIC loader, a loading screen and one block of code, 40,835 bytes loaded at #R24700. The loader is:</p>
+<pre>
+   1 BORDER 0: PAPER 0: CLS
+   2 CLEAR 24699: LOAD ""SCREEN$
+   3 PRINT AT 5,0
+   4 LOAD ""CODE : RANDOMIZE USR 24700
+   5 RANDOMIZE USR 24900: GO TO 5
+</pre>
+<p>The screen block's header says CODE 30000,6912, but LOAD ""SCREEN$ puts it on the screen whatever the header says. The routine at #R24700 asks for the difficulty level and returns to BASIC; line 5 then calls #R24900 over and over, and each call plays one whole game turn. So the game's main loop is a line of BASIC. When the game ends, #R30002 draws the result and jumps to address 0, resetting the Spectrum.</p>
+
+<h2 id="play">How the game plays</h2>
+<p>Each game turn the Raiders move first and then the Operatives. A side's units get their action points back at the start of its turn (#R24956). The game lasts at most 80 turns; the Raiders win by destroying the ISAAC computer (map code 114, at row 13, column 38) and lose if the 80th turn ends first or every Raider on the map is dead. Three of the Raiders are reinforcements, who arrive once the three defence lasers in the south have been destroyed (#R30541).</p>
+<p>The player moves a cursor over the map window and selects units:</p>
+#TABLE(default)
+{ =h Keys | =h When | =h Action }
+{ Q W E A D Z X C | Always | Move the cursor (or the selected unit) }
+{ S | No unit selected | Select the unit under the cursor (#R30694) }
+{ N | No unit selected | Select the next unit with action points left }
+{ I | Always | Show the details of the unit under the cursor (works on enemies too) }
+{ J | No unit selected | Centre the window on the cursor }
+{ 0 | No unit selected | End the turn }
+{ O, M, P, L | Unit selected | Change, drop, pick up an object; load the weapon (see #LINK(Objects#actions)(the objects page)) }
+{ F | Unit selected | Fire mode (see #LINK(Combat#fire)(the combat page)) }
+{ K | Unit selected | Finish with the unit }
+TABLE#
+
+<h2 id="organisation">How the program is organised</h2>
+<p>The code is in one piece from #R24700 to #R42922, with its variables and some tables mixed in; everything after that is data.</p>
+#TABLE(default)
+{ =h Address | =h Contents }
+{ #R24700 | Start, the difficulty level, the turn loop }
+{ #R25250 | The computer player (code and its tables) }
+{ #R30002 | The end of the game and its pictures, reinforcements, drawing a tile }
+{ #R30646 | The player's turn and moving a unit }
+{ #R31155 | Waiting for keys, random numbers, arithmetic }
+{ #R31394 | Damage and death, explosions, plotting }
+{ #R31961 | Lines of fire and sight, scrolling during a shot, the fire-mode cursor }
+{ #R33023 | The fire panel and shot deviation }
+{ #R33464 | Printing, the border, tiles and the map window }
+{ #R34024 | The keyboard, the cursor and the side panel; printing messages }
+{ #R34930 | Messages (table B text) }
+{ #R35811 | Objects in cells, unit panels, changing, dropping and picking up objects }
+{ #R38182 | Messages (fire panel) }
+{ #R38483 | Controlling a unit: moving, melee, doors, fire mode, loading, arrival }
+{ #R40667 | Message table B and more messages }
+{ #R41095 | Opportunity fire, special objects, unit details, coffee, sound }
+{ #R42923 | Message table A, its text and the name table }
+{ #R45132 | Unit graphics table, damage table and unused space }
+{ #R46100 | The Raiders' opportunity fire buffer }
+{ #R46600 | Unit records }
+{ #R48800 | Leftover bytes, the screen line table and the font }
+{ #R50000 | The map }
+{ #R54000 | Tile graphic tables (normal and fire mode) }
+{ #R55535 | Tile graphics }
+{ #R61950 | Object type records }
+{ #R62440 | Terrain records }
+{ #R63900 | The object table (objects lying on the map) }
+{ #R64900 | Unused }
+TABLE#
+
+<h2 id="map">The map, tiles and the window</h2>
+<p>The map at #R50000 is 80 cells wide and 50 high, one byte per cell. A cell holds a map code: 0 for floor, 1 to 141 for terrain, 146 to 174 for objects and 200 to 254 for units. A unit's record remembers what was in the cell before it arrived (byte 20), and an object's entry in the object table remembers the terrain under it. The screen shows an 11x11 window of the map (#R33852), each cell as a 16x16 tile from the tile graphic table at #R54000. See #LINK(Graphics)(the graphics page) and #LINK(Terrain)(the terrain page).</p>
+
+<h2 id="systems">The main systems</h2>
+<p><b>Units.</b> 55 records of 40 bytes at #R46600; see #LINK(Units)(the units page).</p>
+<p><b>Objects.</b> 29 object types with records at #R61950, lying on the map in the table at #R63900 or carried in the units' inventories; see #LINK(Objects)(the objects page).</p>
+<p><b>Movement.</b> Moving into a cell costs the terrain's movement cost for the unit's movement class, plus the obstruction of any object there, plus 1 diagonally, doubled for a burdened unit (#R30876). A unit may pass through a friendly unit if they are small enough, but not stop on it.</p>
+<p><b>Combat.</b> Shots travel pixel by pixel across the screen and stop at the first pixel already set, so what blocks a shot is decided by the tiles drawn in fire mode. See #LINK(Combat)(the combat page).</p>
+<p><b>The computer player.</b> Zone-based movement towards Raiders, snap shots at Raiders in view, and taking cover; see #LINK(AI)(the AI page).</p>
+<p><b>Random numbers.</b> A routine mixing the R register, ROM bytes, a pool stirred by the player's key timing and the frame counter (#R31304); see #LINK(Random)(the random numbers page).</p>
+<p><b>Text.</b> Two message tables, A (#R42923) and B (#R40667). Messages have no end marker; each table entry gives the address and length, and '/' in the text starts a new line (#R34852). The game uses its own font at #R49200.</p>
+<p><b>Sound.</b> Each sound effect is a short list of delays and changes played on the beeper (#R42767); the shot's whine is made tick by tick as it travels (#R42843).</p>
+
+<h2 id="method">How this disassembly was made</h2>
+<p>The tape was loaded with SkoolKit's tap2sna.py and the game played in SkoolKit's simulator by a script pressing random keys over 160 games, to find which code runs. Code that never ran in those games was found by following every branch from the code that did. Every rule on these pages was then either tested by an experiment in the simulator (the logs are in the release) or read from the code, and each page says which. The pictures are drawn by the game's own routines.</p>
+
+; The page frame, front page and theme (rebelstar.css, rebelstar.js) follow the
+; Valhalla disassembly.
+
+[Template:Layout]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>{Game[Game]}: {SkoolKit[title]}</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<# foreach($css,SkoolKit[stylesheets]) #>
+<link rel="stylesheet" type="text/css" href="{$css[href]}" />
+<# endfor #>
+<# foreach($js,SkoolKit[javascripts]) #>
+<script type="text/javascript" src="{$js[src]}" defer></script>
+<# endfor #>
+</head>
+<body class="{SkoolKit[page_id]}">
+<header class="site"><div class="bar"><a class="brand" href="{SkoolKit[index_href]}">{Game[Logo]}</a><nav aria-label="Site"></nav></div></header>
+<main>
+<# if(SkoolKit[include]!='asm' and SkoolKit[page_id]!='GameIndex') #>
+<h1 class="page-title">{SkoolKit[page_header][1]}</h1>
+<# endif #>
+<# include({SkoolKit[include]}) #>
+</main>
+<# include(footer) #>
+</body>
+</html>
+
+[Template:home]
+<div class="hero">
+<h1 class="page-title">Rebelstar, taken apart</h1>
+<p class="lede">An annotated disassembly of <em>Rebelstar</em> (Firebird, 1986) for the ZX Spectrum: Julian Gollop's turn-based battle in which a squad of Raiders lands on Moonbase Delta to destroy the ISAAC computer, and the computer plays the droids that defend it. It is written almost entirely in machine code. Every routine is titled and explained, every instruction is commented, and the 2 Players tape is compared with it.</p>
+<ul class="stats">
+<li><b>{Game[Blocks]}</b><span>blocks titled and described</span></li>
+<li><b>{Game[Instructions]}</b><span>instruction comments</span></li>
+<li><b>{Game[ObjectKinds]}</b><span>kinds of object explained</span></li>
+<li><b>{Game[Trivia]}</b><span>trivia entries</span></li>
+<li><b>{Game[Bugs]}</b><span>bugs in the original</span></li>
+</ul>
+</div>
+<div class="cards">
+<a class="card" href="pages/overview.html"><strong>Overview</strong><span>What the game is, how it loads and how the program is organised.</span></a>
+<a class="card" href="pages/objects.html"><strong>Objects</strong><span>The {Game[ObjectKinds]} kinds of object: weapons, clips, probes, coffee; {Game[NeverUsed]} of them never appear in the 1 Player game.</span></a>
+<a class="card" href="pages/units.html"><strong>Units</strong><span>The {Game[Units]} units: their records, stamina and arrival.</span></a>
+<a class="card" href="pages/combat.html"><strong>Combat</strong><span>Shots, damage, melee and opportunity fire, with test results.</span></a>
+<a class="card" href="pages/ai.html"><strong>The computer player</strong><span>Zones, groups and how an Operative spends its turn.</span></a>
+<a class="card" href="pages/strategy.html"><strong>How to win</strong><span>The ways in, the best weapon, how to fool the Operatives, and complete games played to the end.</span></a>
+<a class="card" href="pages/terrain.html"><strong>Terrain</strong><span>The {Game[TerrainCodes]} terrain records: costs, toughness and protection.</span></a>
+<a class="card" href="pages/random.html"><strong>Random numbers</strong><span>How uneven the game's random numbers are.</span></a>
+<a class="card" href="pages/two.html"><strong>The 2 Players tape</strong><span>The second tape compared: no computer player, new units and objects, and what it shows about the first.</span></a>
+<a class="card" href="pages/twodiff.html"><strong>Two player differences</strong><span>Where the 2 Players map differs, the new Raiders, all the Operatives, and whether the objects and rules are the same.</span></a>
+<a class="card" href="pages/twogames.html"><strong>Two player games</strong><span>Complete games of the 2 Players tape, both sides played by script: who wins, how and why.</span></a>
+<a class="card" href="pages/labels.html"><strong>Gollop's own names</strong><span>194 of the author's labels and part of an older build, left on the 2 Players tape.</span></a>
+<a class="card" href="maps/routines.html"><strong>Browse the code</strong><span>Every routine, with its purpose, inputs and outputs, and a comment on each instruction.</span></a>
+<a class="card" href="reference/bugs.html"><strong>Bugs</strong><span>The {Game[Bugs]} faults in the original, each with how it was confirmed.</span></a>
+<a class="card" href="reference/trivia.html"><strong>Trivia</strong><span>The {Game[Trivia]} curiosities: leftovers, unused things and odd tricks.</span></a>
+<a class="card" href="pages/graphics.html"><strong>Graphics</strong><span>Tiles, fire-mode tiles, the map and the font, drawn by the game's own routines.</span></a>
+</div>
+<# foreach($section,sections) #>
+<div class="section-header">{$section[header]}</div>
+<ul class="index-list">
+<# foreach($item,$section[items]) #>
+<li><a href="{$item[href]}">{$item[link_text]}</a>{$item[other_text]}</li>
+<# endfor #>
+</ul>
+<# endfor #>
+
+[Bug:turn80:Destroying the computer on the last turn still loses]
+At the end of each side's turn, #R30002 first checks whether the turn number has reached 80, and only then whether the ISAAC computer is still standing. So if the Raiders destroy the computer during their 80th turn, the game says RAIDERS LOSE.
+
+Tested (log bugs3.txt): with the turn number set to 80 and the computer's cell turned to floor, ending the Raiders' turn led to the 'RAIDERS LOSE' code at #R30047; with the turn number at 79 the same led to 'RAIDERS WIN' (#R30078).
+
+[Bug:droidkey:The DROID KEY does not stop the computer's droids]
+A DROID KEY switches a droid off by setting bit 4 of its flags (#R41744). Only #R30694, the routine that lets the player select a unit, looks at that bit. The routine that plays the Operatives (#R25621) never does, so a switched-off Operative carries on moving and firing as if nothing had happened. (The DROID KEY never appears in the game anyway; see #LINK(Trivia#neverused)(the trivia page).)
+
+Tested (logs special.txt, bugs2.txt and recheck1.txt): the key switched the Raiders' own combat droid off and on again. With the droid switched off, S on it left the panel showing the map cell and a move key did not move it; switched on, the same keys moved it one cell for 3 action points. A Sentry droid with bit 4 set spent 6 action points on a snap shot at a Raider in the Operatives' turn, just as it did with the bit clear.
+
+[Bug:noammo:An Operative with no ammunition hangs the game]
+When an Operative can see a Raider and has enough action points, #R25811 fires a snap shot (#R39348) and then starts the unit's turn again. If the weapon is empty, the shot is refused with 'NO AMMO IN WEAPON', no action points are spent, and the unit tries again, for ever. The Operatives' weapons start with 255 shots, so a unit has to fire 255 times first. A patrol droid can do that in one game: it fires up to four times a turn, so 64 turns are enough, if it has a Raider in sight for that long and cannot kill it.
+
+Tested (log noammo.txt): a Sentry droid with its ammunition set to 0 and a Raider four cells away was still trying after 3,000 frames (a minute), with its 12 action points untouched; with 5 shots the turn finished normally.
+
+It also happened by itself, in one of the complete games played for #LINK(Strategy#complete)(the 'How to win' page) (log noammo_play.txt). At level 1 the last Raider left was a combat droid standing in the bottom middle airlock, in plain view of patrol droid 248. The ZEEKER hardly scratches a combat droid (armour 12): the patrol droid fired four shots every turn from turn 2 on, and took 11 points of its constitution of 50 in 60 turns. In the Operatives' part of turn 65 it fired its last shots and the game hung, 15 turns before it would have ended.
+
+[Bug:arrival:A unit with nowhere to land upsets the stack]
+#R40547 tries up to 255 random cells in a unit's arrival area. If they are all blocked, the routine returns with the outer loop's counter still on the stack, so the RET jumps to an address made from that counter. The other units of the same side due that turn are then never placed. An arrival cell showing an object is also tested for passability by reading a byte of the table of objects on the map as if it were a terrain record (the 146 terrain records end where that table begins, at #R63900), so an object cell is passable unless the byte read is 255. Tested (log arrival_objects.txt): with an area filled with an object code a Raider arrived whatever its movement class (the bytes read were 0, 16 to 24, 73, 161 and 166), floor let it arrive and a wall did not, and setting the byte read to 255 by hand blocked the arrival.
+
+Tested (logs bugs2.txt and bugs3.txt): with Topper Henley's arrival area walled up and Obiwan Kenobi due on the same turn, the RET at #R40666 jumped to 13294 in the ROM. The game carried on, with the stack six bytes deeper than before, but neither Raider ever appeared.
+
+[Bug:names:Two Operatives have the wrong name]
+The name table at #R44876 calls units 220 to 228 SENTRY DROID, 229 to 240 ANDROID and 241 to 249 PATROL DROID. But unit 229 is a Sentry droid and unit 240 a Patrol droid (byte 0 of their records, their weapons, their graphics and the wrecks they leave), so the side panel calls them ANDROID.
+
+Tested (log bugs.txt): with the cursor on unit 229 the panel showed ANDROID.
+
+[Bug:score:Destroying terrain scores the side number]
+When a unit destroys a piece of terrain, by melee (#R38962) or by a shot (#R39348), the code loads the terrain's value into A and then at once loads the side number (or the firer's side) into A before calling #R40294 to add it to the side's score. So the Raiders score 0 and the Operatives 1, whatever the terrain's value. The scores are never read (see #LINK(Trivia#scores)(the trivia page)), so this has no effect.
+
+Tested (log bugs2.txt): a Raider destroying a defence laser (value 8) in melee gained 8 morale, but the Raiders' score stayed at 0.
+
+[Bug:zone0:A slow look-up for zone 0]
+#R26966 finds how close two AI zones are by counting the 255 bytes (row ends) from the start of a table until the count equals the larger zone number. The count is first compared after the first 255 has been passed, when it is already 1, so when both zones are 0 it can only come back to 0 when the 8-bit counter wraps round, so the routine reads on through memory until it has passed 256 of them. It happens whenever an Operative in zone 0 scores zone 0.
+
+Tested (log bugs.txt): the look-up for zones 0 and 0 took 562,697 T-states (about 0.16 seconds) against fewer than 800 for zones 5 and 5. In the tested game state it still returned 6, the right answer, because of what the byte after the 256th 255 happened to be.
+
+[Bug:noammomsg:The 'NO AMMO TO LOAD' message is cut short]
+Other messages stay on the panel for a pause before the panel is redrawn. #R40370 prints 'NO AMMO TO LOAD', plays a short sound and redraws the unit's panel at once, so the message stays only while the sound plays.
+
+Tested (logs recheck1.txt and recheck2.txt, the panel read every frame after L was pressed): with no clip the message was on the panel for 38 frames (about three quarters of a second), against 87 frames for 'WEAPON IS LOADED' when a clip was carried.
+
+[Bug:nozone:An Operative in no zone walks to an old waypoint]
+The route lookup at #R25305 searches the route table for the list that belongs to the unit's zone. A unit standing in no zone (255, the rectangle that counts as no zone) has no such list, so the routine runs on through memory until two bytes happen to match, leaves the waypoint variable as it was and returns. The unit then walks towards whatever waypoint the previous unit used.
+
+Tested (logs ai3.txt and ai4.txt): a unit in the no-zone rectangle at (30,6) with a Raider in zone 6 took 461 frames to make its first step, against 145 for a unit in a zone. With the waypoint variable set by hand to four different cells, the unit walked towards each of them in turn, so the cell it heads for is whatever was left there.
+
+[Bug:closeness:The closeness table is wrong for the last four zones]
+The closeness factors (#R28874) are a triangle, with n entries for zone n followed by 255. Tested for every pair of zones with the game's own routine (log ai5.txt): the rows for zones 36, 37 and 38 are one entry short, and the row for zone 39 has no end mark (458 bytes run on before the next 255). For the pairs (36,36), (37,37) and (38,38) the game uses 1 instead of 6, for (35,36), (36,35), (36,37), (37,36), (37,38) and (38,37) it reads a byte from the next row (6), and for (39,39) it gets 0.
+
+[Bug:scorewrap:A crowd of Raiders can score less than one]
+The score of a zone is worked out in 8-bit arithmetic: the weight of the unit's group, times the value of the Raiders there, times the closeness factor. The sum wraps round at 256, so a zone holding several Raiders can score less than a zone holding one. The model of the code found 4,750 combinations of weights and factors where this happens. Four were run in the game (log ai7.txt) and the game chose the lower-scoring zone as predicted each time; the choice of zone matched the model in 60 of 60 random set-ups (log ai6.txt).
+
+[Bug:routes:Some route table waypoints lead nowhere]
+The route table (#R27638) has no waypoint for zone 35 in zone 37, so a unit heading for zone 35 from the west is sent back and forth for ever (tested: log ai10.txt). Zones 24 and 27 have no entry for zone 10 and send each other's units back and forth, and zone 21 has none for zone 23. Some waypoints lie on walls or closed security doors, which a unit cannot enter. The reach test (log aireach.txt) found that, with the doors as they are at the start, 309 of 4,680 walks by 12-action-point Operatives were stuck although a route exists.
+
+[Bug:probe:A DROID PROBE repairs enemy droids]
+Stepping into an enemy droid with a DROID PROBE in use does no damage to the droid. It spends the unit's action points and adds to the droid's constitution (log probe_enemy.txt: from 30 to 31, 35, 37, 31 and 34 in five runs).
+
+[Bug:comeback:Raiders left out by the difficulty level can come back]
+The difficulty level leaves a unit out of the game by setting its arrival turn to 255 (#R24700). But the reinforcements use arrival turns of 100 and more for 'so many turns after the lasers fall': once all three defence lasers are gone, #R30541, which runs at the start of every game turn, replaces the arrival turn of every Raider who has 100 or more there by that number less 100 plus the current turn. It does not leave out 255. So 255 becomes 155 plus the turn, which is still 100 or more, and is worked on again on the next turn, in one byte, until it falls below 100. If it falls to a turn still to come, the Raiders who were left out land then, with all their weapons, like any other reinforcement.
+
+When they land depends only on the turn on which the last laser falls:
+
+#TABLE(default)
+{ =h Last laser falls on turn | =h The Raiders who were left out land on turn }
+{ 1, 2, 3 ... 12 | 58, 60, 62 ... 80 }
+{ 13 to 22 | Never }
+{ 23, 24, 25 ... 40 | 27, 30, 33 ... 78 }
+{ 41 to 47 | Never }
+{ 48, 49, 50 ... 54 | 53, 57, 61 ... 77 }
+{ 55 to 59 | Never }
+{ 60, 61, 62, 63 | 65, 70, 75, 80 }
+{ 68 | 78 }
+{ 72 | 80 }
+{ Any other turn from 64 | Never }
+TABLE#
+
+So at level 1, where seven Raiders are left out, destroying the last laser on turn 23 brings all seven back on turn 27. The Operatives who were left out never return, because the routine only looks at the Raiders.
+
+Tested (log removed_return.txt): the game's own two routines were run turn by turn for each of the 78 turns on which the last laser can fall, and gave the turns in the table every time. In play, from the level menu, a level 1 game with the lasers removed on turn 3 brought all seven back on turn 62, and with the lasers removed on turn 22 none had come by turn 42.
+
+[Bug:rounding:A divisor of 255 always rounds up]
+The routine at #R36612 divides with rounding: it takes the divisor away until the remainder is smaller, then adds 1 to the divisor, halves it, and rounds up if the remainder is at least that half. For a divisor of 255 the addition wraps round to 0, so the half is 0 and every remainder rounds up. 24 of the droids have a stamina recovery divisor of 255, so each gains 1 stamina a turn although a divisor of 255 looks meant to give almost none.
+
+Tested (logs stamina_turns.txt, stamina_droid.txt, stamina_div.txt): a Raiders' combat droid with 100 stamina that spent nothing, 5, 10 and 20 action points ended the turn with 101, 98, 96 and 91; with the rounding fixed in the model the formula agrees with the game for all 119 unit tests.
+
+[Bug:deviation:A missed shot can hang the game]
+When a shot misses, #R33257 moves each coordinate of its end point by a distance worked out as (an eighth of the maximum deviation) divided by (65 + R), where R is a random number below 85 + 1.5 x the chance to hit (the deviation is then rounded, with the rounding test the wrong way round). The sum 65 + R is held in one byte, so when R is 191 or more it wraps round. A wrapped sum of 0 makes the division loop (#R33295 to #R33301) subtract 0 for ever: nothing ever carries, and the game stops responding. Other wrapped sums (1 to 20 with the BLAST TORCH's chance of 85, up to 35 with a chance of 95) give a tiny divisor and so a big jump: the largest results seen were a deviation of 50 pixels (with a maximum deviation of 400) where a normal divisor gives 0 or 1.
+
+R can reach 191 only when the chance to hit is 72 or more. In this game that happens only for an aimed shot with the BLAST TORCH (chance 85), which the Raiders' four combat droids carry. Counted over every state of the random number routine (log random_212.txt), R is 191 in 163 of 32,768 states, so each missed coordinate has about a 1 in 201 chance of the hang. An aimed torch shot misses when the roll from 0 to 99 is 85 or more, which the routine gives 14.1% of the time (log random_100.txt), and a miss deviates two coordinates, so about 1 aimed torch shot in 100 that misses hangs, or about 1 in 710 of all aimed torch shots.
+
+Tested (logs deviation.txt, deviation_hang.txt, chances.txt): calling the routine directly with a chance of 72, 5 of 600 calls never returned (log deviation.txt), and with a chance of 72 or 95 the 24th and the 55th call had not returned after 120 frames of game time (2.4 seconds, log deviation_hang.txt), as against under one frame for the others; with a chance of 71 or 60, none of 1,200 calls was slow. In a real game (log torch_hang.txt) a combat droid fired aimed BLAST TORCH shots (chance 85) at a Sentry droid three cells away with the pool and timer varied, and the 3,460th shot hung: 3,000 frames (a minute) after the shot the action points were still unspent and the program counter was at #R33300, inside the division loop. (The run stopped at the first hang, so it says only that the hang happens; the estimate of about 1 in 710 predicts about five hangs in that many shots.) (An earlier run found no hang only because it looked for unchanged ammunition, which the shot has already used up before it hangs; its log was not kept.)
+
+[Bug:twojunk:2 Players game only: a first move into the top-left corner hangs the game]
+In the 2 Players game the move check (at 36684 in its image, #R41374 in this one) is run for both sides, and when a Raider moves it reads the Operatives' opportunity fire buffer at 46100. That buffer is cleared only at the start of the Operatives' turn, so during the Raiders' first turn it still holds 500 bytes left over from the tape. Each three bytes are read as a row, a column and a firer, and some of them name real cells: (0,0), (0,1), (1,67), (1,77) and (1,78). A Raider that steps into one of those cells in the first turn sets off an 'opportunity shot' by a firer that is not a unit, and working out its snap shot cost divides by 0 (#R31370 here, at 26690 in the 2 Players image), which never ends.
+
+Tested (log two_junkbuf.txt): in the Raiders' turn 1, Leon Trotsky stepping into (0,1) or (0,0) left the program counter at 26702 or 26704, inside the division loop, for 3,000 more frames, while steps into (1,1) and (1,3) finished normally; in the Raiders' second turn, after the buffer had been cleared, the step into (0,1) finished normally too. The Raiders who land in the upper left area (rows 4 to 12, columns 0 to 3) are close enough to reach (0,0) and (0,1) in their first turn; the other three cells are on the far side of the map. The 1 Player game is not affected, because it never checks the Raiders' moves.
+
+[Trivia:basic:The main loop is a line of BASIC]
+The game's turn loop is BASIC line 5, RANDOMIZE USR 24900: GO TO 5. Each USR call plays one game turn (#R24900) and returns to BASIC, which calls it again. The routine saves IX and IY and puts CHARS back to the ROM font before returning, so that BASIC is not upset.
+
+[Trivia:difficulty:Lower difficulty levels remove Raiders too]
+The difficulty level does not change any figures. Each level below 8 removes a group of four units (#R24785), and every group is three Operatives and one Raider. At level 1 the Raiders have 13 units against 14 Operatives instead of 20 against 35. The table of who goes at which level is on #LINK(Strategy#levels)(the 'How to win' page). The Raiders who were left out can turn up after all; see #LINK(Bugs#comeback)(the bugs page).
+
+[Trivia:neverused:Objects that never appear]
+Nine kinds of object have names, graphics and records but are nowhere in the 1 Player game (all nine are used in the 2 Players game; see #LINK(Two)(the 2 Players page)): the AUTO-RIFLE, CRATES, DROID PROBE, DROID KEY, LASER PACK-2, PISTOL CLIP, RIFLE CLIP, KEY and the second DEAD BODY (code 174). Without the KEY, the security doors can only be destroyed, and with a toughness of 40 that takes a BLAST TORCH (see #LINK(Strategy#doors)(the 'How to win' page)) or a LIGHT SABRE blow with both rolls at their highest (read from the terrain and damage tables); without LASER PACK-2, the two LASER PISTOLs the Raiders carry cannot be reloaded. The code for all of them is complete: the DROID PROBE and DROID KEY work when given to a unit in the simulator, and so does the KEY (see #LINK(Objects)(the objects page)).
+
+[Trivia:keylock:The KEY locks doors too]
+The terrain record of an open security door names the KEY as the object that 'opens' it, into a shut door. So a unit holding the KEY cannot walk through a door it has just unlocked: the next step shuts it again (#R38583). Tested by giving a unit a KEY in the simulator (log special.txt).
+
+[Trivia:airlocks:Upright airlock doors are weaker than horizontal ones]
+The game has two airlock door records, one for each way the door is drawn. The upright door (map code 61, record at #R63050), used for 18 airlock door cells, has a toughness of 30; the horizontal door (code 62, record at #R63060), used for the two cells at (35,56) and (37,56), has a toughness of 40. Both are damage class 2, so a LIGHT SABRE (base damage 20 in melee) can plausibly cut through an upright airlock door, but it needs both of its rolls from 0 to 20 to come up 20 to break a horizontal one.
+
+Tested (log airlock_sabre.txt, Leon Trotsky with a LIGHT SABRE moving into the door, 300 blows each at 3 action points a blow): 37 blows of 300 destroyed the upright door (about 1 in 8, against 41 predicted from the real odds of the random number routine) and 2 of 300 destroyed the horizontal one (0.6 predicted, about 1 in 465). Of the weapons in the game only a BLAST TORCH shot breaks either door easily (read from the damage table at #R45388).
+
+[Trivia:firechance:The chance to hit is not the chance of a hit]
+The percentage on the fire panel is the chance that the shot goes exactly where the cursor is. A shot that misses is only moved a little, and it still stops at the first thing in its path, so at short range most 'misses' hit the target anyway. In a test, aimed LASER GUN shots at a Sentry droid four cells away did damage 55 times out of 60 against a stated 32% (log combat.txt).
+
+[Trivia:pixels:Shots are stopped by pixels]
+A shot is drawn pixel by pixel, and it stops when it meets a pixel that is already set on the screen (#R32341). Before firing, the map is redrawn with a second set of tiles (#R54768) in which low things (chairs, desks, beds, craters, grass, flowers and every object but the CRATES, which never appear) are blank and every unit is a filled disc (only a small dot for the patrol droids, which aimed shots at four cells hit about half as often as a Sentry droid: log patrol_hits.txt), and the firer's own tile is blanked. So cover is decided by the graphics.
+
+[Trivia:scores:Scores that nobody reads]
+#R40294 keeps a score for each side at #R30606: the value of every enemy killed, and (meant to be) of every piece of terrain destroyed. Nothing ever reads or shows them.
+
+[Trivia:morale:Morale does nothing]
+Every unit has a morale, shown on its panel as one of six words from PANICKED to GREAT. The game takes some away for each wound and each death on a unit's side, and adds some for kills, for destroying the lasers, the computer and the reactors, and for a cup of COFFEE. But no rule ever uses it: a PANICKED unit moves, fires and fights exactly as a unit at GREAT does.
+
+Tested (log morale_isolate.txt): 20 games on each tape were played twice with the same orders, once with every unit at morale 0 and once at 255, with only the code that prints and changes morale patched out, and the whole memory stayed the same throughout. The full account is on #LINK(Units#morale)(the units page).
+
+[Trivia:deadfigures:Figures that do nothing]
+Some of the figures in the game's tables have no effect:
+
+#LIST
+{ Morale, and with it the maximum morale of every unit (see #LINK(Trivia#morale)(above)). }
+{ The value of terrain, which is 8 for a DEFENCE LASER, 50 for the ISAAC computer and for a REACTOR, and 0 for everything else: it is added to morale, and nothing else is done with it (the score was meant to get it too, see #LINK(Bugs#score)(the bugs page)). }
+{ The value of a unit, which only goes to morale and to the scores that #LINK(Trivia#scores)(nobody reads). There is one exception: a quarter of a Raider's value is what draws the computer's Operatives to the zone he stands in (#R26813), so in the 2 Players game no value does anything. }
+{ Bytes 14 and 15 of every object record, bits 2 to 7 of its use flags, and bits 5 and 6 of a unit's flags. }
+{ The line of sight flag of the terrain in the 2 Players game, where it is 0 throughout; only the computer player ever read it. }
+LIST#
+
+Tested (log unused_fields.txt): the same game was played twice, the second time with one byte changed to a random value in every unit, object or terrain record, and the whole memory was compared after every order. This was done for each of the 66 bytes of the three kinds of record and for each bit of the two flag bytes, in three games on each tape. The bytes and bits in the last two points made no difference in any of the three games. Four more made none in the 1 Player games only because nothing in those games called for them: the unarmed damage of a unit, the ammunition type of a weapon, the terrain that an opened door turns into, and bit 0 of a unit's flags, which only the probes look at. The values were then tested again with the sums for morale and the scores switched off (log value_only.txt): changing the value of all terrain, or of all Operatives, then made no difference in any of three games, while changing the values of the Raiders changed the computer's zone scores. In the 2 Players game no value made any difference.
+
+[Trivia:names:Ten unused names]
+Message table A holds 26 unit names, but only the first 16 are used: NED NARKEY, ZAC DOLITTLE, LUKE SOLO, RATFACE FLANIGAN, BASIL MCNEE, SHONA SPARK, DICK TURVEY, CRIMSON PLUCK, STIKE VOMIT and SID VICIOUS (messages 100 to 109) belong to no unit in this game. They are the names of units in the 2 Players game (see #LINK(Two)(the 2 Players page)). The 2 Players tape adds thirteen more names.
+
+[Trivia:pictures:The end pictures are drawn with map tiles]
+'RAIDERS WIN' and 'RAIDERS LOSE' (#R30211 and #R30376) are not bitmaps: each is 165 map codes drawn with the map's own tile graphics, 15 tiles to a row, so the picture runs out of the 11-tile map window into the side panel.
+
+[Trivia:flash:The cursor flashes much faster than its timer suggests]
+#R34024 counts the cursor's flash timer down from 65,000 (cursor shown) or 51,000 (tile shown) and switches when it reaches 0. But it tests for 0 by adding the high and low bytes together, which also gives 0 when they add up to 256. So the switch comes after 229 and 254 calls instead of 65,000 and 51,000.
+
+[Trivia:overlaps:Tables that overlap]
+Several tables save space by overlapping. The unit graphics table (#R45132) has room for six unit types, but the rows for types 4 and 5 would be the damage table (#R45388); only humans ever change their picture, so it does not matter. The record for object 176 (which does not exist) shares its last six bytes with the terrain record for floor (#R62440). The sound effect 'no ammunition' (#R42603) ends with the first two bytes of the next one (#R42615).
+
+[Trivia:twoplayer:The 2 Players tape keeps the author's symbol table]
+The 2 Players tape still holds part of the symbol table of the author's assembler: 194 of Julian Gollop's own labels with their values, just before the unit records in its image. In front of it lies the end of an older build of the program, from before the game had sound effects, with the beginning of a routine that was never finished. Nothing calls it. Neither is in the 1 Player tape. What each label stands for, and what changed after the older build, is on #LINK(Labels)(the page of his own names).
+
+[Trivia:leftovers:Leftovers]
+Some code and data are never used: a routine that flashes the border (#R31203), sixteen bytes of code at #R42467 (the stump of a routine that follows a line across the map, of which more survives on the 2 Players tape, see #LINK(Labels#draft)(the page of Julian Gollop's own names)), twenty bytes of code where unit 255's record would be (#R48800, a piece of the stamina routine at #R25105 from another version, see #LINK(Labels#scrap)(the same page)), a sixth AI group table (#R26731), a sound effect (#R42519), 500 bytes at #R45600 that nothing uses (the opportunity fire buffers are worked out as 45600 + 500 x (side + 1), so the Raiders' buffer is at #R46100 and this block would belong to a side -1), and two sets of three NOPs in the move routine (#R31124 and #R31144). The last two are not leftovers of unfinished work but cut-outs: in the 2 Players game the buffers start 500 bytes lower, so the block at 45600 is the Raiders' buffer and the Operatives use the one at 46100, and the NOPs are a call to the opportunity fire check (read from the 2 Players code; both buffers in use were tested, see #LINK(Two)(the 2 Players page)).
+
+[Trivia:group6:An Operative's strength is its AI group]
+Byte 17 of a unit's record is the Raiders' strength, which limits what they can carry. The Operatives cannot pick anything up, so their byte 17 is used for something else: 200 plus the number of their AI group, which picks the zone weights the computer uses for them (#R26813).
+
+[Trivia:owngoal:The Operatives can shoot their own computer]
+A shot hits what stands in its way, and that includes the ISAAC computer. If an Operative's shot destroys it, the Raiders win. In complete games of the 2 Players tape it happened now and then, through opportunity fire at a Raider beside the computer, and in tests of the 1 Player game a Sentry droid moved by the computer player did it too. The figures are on #LINK(TwoGames#own)(the two player games page) (log two_owngoal.txt).
+
+[Trivia:reset:The game ends by resetting the Spectrum]
+After the end-of-game picture and tune, #R30002 waits for a key and jumps to address 0. There is no 'play again'; the Spectrum resets and the tape must be loaded again.
