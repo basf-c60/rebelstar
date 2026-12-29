@@ -10,7 +10,7 @@ This is a complete, commented disassembly of the one-player version, made with
 
 | Path | Contents |
 | --- | --- |
-| `html/rebelstar/index.html` | The disassembly as a web site: start here |
+| `index.html` | The disassembly as a web site: start here |
 | `rebelstar.skool` | The SkoolKit source of the disassembly |
 | `rebelstar*.ref` | The pages (overview, objects, units, terrain, combat, AI, random numbers, graphics, how to win, the 2 Players tape, two player differences, two player games, Gollop's own names, bugs, trivia) |
 | `rebelstar.asm` | An assembler listing (hexadecimal) that rebuilds the original bytes |
